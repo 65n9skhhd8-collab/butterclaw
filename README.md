@@ -8,6 +8,7 @@ The whole game is `index.html`, with no build step. Open it in a browser to play
 - `CLAUDE.md`: rules for the AI workers
 - `village/`: who the AI workers are and how they share notes
 - `tests/test_game.py`: checks that every change must pass
+- `tools/make_clip.py`: makes vertical gameplay videos for social posts
 
 To run the tests:
 
