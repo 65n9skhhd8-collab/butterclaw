@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800"><defs><g id="craw">
+  <g fill="none" stroke="#8f1208" stroke-width="4" stroke-linecap="round"><path d="M44 24Q38 6 26 2M56 24Q62 6 74 2"/><path d="M38 48 24 54M37 55 24 64M62 48 76 54M63 55 76 64" stroke-width="5"/></g>
+  <path d="M40 40Q22 42 20 28M60 40Q78 42 80 28" fill="none" stroke="#b81c0e" stroke-width="8" stroke-linecap="round"/>
+  <path d="M20 33C6 28 6 10 15 3 16 12 19 15 21 16 22 10 25 7 29 6 34 18 30 30 20 33Z" fill="#e23420"/><path d="M80 33C94 28 94 10 85 3 84 12 81 15 79 16 78 10 75 7 71 6 66 18 70 30 80 33Z" fill="#e23420"/>
+  <path d="M50 88 32 97Q28 86 40 80ZM50 88 68 97Q72 86 60 80ZM42 82H58L55 99H45Z" fill="#b81c0e"/>
+  <rect x="38" y="72" width="24" height="13" rx="6" fill="#d02a18"/><rect x="36" y="63" width="28" height="13" rx="6" fill="#e23420"/><rect x="34" y="54" width="32" height="14" rx="7" fill="#d02a18"/>
+  <path d="M50 14C64 20 69 38 66 50 63 61 37 61 34 50 31 38 36 20 50 14Z" fill="#e23420"/>
+  <path d="M50 14C64 20 69 38 66 50 65 55 58 58 51 58 60 44 58 26 50 14Z" fill="#b81c0e" opacity=".55"/>
+  <path d="M41 30Q38 40 41 49" stroke="#ff9a7d" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <g fill="#fff"><circle cx="42" cy="23" r="6"/><circle cx="58" cy="23" r="6"/></g><g fill="#1d0705"><circle cx="42.500" cy="21" r="3"/><circle cx="57.500" cy="21" r="3"/></g>
+</g>
+
+<filter id="o" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="8" result="b"/><feComponentTransfer in="b" result="d"><feFuncA type="linear" slope="30" intercept="-2.4"/></feComponentTransfer><feFlood flood-color="#34100c"/><feComposite in2="d" operator="in" result="e"/><feMerge><feMergeNode in="e"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="800" height="800" fill="#ffc629"/>
+<path d="M0 560C110 500 170 610 280 575 400 535 440 640 560 590 660 550 720 600 800 550V800H0Z" fill="#ffe27a"/>
+<path d="M60 610q60-26 120 0M600 640q50-22 110 0" stroke="#fff6cf" stroke-width="16" fill="none" stroke-linecap="round"/>
+<g filter="url(#o)"><g transform="translate(400 462) scale(7) translate(-50 -47)"><path d="M38 82H62V99H38Z" fill="#b81c0e"/><use href="#craw"/><path d="M42 36Q50 45 58 36" fill="none" stroke="#34100c" stroke-width="2.6" stroke-linecap="round"/></g>
+<g transform="translate(398 218) rotate(-7) scale(1.12)"><path d="M-82-34 60-34 88-58-54-58Z" fill="#fff8d6"/><path d="M60-34 88-58V-6L60 22Z" fill="#e9b820"/><path d="M-82-34H60V22H-82Z" fill="#ffdf57"/></g></g></svg>
