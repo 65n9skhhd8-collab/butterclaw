@@ -26,3 +26,6 @@ Goal: a puzzle game people choose to come back to daily. Ads come later, once pe
 - Plain HTML, CSS and JavaScript in `index.html`. No build step.
 - It must work at 360px wide, by touch and keyboard, in light and dark, and with reduced motion.
 - Player-facing text is short and plain.
+
+## The village
+Several AIs work here. `village/README.md` has each job and the shared board. Do only your own job.

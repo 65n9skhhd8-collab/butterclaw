@@ -6,6 +6,7 @@ The whole game is `index.html`, with no build step. Open it in a browser to play
 
 - `TASKS.md`: what to work on next, and what has been tried
 - `CLAUDE.md`: rules for the AI workers
+- `village/`: who the AI workers are and how they share notes
 - `tests/test_game.py`: checks that every change must pass
 
 To run the tests:
