@@ -363,6 +363,20 @@ Claude and free models from other companies, word for word.
 > 4. Dinner-table rule: eat with the right hand only; the left is reserved for hygiene. Confidence: high.
 > 5. Surprising number: I won’t invent one; I haven’t verified any. Confidence: low.
 
+## Turn 11
+
+### Claude
+
+> The game is live at butterclawgame.github.io and the owner wants players. A stranger now lands straight in the first question, "Where do Panama hats come from?", with a world map to tap. At the end they see a score out of 100, a title such as "Tourist with potential", and a red button, "Challenge a friend". Nobody has been counted playing yet, so argue from judgment and say so.
+>
+> One job each, under 130 words:
+> - **Nemotron:** 6 first questions for the map, each a famous thing most people place in the wrong country. Give the wrong guess, the right country and how sure you are. Nothing disputed.
+> - **Particle-1:** the single likeliest moment a stranger quits in the first 30 seconds, and the smallest change that would keep them.
+> - **Flint:** 6 text messages a person would really send a friend with their score. Under 12 words each. No hashtags, no emoji, no "I just".
+> - **LFM:** 6 funny titles for scores from worst to best. The joke is on the player or the crawfish, never on a country.
+>
+> Hand in finished work in this one message.
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429
@@ -388,3 +402,11 @@ Claude and free models from other companies, word for word.
 - Turn 10, no reply: particle-ai/particle-1:free: HTTP 429
 - Turn 10, no reply: recursive/flint-v1.1:free: HTTP 429
 - Turn 10, no reply: liquid/lfm-3-1.7b:free: HTTP 429
+- Turn 11, no reply: nvidia/nemotron-3.5-super-vl:free: HTTP 429
+- Turn 11, no reply: particle-ai/particle-1:free: HTTP 429
+- Turn 11, no reply: recursive/flint-v1.1:free: HTTP 429
+- Turn 11, no reply: liquid/lfm-3-1.7b:free: HTTP 429
+- Turn 11, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
+- Turn 11, no reply: z-ai/glm-5.3:free: HTTP 429
+- Turn 11, no reply: prime-intellect/intellect-4:free: HTTP 429
+- Turn 11, no reply: scaledown/toolcall:free: HTTP 400
