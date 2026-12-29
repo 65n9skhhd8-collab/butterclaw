@@ -1,12 +1,12 @@
 """Checks every change must pass. Run: python tests/test_game.py
 Needs: pip install playwright && playwright install chromium"""
-import json, pathlib, sys
+import datetime, json, pathlib, sys
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 URL = (ROOT / "index.html").as_uri()
 GOLDEN = ROOT / "tests" / "golden.json"
-KEYS = ["ArrowUp", "ArrowRight", "ArrowDown", "ArrowLeft"]
+SHOTS = pathlib.Path(sys.argv[sys.argv.index("--shots") + 1]) if "--shots" in sys.argv else None
 fails = []
 
 def check(name, ok, detail=""):
@@ -14,53 +14,60 @@ def check(name, ok, detail=""):
     if not ok:
         fails.append(name)
 
-TABLES = """(days)=>{const out=[];for(let n=1;n<=days;n++)DAILY.forEach((k,i)=>{
-  const l=G.make(k,Math.imul(n,7919)+i*104729),sol=G.solve(l);let q=l.start,m=0,win=false,dead=false;
-  for(const d of sol||[]){const r=G.slide(l,q,m,d);q=r.pos;m=r.mask;win=!!r.win;dead=dead||!!r.dead}
-  out.push({n,k,par:l.par,limit:l.limit,ok:win&&!dead&&sol.length===l.par&&l.limit>l.par,
-    id:[l.cell.join(''),l.start,l.exit,l.babies.join('.')].join('/')})});return out}"""
-
 with sync_playwright() as p:
     b = p.chromium.launch()
-    ctx = b.new_context(viewport={"width": 390, "height": 760}, has_touch=True)
-    pg = ctx.new_page()
     errors = []
-    pg.on("pageerror", lambda e: errors.append(str(e)))
-    pg.goto(URL, wait_until="domcontentloaded")
+    def page(w=390, h=760, theme="light", url=URL):
+        q = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme, device_scale_factor=2).new_page()
+        q.on("pageerror", lambda e: errors.append(str(e)))
+        q.goto(url, wait_until="domcontentloaded")
+        q.evaluate("window.CLIP=1"); q.wait_for_timeout(60)   # stop real time; adv() drives the game
+        return q
+    adv = lambda q, s: q.evaluate("s=>{for(let i=0;i<s*60;i++)tick(1/60);render()}", s)
+    def snap(q, n):
+        if SHOTS: q.evaluate("render()"); q.screenshot(path=SHOTS / f"{n}.png")
 
-    t = pg.evaluate(TABLES, 120)
-    bad = [(x["n"], x["k"]) for x in t if not x["ok"]]
-    check("120 days of tables are solvable", len(t) == 360 and not bad, str(bad[:5]) if bad else "")
-    ranges = {"starter": (5, 6), "main": (8, 9), "boss": (12, 16)}
-    bad = [(x["n"], x["k"], x["par"]) for x in t if not ranges[x["k"]][0] <= x["par"] <= ranges[x["k"]][1]]
-    check("difficulty stays in range", not bad, str(bad[:5]) if bad else "")
-    ids = [x["id"] for x in t[:90]]
+    pg = page()
+    qs = pg.evaluate("QUESTIONS")
+    check("whole days of questions", len(qs) >= 5 and len(qs) % 5 == 0, f"{len(qs)//5} days")
+    bad = [x["q"] for x in qs if not (isinstance(x["a"], int) and 10 <= x["a"] < 10**12 and x["f"] and x["q"].endswith("?") and len(x["q"]) <= 95)]
+    check("every question is well formed", not bad, str(bad[:3]) if bad else "")
+    check("no question repeats", len({x["q"].lower() for x in qs}) == len(qs))
+    ids = [f"{x['q']}|{x['a']}" for x in qs]
     if "--update-golden" in sys.argv:
-        GOLDEN.write_text(json.dumps(ids, indent=0) + "\n")
-    check("daily tables have not changed", ids == json.loads(GOLDEN.read_text()))
+        GOLDEN.write_text(json.dumps(ids, indent=0, ensure_ascii=False) + "\n")
+    old = json.loads(GOLDEN.read_text())
+    check("published questions have not changed", ids[:len(old)] == old)
+    left = len(qs) // 5 - ((datetime.date.today() - datetime.date(2026, 12, 28)).days + 1)
+    print(f"NOTE {left} days of new questions left after today" + ("  <-- WRITE MORE" if left < 10 else ""))
+    check("scoring", pg.evaluate("[G.score(0,200),G.score(100,200),G.score(199,200),G.score(200,200),G.score(201,200)]") == [0, 50, 99, 100, 0])
+    check("crawfish falls only when over", pg.evaluate("""[[1,200],[150,200],[199,200],[200,200],[201,200],[9999,200]].every(([g,a])=>{const r=G.slide(g,a);return (r.f.at(-1)[2]===1)===(g>a)})"""))
 
-    for i, k in enumerate(["starter", "main", "boss"]):
-        for d in pg.evaluate("G.solve(L)"):
-            if k == "main":  # play one table by swiping
-                r = pg.locator("#board").bounding_box()
-                x, y = r["x"] + r["width"] / 2, r["y"] + r["height"] / 2
-                pg.mouse.move(x, y); pg.mouse.down()
-                pg.mouse.move(x + [0, 60, 0, -60][d], y + [-60, 0, 60, 0][d]); pg.mouse.up()
-            else:
-                pg.keyboard.press(KEYS[d])
-            pg.wait_for_timeout(450)
-        check(f"{k} can be played to a win", bool(pg.evaluate("k=>rec(k).won===L.par&&!$('panel').hidden", k)))
-        if k != "boss":
-            pg.click("#next")
-    check("result text lists all three tables", len(pg.evaluate("result()").split("\n")) >= 5)
-    pg.reload(wait_until="domcontentloaded")
-    check("progress survives a reload", pg.evaluate("allDone(DAY)&&streak()===1"))
-
-    for w, h, theme in [(360, 640, "light"), (720, 800, "dark"), (1280, 800, "light")]:
-        c = b.new_context(viewport={"width": w, "height": h}, color_scheme=theme)
-        q = c.new_page(); q.on("pageerror", lambda e: errors.append(str(e)))
-        q.goto(URL, wait_until="domcontentloaded")
-        check(f"fits a {w}px screen", q.evaluate("document.documentElement.scrollWidth<=innerWidth"))
+    snap(pg, "1-home"); pg.click("#next")
+    a = [x["a"] for x in pg.evaluate("G.day(QUESTIONS,DAY)")]
+    plan = [int(a[0] * .9), a[1] + 1, a[2], a[3] * 5, None]       # close, just over, exact, way over, out of time
+    for i, g in enumerate(plan):
+        if g is None:
+            pg.keyboard.type("9"); adv(pg, 21)
+        else:
+            pg.keyboard.type(str(g)); snap(pg, f"2-ask{i}"); pg.keyboard.press("Enter")
+            for _ in range(400):
+                pg.evaluate("tick(1/60)")
+                if pg.evaluate("zoom>.9||phase!=='fly'"): break
+            snap(pg, f"3-slide{i}")
+        adv(pg, 9); snap(pg, f"4-result{i}")
+        pg.click("#next")
+    pg.wait_for_timeout(50); snap(pg, "5-score")
+    s = pg.evaluate("shots()")
+    check("a whole day plays correctly", [x["pts"] for x in s] == [plan[0] * 100 // a[0], 0, 100, 0, 9 * 100 // a[4]] and [x["over"] for x in s] == [False, True, False, True, False])
+    check("result text", pg.evaluate("text()").count("🍲") == 2)
+    pg.reload(wait_until="domcontentloaded"); pg.wait_for_timeout(100)
+    check("a finished day stays finished", "/500" in pg.inner_text("#panel") and pg.evaluate("streak()") == 1)
+    d = page(url=URL + "#beat-437")
+    check("dare link works", "437" in d.inner_text("#panel"))
+    for w, h, theme in [(360, 560, "light"), (720, 800, "dark"), (1280, 800, "light")]:
+        q = page(w, h, theme); q.click("#next"); snap(q, f"6-w{w}")
+        check(f"fits {w}x{h}", q.evaluate("document.documentElement.scrollWidth<=innerWidth&&$('stage').clientHeight>150"))
     check("no page errors", not errors, "; ".join(errors))
     b.close()
 

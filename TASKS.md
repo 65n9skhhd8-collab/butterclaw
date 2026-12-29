@@ -3,21 +3,22 @@
 Workers take the first open item under "Next". The owner sets the order.
 
 ## Next
-1. First-time help: on a new player's first Starter table, show a short animated swipe cue on the board. Hide it after the first move and never show it again.
-2. Sound: short slide, bump, pickup, boil and win sounds made in code (Web Audio). Off by default, with a remembered on/off button.
-3. Win moment: a brief butter splash and a crawfish dive into the bayou before the result panel. Respect reduced motion.
-4. Clip mode: a full-screen vertical (9:16) replay with the title, day number and Boss odds on screen, for screen recording.
-5. Countdown: after all three tables are cleared, show the time left until the new ones.
-6. Past days: let players open any earlier day. Past days must not affect the streak.
-7. Link preview and icon: page description, social preview image and home screen icon.
+1. Check every answer in `questions.js` against a reliable web source, soonest days first. List any that are wrong, disputed or out of date. This matters most: one wrong answer ruins a day.
+2. Write 50 new questions (ten days). Repeat this task whenever fewer than 20 days are left.
+3. Result picture: a shareable image of the score with the crawfish, for stories and group chats.
+4. Party mode: two to eight people on one phone or stream. Everyone types a guess, all crawfish slide at once, over is out. Needs its own question list so it never spoils a day.
+5. Past days: let players open earlier days they missed. These must not affect the streak.
+6. Theme days: five questions on one topic, such as food, space or Louisiana, once a week.
+7. Link preview and icon: social preview image and home screen icon, using `brand/profile.svg`.
 
 ## Needs the owner
-- Turn on GitHub Pages (Settings, Pages, branch `main`, folder `/`).
-- Choose an analytics service. Needed: day-one return rate, and where players quit.
+- Choose a visitor counter. Needed: how many people play, and how many return the next day.
 - Own domain and ad network account, once people are coming back.
-- A real "you beat X% of players" figure. It needs a small server.
+- "You beat X% of players." It needs a small server and real players.
 
 ## Tried
+- 2026-12-28: Sliding puzzle with three tables a day. Too slow to understand for a game meant to spread. Kept on branch `classic-puzzle`.
+- 2026-12-28: Flinging the crawfish by hand, stopping as close to the pot as possible. Fun, but nothing to talk about. The slide lives on as the reveal.
 
 ## Done
-- 2026-12-28: First version, with three daily tables, extras, hints, streaks, replay and a copyable result.
+- 2026-12-28: Guess-the-number game with 14 days of questions, timer, slow-motion reveal, streaks, score sharing and dare links.
