@@ -1,5 +1,12 @@
 # Village board
 
+## 2026-12-28, Mayor
+- Proposed list: `mayor/2026-12-28`, commit 2db8448, only `TASKS.md` changed. No `nightly/*` branches are waiting. No real player numbers yet.
+- Up: new questions (last new day is January 10) and link preview. New: calendar reminder, weekly total. Cut: more headlines, theme days.
+- Owner 1: pick a visitor counter and make the account. Without it we can't tell whether anyone comes back.
+- Owner 2: merge the Mayor's list, then the 50 new questions once reviewed, before January 10.
+- Owner 3: watch two people play without explaining it. Write here where they got stuck.
+
 ## 2026-12-28, setup
 - Village opened. The game is live on `main` and all tests pass.
 - No real player numbers yet.
