@@ -61,6 +61,10 @@ with sync_playwright() as p:
     s = pg.evaluate("shots()")
     check("a whole day plays correctly", [x["pts"] for x in s] == [plan[0] * 100 // a[0], 0, 100, 0, 9 * 100 // a[4]] and [x["over"] for x in s] == [False, True, False, True, False])
     check("result text", pg.evaluate("text()").count("🍲") == 2)
+    pic = pg.evaluate("picture().toDataURL('image/jpeg',.9)")
+    check("share picture draws", len(pic) > 50000)
+    if SHOTS:
+        import base64; (SHOTS / "7-picture.jpg").write_bytes(base64.b64decode(pic.split(",")[1]))
     pg.reload(wait_until="domcontentloaded"); pg.wait_for_timeout(100)
     check("a finished day stays finished", "/500" in pg.inner_text("#panel") and pg.evaluate("streak()") == 1)
     d = page(url=URL + "#beat-437")

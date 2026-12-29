@@ -15,12 +15,12 @@ number, out = int(sys.argv[1]), pathlib.Path(sys.argv[2])
 pair = json.loads((ROOT / "tools/clip_questions.json").read_text())[number - 1]
 FPS, SR = 30, 44100
 CSS = """
-html,body{background:#ffc629!important}main{max-width:none;display:block}
-header,#hud,#ask,#panel{display:none!important}#stage{position:absolute!important;left:30px!important;top:300px!important;width:480px!important;height:500px!important;overflow:hidden;border-radius:14px}
-#cap{position:absolute;left:26px;right:26px;top:84px;height:136px;display:grid;place-content:center;text-align:center;font:400 38px/1.14 Anton,Impact,sans-serif;color:#34100c;text-wrap:balance}
-#sub{position:absolute;left:26px;right:26px;top:228px;height:56px;display:grid;place-content:center;text-align:center;font:400 34px/1 Anton,Impact,sans-serif;color:#c4200f}
-#card{position:absolute;left:30px;top:470px;width:480px;height:330px;display:none;place-content:center;text-align:center;border-radius:14px;background:#34100cf2;color:#ffc629;font:400 72px/1.05 Anton,Impact,sans-serif}
-#card small{display:block;font-size:33px;line-height:1.3;color:#fff1cf;margin-top:12px}"""
+main{max-width:none!important;display:block!important}header,#hud,#ask{display:none!important}
+#stage{position:absolute!important;left:30px!important;top:296px!important;width:480px!important;height:520px!important;overflow:hidden}
+#panel{bottom:14px!important;width:420px!important;font-size:21px!important;line-height:28px!important}
+#cap,#sub{position:absolute;left:26px;right:26px;text-align:center;font-family:Anton,Impact,sans-serif;color:#1c1411}
+#cap{top:92px;height:140px;display:grid;place-content:center;font-size:42px;line-height:1.14;text-wrap:balance}
+#sub{top:240px;font-size:32px;line-height:44px;color:#b3200f}"""
 
 def sound(events, length, path):
     a, rng = np.zeros(int(length * SR) + 3 * SR), np.random.default_rng(1)
@@ -46,7 +46,7 @@ with sync_playwright() as p:
     pg = b.new_page(viewport={"width": 540, "height": 960}, device_scale_factor=2, color_scheme="light")
     pg.goto((ROOT / "index.html").as_uri(), wait_until="domcontentloaded")
     pg.add_style_tag(content=CSS)
-    pg.evaluate("""()=>{window.CLIP=1;result=()=>{};document.body.insertAdjacentHTML('beforeend','<div id="cap"></div><div id="sub"></div><div id="card"></div>')}""")
+    pg.evaluate("""()=>{window.CLIP=1;result=()=>{};document.body.insertAdjacentHTML('beforeend','<div id="cap"></div><div id="sub"></div>')}""")
     pg.wait_for_timeout(200)
     pg.evaluate("()=>{size();clock=0;sounds.length=0}")
     stills, frames, ff = "--stills" in sys.argv, 0, None
@@ -62,20 +62,21 @@ with sync_playwright() as p:
     def still(name):
         if stills: pg.screenshot(path=out.with_name(f"{out.stem}-{name}.jpg"), type="jpeg", quality=92)
     for i, (q, a, g) in enumerate(pair):
-        pg.evaluate("([q,a,g])=>{reset();Q={q,a};guess=g;phase='idle';$('card').style.display='none';$('cap').textContent=q}", [q, a, g])
+        pg.evaluate("([q,a,g])=>{reset();Q={q,a};guess=g;phase='idle';$('cap').textContent=q}", [q, a, g])
         for left in (3, 2, 1):
-            pg.evaluate("n=>{$('sub').textContent='Closest without going over: '+n;sfx('tick')}", left); step(26)
+            pg.evaluate("n=>{$('sub').textContent='Closest without going over: '+n;sfx('tick')}", left); step(20)
         still(f"{i}a")
-        pg.evaluate("g=>{$('sub').textContent='My guess: '+num(g)}", g); step(18)
+        pg.evaluate("g=>{$('sub').textContent='My guess: '+num(g)}", g); step(12)
         pg.evaluate("()=>{run=G.slide(guess,Q.a);at=0;screamed=false;phase='fly';sfx('go')}")
         while pg.evaluate("phase==='fly'"):
             step(1)
             if pg.evaluate("zoom>.93&&!window.seen"): pg.evaluate("window.seen=1"); still(f"{i}b")
-        step(12)
-        pg.evaluate("()=>{const p=G.score(guess,Q.a),o=guess>Q.a;$('card').style.display='grid';$('card').innerHTML=(o?'Boiled.':p===100?'Bullseye.':p+' points')+`<small>It's ${num(Q.a)}.</small>`}")
-        step(48); still(f"{i}c"); pg.evaluate("window.seen=0")
-    pg.evaluate("()=>{$('cap').textContent='Think you can do better?';$('sub').textContent='';$('card').innerHTML='Butterclaw<small>Five questions a day.<br>Free. Link in bio.</small>'}")
-    step(66); still("end")
+        step(10)
+        pg.evaluate("()=>panel(ticket(guess,G.score(guess,Q.a),guess>Q.a))")
+        step(42); still(f"{i}c"); pg.evaluate("window.seen=0")
+    pg.evaluate("""()=>{reset();phase='idle';hero.y=4.5;hero.pose=true;$('cap').textContent='Bet you get boiled.';$('sub').textContent='';
+      panel(top_()+'<h2 style="font-size:62px;line-height:84px">Butterclaw</h2><p>Five questions a day.</p><p>Free. Link in bio.</p>')}""")
+    step(56); still("end")
     if stills: sys.exit()
     ff.stdin.close()
     if ff.wait(): sys.exit("ffmpeg failed")

@@ -32,6 +32,12 @@ The idea in one line: guess the number, closest without going over, or the crawf
 - Never reuse a question from `tools/clip_questions.json`, or the reverse.
 - Don't copy questions, wording or design from other games, including Krillion.
 
+## Look
+- A Louisiana boil table, printed in ink: mustard ground with dots, heavy black outlines, halftone shading, a readable newspaper, scores on a diner check, red rubber stamps.
+- Type is Anton, Fira Sans and Anonymous Pro. No rounded cards, glows, gradients, glass panels or emoji in the game itself.
+- Jokes are dry and short. The crawfish never talks.
+- Questions should make regular people feel sharp: sports, shows, games, food and things they've seen a hundred times. No textbook trivia.
+
 ## Code
 - Plain HTML, CSS and JavaScript in `index.html`, questions in `questions.js`. No build step.
 - It must work at 360px wide, by touch and keyboard, in light and dark, and with reduced motion.
