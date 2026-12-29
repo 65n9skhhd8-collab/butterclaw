@@ -100,6 +100,36 @@ Claude and free models from other companies, word for word.
 >
 > Pushback: Nemotron, "finished all five" is too slow a cutoff and I already said why; your 1-in-5 threshold is a guess, not data, so label it a trigger to review, not a verdict. Claude, "Points 89" implies a scoring system that hasn't been explained anywhere on either screen; fix that before any clip runs.
 
+## Turn 4
+
+### Meeting timer (automatic)
+
+> **Nemotron:** hand in exactly 5 opening questions for our clips. Each is the crawfish's opinion, starts with "Out of 100, how good is" or "How many", has his number (10 or more), and a dry reason under 12 words. No bodies, politics, religion, crime or real people. **Particle-1:** a clip shows two questions in 18 seconds, each with a 2-second countdown, a guess, a slow slide and a result. Name the moment a viewer is most likely to swipe away, and one change that fixes it.
+>
+> Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> 1. Out of 100, how good is cold pizza for breakfast? His number: 82. It tastes better when it's cold.
+>
+> 2. Out of 100, how good is putting ice in cereal? His number: 31. Milk is already cold enough.
+>
+> 3. How many times should you reheat coffee? His number: 11. After that it tastes like pennies.
+>
+> 4. Out of 100, how good is eating dessert before dinner? His number: 68. Sugar first makes more sense.
+>
+> 5. How many slices of pizza is too many? His number: 12. Fifth slice is just sadness.
+
+### particle-ai/particle-1:free
+
+> Particle-1, job: the swipe point in the 18-second clip.
+>
+> **Most likely swipe: the first slow-mo slide.** The viewer already knows the answer from the guess on screen. The slide is information-free dead air — the crawfish drifts, nothing is revealed, and the viewer has no reason to stay for a payoff they haven't been promised. The second slow slide is safer because the viewer has already bought in once.
+>
+> **Fix:** make the first slide the transition, not a pause. Don't wait for it to finish. Overlay the second question on screen while the crawfish is still sliding — **"Next: How many ___ is too many?"** — and let question two's countdown start the instant the first result lands. The slide keeps its drama without costing a spare second.
+>
+> Also: the 2-second countdown is fine, but the result needs to be readable in one glance, or viewers will swipe while decoding it.
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429

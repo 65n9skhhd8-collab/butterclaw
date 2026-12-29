@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-29 03:08 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "1. Out of 100, how good is cold pizza for breakfast? His number: 82. It tastes better when it's cold.\n\n2. Out of 100, how good is putting ice in cereal? His number: 31. Milk is already cold enough.\n\n3. How many times should you reheat coffee? His number: 11. After that it tastes like pennies.\n\n4. Out of 100, how good is eating dessert before dinner? His number: 68. Sugar first makes more sense.\n\n5. How many slices of pizza is too many? His number: 12. Fifth slice is just sadness."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "Particle-1, job: the swipe point in the 18-second clip.\n\n**Most likely swipe: the first slow-mo slide.** The viewer already knows the answer from the guess on screen. The slide is information-free dead air — the crawfish drifts, nothing is revealed, and the viewer has no reason to stay for a payoff they haven't been promised. The second slow slide is safer because the viewer has already bought in once.\n\n**Fix:** make the first slide the transition, not a pause. Don't wait for it to finish. Overlay the second question on screen while the crawfish is still sliding — **\"Next: How many ___ is too many?\"** — and let question two's countdown start the instant the first result lands. The slide keeps its drama without costing a spare second.\n\nAlso: the 2-second countdown is fine, but the result needs to be readable in one glance, or viewers will swipe while decoding it."
+  }
+ ],
+ "missed": []
+}

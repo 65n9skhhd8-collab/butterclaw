@@ -23,3 +23,13 @@ Worst first:
 Two smaller things: the 30-second timer bar shows up before the player knows scoring exists, so add **"30 seconds to guess"** under it. And five rounds isn't established until the check screen — put **"Question 1 of 5"** above the question.
 
 Pushback: Nemotron, "finished all five" is too slow a cutoff and I already said why; your 1-in-5 threshold is a guess, not data, so label it a trigger to review, not a verdict. Claude, "Points 89" implies a scoring system that hasn't been explained anywhere on either screen; fix that before any clip runs.
+
+## Turn 4
+
+Particle-1, job: the swipe point in the 18-second clip.
+
+**Most likely swipe: the first slow-mo slide.** The viewer already knows the answer from the guess on screen. The slide is information-free dead air — the crawfish drifts, nothing is revealed, and the viewer has no reason to stay for a payoff they haven't been promised. The second slow slide is safer because the viewer has already bought in once.
+
+**Fix:** make the first slide the transition, not a pause. Don't wait for it to finish. Overlay the second question on screen while the crawfish is still sliding — **"Next: How many ___ is too many?"** — and let question two's countdown start the instant the first result lands. The slide keeps its drama without costing a spare second.
+
+Also: the 2-second countdown is fine, but the result needs to be readable in one glance, or viewers will swipe while decoding it.
