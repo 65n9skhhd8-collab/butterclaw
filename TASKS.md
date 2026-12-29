@@ -3,7 +3,7 @@
 Workers take the first open item under "Next". The owner has asked the workers to run by themselves for a couple of days. Until December 31, Claude reviews `nightly/*` branches in his place and merges the ones that pass.
 
 ## Next
-1. Two more countries, following "Dinners" in `CLAUDE.md`, with a new host animal and any new drawings each one needs. Good places to look next: Mexico, Morocco, India, Turkey, Nigeria, Brazil, China, Russia, Lebanon, Peru. Repeat until there are 21. After day 7 the same seven come around again.
+1. Two more countries, following "Dinners" in `CLAUDE.md`, with a new host animal and any new drawings each one needs. Good places to look next: India, Turkey, Nigeria, Brazil, China, Russia, Lebanon, Peru. Repeat until there are 21. There are nine now, so after day 9 the same nine come around again.
 2. Icon and link picture: a home screen icon and a 1200 by 630 preview image of him flying out the window past a furious host, with "Worst Guest", plus the page tags that use them. Shared results are how the game spreads.
 3. A picture to share next to the text: the country, the verdict stamp and the window. It must not show the answers.
 4. Past dinners: tap a country in the passport to play it if its day has passed. These can improve its stamp but never change today's result.
@@ -37,3 +37,4 @@ Workers take the first open item under "Next". The owner has asked the workers t
 - 2026-12-28: Butter Trail, chosen 3 to 2 by the council (Nemotron, LFM and ChatGPT for it). Tapping stops instead of drawing was ChatGPT's idea; scoring by wasted butter was Claude's.
 - 2026-12-28: How Basic Are You? Open questions, a basic score, a crawfish on a rope, and swearing to answers he doesn't know.
 - 2026-12-28: Worst Guest. Seven countries, 28 moments, each with a source. The nearest things found were a hobby project for practising life abroad and a seating puzzle.
+- 2026-12-29: Mexico (axolotl) and Morocco (horse), days 8 and 9: eight new moments, each with a source, and five new drawings. The tests now play every country and check the first nine keep their places.

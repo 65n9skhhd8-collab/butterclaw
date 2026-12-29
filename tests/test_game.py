@@ -43,11 +43,14 @@ with sync_playwright() as p:
     t = pg.inner_text("#card"); check("two strikes and you're thrown out", "Thrown out" in t and "Tomorrow: Italy" in t)
     s = pg.evaluate("text()"); check("the shared text says so", "thrown out of dinner in Japan" in s and s.count("\U0001F7E5") == 2, s.replace("\n", " / "))
     pg.click("#again"); put(pg, 2); check("going back to apologize doesn't change the result", pg.evaluate("rec().r.length") == 3)
-    for d in range(1, 8):
+    firsts = pg.evaluate("DINNERS.slice(0,9).map(d=>d.id).join(' ')")
+    check("countries keep their places, so nobody's day changes", firsts == "japan italy ethiopia georgia france korea thailand mexico morocco", firsts)
+    check("every country has its own host", pg.evaluate("new Set(DINNERS.map(d=>d.host)).size===DINNERS.length"))
+    for d in range(1, pg.evaluate("DINNERS.length") + 1):
         q = page(day=d); q.click("#go"); adv(q, .3); shot(q, f"c{d}")
         for i in range(4): put(q, 2); q.click("#next"); adv(q, .1)
         q.wait_for_timeout(60); ok = "Adopted" in q.inner_text("#card"); adv(q, .3)
-        if d in (2, 7): shot(q, f"d{d}")
+        if d in (2, 7, 8, 9): shot(q, f"d{d}")
         check(f"day {d} can be done perfectly", ok, q.evaluate("D.name"))
     q = page(); q.click("#go"); adv(q, 21); check("freezing up is not a strike", q.evaluate("rec().r[0]") == 1)
     d = page(url=URL + "#out-italy"); shot(d, "9-dare"); check("dare link works", "thrown out of Italy" in d.inner_text("#card"))
