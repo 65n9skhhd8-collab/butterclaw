@@ -77,32 +77,6 @@ def main(path):
     n, seats, replies, missed = todo[-1], members(folder), [], []
     decided = (folder / "decision.md").read_text() if (folder / "decision.md").exists() else ""
     recent = [x for x in transcript(folder) if int(x[1]) > int(n) - 4]
-    chat = transcript(folder)
-    (folder / "bots").mkdir(exist_ok=True)
-    quote = lambda t: "\n".join(("> " + l).rstrip() for l in t.splitlines())
-    log = [f"# Chat log: {folder.name}", "", "Claude and free models from other companies, word for word.", ""]
-    bots, last = {}, None
-    for who, n, text in chat:
-        if n != last:
-            log += [f"## Turn {int(n)}", ""]; last = n
-        log += [f"### {who}", "", quote(text), ""]
-        bots.setdefault(who, []).append(f"## Turn {int(n)}\n\n{text}\n")
-    for r in sorted((folder / "turns").glob("*-replies.json")):
-        for x in json.loads(r.read_text())["missed"]:
-            log.append(f"- Turn {int(r.name[:2])}, no reply: {x}")
-    (folder / "chat-log.md").write_text("\n".join(log) + "\n")
-    for who, parts in bots.items():
-        name = who.replace(":free", "").replace("/", "_").lower()
-        (folder / "bots" / f"{name}.md").write_text(f"# {who}\n\n" + "\n".join(parts))
-
-def main(path):
-    folder = pathlib.Path(path)
-    todo = [t for t in sorted((folder / "turns").glob("*-claude.md")) if not (folder / "turns" / f"{t.name[:2]}-replies.json").exists()]
-    if not todo:
-        write(folder); return
-    if not ask.KEY:
-        print("OPENROUTER_API_KEY is not set, so nobody was asked."); return
-    n, seats, replies, missed = todo[-1].name[:2], members(folder), [], []
     chat = "\n\n".join(f"[{w}]\n{t}" for w, _, t in recent)
     prompt = f"You are {{ME}} in a group chat about Butterclaw. What has been decided:\n\n{decided}\n\nThe latest messages:\n\n{chat}\n\nYou are {{ME}}. Write your next message. Do the job the latest message gives to you, and only yours."
     asked = set()
