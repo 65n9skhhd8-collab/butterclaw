@@ -8,6 +8,7 @@ Workers take the first open item under "Next". The owner has asked the workers t
 3. A manifest so people can add the game to their Home Screen, using `brand/icon-180.png` and `brand/icon-512.png`. Test that the page still opens with no errors.
 
 ## Done
+- 2026-12-29: From the Critic: three hosts now stand there and react to the greetings, which also show how they sound. The number stop piles up as many things as you guess.
 - 2026-12-29: New players land straight in the first question. Missed days can be played. Countdown to the next trip. Visits are counted.
 - 2026-12-29: Worst Guest became one stop in a bigger daily trip: Butterclaw World Test. Ten days, five kinds of stops, a map that colors in, a picture to share.
 - 2026-12-28: Guess-the-number game with 14 days of questions, timer, slow-motion reveal, streaks, score sharing and dare links.

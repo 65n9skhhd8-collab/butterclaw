@@ -96,6 +96,8 @@ with sync_playwright() as p:
     x0 = pg.evaluate("V.x"); keep = pg.evaluate("pin.join()"); pg.mouse.move(200, 250); pg.mouse.down(); pg.mouse.move(120, 250, steps=5); pg.mouse.up(); check("dragging moves the map, not the pin", pg.evaluate("V.x") > x0 and pg.evaluate("pin.join()") == keep)
     check("distances are right", pg.evaluate("(()=>{const a=distance([2.35,48.85],['FRA']).km,b=distance([-0.1,51.5],['FRA']).km,c=distance([-90,30],['JPN']).km;return a===0&&b>90&&b<220&&c>9500&&c<11800})()"))
     check("one trip a day from December 29", pg.evaluate("(()=>G.day(1)===DAYS[0]&&G.day(DAYS.length+1)===DAYS[0])()"))
+    pg = page(); pg.evaluate("save.days[1]={s:[1,1,1,1]};stop()"); pg.wait_for_timeout(120); same = pg.evaluate("pile.n===+$('slide').value"); pg.evaluate("()=>{$('slide').value=5;$('slide').oninput()}")
+    check("the pile matches the guess", same and pg.evaluate("pile.n") == 5 and pg.evaluate("pile.img.naturalWidth>0"))
     d = page(url=URL + "#d1-74"); check("a friend's link sets the score to beat", "got 74" in d.inner_text("#intro")); d = page(url=URL + "#d1-999"); check("a silly link is ignored", "999" not in d.inner_text("#intro"))
 
     for w, h in [(360, 560), (375, 667), (414, 896), (768, 1024), (1280, 800)]:
