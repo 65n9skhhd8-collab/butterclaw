@@ -3,3 +3,5 @@ Butterclaw is a free daily browser game. A cartoon crawfish has a strong opinion
 It launched today with almost no players. There is no server, so it cannot show what other players guessed.
 
 What is the biggest reason a stranger would play once and never come back, and what is the one change you would make first? It has to be something one developer could build in a day without a server.
+
+Answer in plain words. No bullet lists longer than three items.
