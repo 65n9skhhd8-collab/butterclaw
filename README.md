@@ -2,7 +2,7 @@
 
 How worldly are you? A crawfish named Butterclaw makes five stops around the world every day, and no two are alike: find it on the map, crack a saying, get through dinner without being thrown out the window, match three hellos, and guess a number. One score out of 100, and every country you get right is colored in on your map.
 
-Play: https://65n9skhhd8-collab.github.io/butterclaw/
+Play: https://butterclawgame.github.io (the copy at https://65n9skhhd8-collab.github.io/butterclaw/ stays up for old links)
 
 - `index.html`: the game. No build step.
 - `days.js`: each day's questions and where each fact comes from. Add new days at the end.

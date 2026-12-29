@@ -48,3 +48,7 @@ The idea in one line: **How worldly are you?** Butterclaw the crawfish makes fiv
 
 ## The village
 Several AIs work here. `village/README.md` has each job and the shared board. Do only your own job.
+
+## Two addresses
+- People play at https://butterclawgame.github.io. That repo copies `index.html`, every `.js` file and `brand/` from `main` here once an hour. Make changes here, never there.
+- Keep the old address working too. Posts already link to it, so never rename this repo or the account.
