@@ -53,3 +53,13 @@ Star: A falling satellite that crushes the next hold before you reach it.
 **2. Hold Order.** Rule: Rank five kitchen holds from coolest to hottest by material only. Example: wood spoon, copper pot, cast iron skillet; answer: spoon, pot, skillet. Paste: `Butterclaw #12 — Climb: Cool→Hot — 🪵🍳🔥`
 
 **3. Butter Split.** Rule: Slice the stick at marks so each piece fills a pan shadow exactly. Example: shadows need half, quarter, quarter; answer: cut at half and three-quarter marks. Paste: `Butterclaw #12 — Cuts: 2 — 🧈|🧈|🧈`
+
+## Turn 7
+
+Vote C. Touch-friendly, instant to learn, under two minutes, and the pasted smear trail is a shareable signature without spoiling the solution.
+
+B is the likely winner otherwise, and its fatal flaw is brute force: five ingredients can be shuffled into place by trial in seconds, so the result feels like luck, not sharp thinking.
+
+Make C worth arguing: after you finish, overlay a faint ghost of a friend’s path on your screen so you can compare routes directly.
+
+VOTE: C

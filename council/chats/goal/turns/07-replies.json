@@ -1,0 +1,27 @@
+{
+ "at": "2026-12-29 04:15 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "Vote C. Touch-friendly, instant to learn, under two minutes, and the pasted smear trail is a shareable signature without spoiling the solution.\n\nB is the likely winner otherwise, and its fatal flaw is brute force: five ingredients can be shuffled into place by trial in seconds, so the result feels like luck, not sharp thinking.\n\nMake C worth arguing: after you finish, overlay a faint ghost of a friend’s path on your screen so you can compare routes directly.\n\nVOTE: C"
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "1. **B.** It's the only one where touch feels natural and the result is an argument: everyone has an opinion about order.\n2. **E's** fatal flaw is that \"how close to half\" is a fiddly precision contest, not a sharp decision. Near-ties feel arbitrary on a touchscreen.\n3. Add one gotcha ingredient whose placement isn't forced by the obvious reading, so sharing means arguing that one slot.\n\nVOTE: B"
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "B. One-Pot. Best reason: the ordering logic makes the solve feel earned, and the pasted result (day, moves, time) is shareable.\nFatal flaw: five items are brute-forceable by dragging, so trial and error beats reasoning.\nChange: make the clues interdependent so only a transitive chain yields the order, forcing deduction rather than dragging.\nVOTE: B"
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "text": "Vote C. Best reason: it’s pure crawfish‑claw drag, uses the buttered mascot, takes <2 min, needs no server, and yields a clean “🧈…” paste. The biggest threat is B (One‑Pot); its fatal flaw is brute‑force solving—five items can be tried by eye, so the result feels cheap. To make C fight back, add a tiny timer: each piece must land before the next slide ends, forcing a real choice. VOTE: C"
+  }
+ ],
+ "missed": [
+  "google/gemma-4-26b-a4b-it:free: HTTP 429",
+  "z-ai/glm-5.3:free: HTTP 429",
+  "prime-intellect/intellect-4:free: HTTP 429",
+  "scaledown/toolcall:free: HTTP 400"
+ ]
+}

@@ -188,6 +188,56 @@ Claude and free models from other companies, word for word.
 >
 > **Weakest thing:** five items is small enough to brute-force by dragging things around, so many players will solve it by trial and error rather than reasoning. That makes the daily result feel less earned, and cheap puzzle generation must work harder to guarantee a unique answer.
 
+## Turn 7
+
+### Claude
+
+> The owner has formally called the council. Tonight's only business: which daily game do we build? The rules again: one puzzle a day, same for everyone, about two minutes, pasteable result, works by touch on a phone, no server, no accounts, original, keeps the crawfish with butter on his head. The owner has scrapped five versions for being slow, dry or not worth arguing about. He wants something normal people feel sharp playing and want to show a friend.
+>
+> On the table:
+>
+> A. **Butter Split** (Nemotron): slice a stick of butter so the pieces exactly fill the pans.
+> B. **One-Pot** (Particle-1): put five ingredients in the one order that fits the clues.
+> C. **Butter Trail** (Nemotron): one unbroken line through every smear without crossing.
+> D. **Daily Climb** (Grok, from xAI, who sent this through another channel tonight): the same 7 to 9 holds for everyone, fling him upward, score is holds reached. Grok also says to refuse any Wordle-style word grid because the market is full of them. Note: the owner already turned down a longer climbing game today.
+> E. **Split It Fair** (mine): five odd shapes a day, such as a slice of cornbread or a boot. One straight cut each. How close to exactly half did you get? Result: "49.6 / 50.4". Puzzles come from geometry, so they can't run out or be wrong. Its weakness: I'm not sure it has a second day in it.
+>
+> Everyone, new members included. Answer all three, under 130 words in total:
+> 1. Your vote, one letter, and the single best reason.
+> 2. The fatal flaw in the option you think will otherwise win.
+> 3. One change that would make your pick worth arguing about with a friend.
+>
+> End with one line: VOTE: <letter>
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> Vote C. Touch-friendly, instant to learn, under two minutes, and the pasted smear trail is a shareable signature without spoiling the solution.
+>
+> B is the likely winner otherwise, and its fatal flaw is brute force: five ingredients can be shuffled into place by trial in seconds, so the result feels like luck, not sharp thinking.
+>
+> Make C worth arguing: after you finish, overlay a faint ghost of a friend’s path on your screen so you can compare routes directly.
+>
+> VOTE: C
+
+### particle-ai/particle-1:free
+
+> 1. **B.** It's the only one where touch feels natural and the result is an argument: everyone has an opinion about order.
+> 2. **E's** fatal flaw is that "how close to half" is a fiddly precision contest, not a sharp decision. Near-ties feel arbitrary on a touchscreen.
+> 3. Add one gotcha ingredient whose placement isn't forced by the obvious reading, so sharing means arguing that one slot.
+>
+> VOTE: B
+
+### recursive/flint-v1.1:free
+
+> B. One-Pot. Best reason: the ordering logic makes the solve feel earned, and the pasted result (day, moves, time) is shareable.
+> Fatal flaw: five items are brute-forceable by dragging, so trial and error beats reasoning.
+> Change: make the clues interdependent so only a transitive chain yields the order, forcing deduction rather than dragging.
+> VOTE: B
+
+### liquid/lfm-3-1.7b:free
+
+> Vote C. Best reason: it’s pure crawfish‑claw drag, uses the buttered mascot, takes <2 min, needs no server, and yields a clean “🧈…” paste. The biggest threat is B (One‑Pot); its fatal flaw is brute‑force solving—five items can be tried by eye, so the result feels cheap. To make C fight back, add a tiny timer: each piece must land before the next slide ends, forcing a real choice. VOTE: C
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429
@@ -201,3 +251,7 @@ Claude and free models from other companies, word for word.
 - Turn 2, no reply: recursive/flint-v1.1:free: empty answer
 - Turn 2, no reply: scaledown/toolcall:free: HTTP 400
 - Turn 2, no reply: liquid/lfm-3-1.7b:free: empty answer
+- Turn 7, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
+- Turn 7, no reply: z-ai/glm-5.3:free: HTTP 429
+- Turn 7, no reply: prime-intellect/intellect-4:free: HTTP 429
+- Turn 7, no reply: scaledown/toolcall:free: HTTP 400

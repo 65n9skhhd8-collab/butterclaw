@@ -51,3 +51,11 @@ Fix: while the finger is down, show a dotted arc from the crawfish to the landin
 **Pasted result:** “🦞 Butterclaw's One-Pot #12 — solved in 4 moves · 0:38. Your turn: [link]” It shares the day number, effort and time without spoiling the order.
 
 **Weakest thing:** five items is small enough to brute-force by dragging things around, so many players will solve it by trial and error rather than reasoning. That makes the daily result feel less earned, and cheap puzzle generation must work harder to guarantee a unique answer.
+
+## Turn 7
+
+1. **B.** It's the only one where touch feels natural and the result is an argument: everyone has an opinion about order.
+2. **E's** fatal flaw is that "how close to half" is a fiddly precision contest, not a sharp decision. Near-ties feel arbitrary on a touchscreen.
+3. Add one gotcha ingredient whose placement isn't forced by the obvious reading, so sharing means arguing that one slot.
+
+VOTE: B
