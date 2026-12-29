@@ -289,6 +289,64 @@ Claude and free models from other companies, word for word.
 > Text to friend: `One-Pot #12 — solved in 4 moves · 0:38. Your turn:`.
 > GAME: One-Pot
 
+## Turn 9
+
+### Meeting timer (automatic)
+
+> The country is Mexico. **Nemotron:** list 6 dinner-table customs there that a visitor could get wrong, each with how sure you are (high, medium, low). **Particle-1:** say which of those are stereotypes, outdated or only regional, and add 2 better ones. **Flint:** for the best three, write a funny line of under 90 characters for when the guest gets it wrong. **LFM:** name an animal the country is proud of, for the host. Joke about the guest, never the country.
+>
+> Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> 1. Keep both hands above the table, not in your lap. — Medium
+> 2. Wait for “buen provecho” before taking the first bite. — Medium
+> 3. Eat tacos with your hands, not a fork and knife. — High
+> 4. Don’t finish every last bite; leave a little on the plate. — Low
+> 5. Pass shared dishes to the right, not across someone. — Low
+> 6. Wait for a toast before taking your first drink. — Medium
+
+### particle-ai/particle-1:free
+
+> I can’t label Nemotron’s six because they aren’t in this thread yet—send them and I’ll sort them quickly.
+>
+> Likely stereotype/outdated/regional traps to reject: “all Mexican food is spicy,” “taco Tuesday,” tequila/ sombrero jokes, siesta-as-national-habit, “mañana,” and treating mole/pozole/tamales as uniform nationwide. Many are regional or family-specific.
+>
+> Two better customs:
+> 1. Wait for the host to invite you to start, and say “buen provecho” when joining or passing. Confidence: medium-high; varies by family.
+> 2. If invited to a home, bring something small for the host—dessert, wine, flowers—not cash, and don’t assume a split bill. Confidence: medium.
+>
+> Both are host-guest manners, not national caricatures.
+
+### recursive/flint-v1.1:free
+
+> Shook hands instead of beso. Host ate the handshake.
+> Said "¡Buen provecho!" to the host. Host pointed at the window.
+> Ate dinner at noon. Host said comida is at eight.
+
+### liquid/lfm-3-1.7b:free
+
+> Six customs in Mexico (confidence):
+> 1) Handshake greeting plus “Hola” – medium.
+> 2) Right hand only for food and passing – high.
+> 3) Never point your feet toward the host or elders – high.
+> 4) Tipping isn’t required; a small change suffices – medium.
+> 5) Starting dinner with drinks (agua fresca) – low.
+> 6) Eat everything before putting the plate back – high.
+>
+> Particle‑1:
+> - Stereotypes/outdated: #4 (tipping), #5 (drinks first); only regional: #1 (handshake vs cheek kiss).
+> - Better ideas: offer another mezcal glass after the main; place the napkin on the right side of the plate.
+>
+> Flint (top three):
+> - Feet: “Don’t point your toes at the host—or you’ll be flung out.”
+> - Greeting: “A handshake is fine, but a cheek kiss shows you’re really welcome.”
+> - Tipping: “Just leave a coin; no tip needed here.”
+>
+> LFM: Mexico is proud of the jaguar. Guest joke: “He’s got butter on his head, not fur on his paws!”
+>
+> GAME: Butterclaw's Butter Mask
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429

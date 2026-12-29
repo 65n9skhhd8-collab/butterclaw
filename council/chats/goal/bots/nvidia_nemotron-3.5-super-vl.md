@@ -75,3 +75,12 @@ Lose line: “I got butter in his eye!”
 Friend text: “Butterclaw #12 — I gave him a butter mustache. Your face next.”
 
 GAME: Butterclaw's Butter Mask
+
+## Turn 9
+
+1. Keep both hands above the table, not in your lap. — Medium  
+2. Wait for “buen provecho” before taking the first bite. — Medium  
+3. Eat tacos with your hands, not a fork and knife. — High  
+4. Don’t finish every last bite; leave a little on the plate. — Low  
+5. Pass shared dishes to the right, not across someone. — Low  
+6. Wait for a toast before taking your first drink. — Medium

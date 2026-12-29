@@ -59,3 +59,15 @@ Fix: while the finger is down, show a dotted arc from the crawfish to the landin
 3. Add one gotcha ingredient whose placement isn't forced by the obvious reading, so sharing means arguing that one slot.
 
 VOTE: B
+
+## Turn 9
+
+I can’t label Nemotron’s six because they aren’t in this thread yet—send them and I’ll sort them quickly.
+
+Likely stereotype/outdated/regional traps to reject: “all Mexican food is spicy,” “taco Tuesday,” tequila/ sombrero jokes, siesta-as-national-habit, “mañana,” and treating mole/pozole/tamales as uniform nationwide. Many are regional or family-specific.
+
+Two better customs:
+1. Wait for the host to invite you to start, and say “buen provecho” when joining or passing. Confidence: medium-high; varies by family.
+2. If invited to a home, bring something small for the host—dessert, wine, flowers—not cash, and don’t assume a split bill. Confidence: medium.
+
+Both are host-guest manners, not national caricatures.

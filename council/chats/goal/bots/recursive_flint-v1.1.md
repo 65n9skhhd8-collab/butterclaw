@@ -15,3 +15,9 @@ Rule: Bonk robots; pop heads with the frying pan in 90 seconds.
 3. When you lose: "I missed."
 4. Send friend: "Butterclaw office: I popped some heads."
 GAME: Butterclaw's Office
+
+## Turn 9
+
+Shook hands instead of beso. Host ate the handshake.
+Said "¡Buen provecho!" to the host. Host pointed at the window.
+Ate dinner at noon. Host said comida is at eight.
