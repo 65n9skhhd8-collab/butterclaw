@@ -1,5 +1,5 @@
 name: Council clock
-# Starts a council meeting every three hours. The code and the chat live on the council branch.
+# Starts one council meeting every three hours. The code and the chat live on the council branch.
 on:
   schedule:
     - cron: "17 */3 * * *"
