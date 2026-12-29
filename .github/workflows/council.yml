@@ -1,0 +1,28 @@
+name: Council
+# Runs only on pushes to the council branch, which only the owner and his AIs can make.
+on:
+  push:
+    branches: [council]
+    paths: ["council/questions/**"]
+permissions:
+  contents: write
+concurrency: council
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask every question that has no log yet
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          for q in council/questions/*.md; do
+            [ -f "council/logs/$(basename "$q")" ] || python3 council/ask.py "$q"
+          done
+      - name: Save the logs
+        run: |
+          git config user.name "council"
+          git config user.email "council@users.noreply.github.com"
+          git add council/logs
+          git diff --cached --quiet || { git commit -m "Council log"; git pull --rebase -q; git push; }
