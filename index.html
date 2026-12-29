@@ -2,23 +2,32 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>Butterclaw</title>
-<meta name="description" content="Butter one trail to the door. Get every snack. Waste no butter. Three tables a day.">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>How Basic Are You?</title>
+<meta name="description" content="Five questions. Say something he wouldn't think of. Find out how basic you are.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&family=Anton&family=Fira+Sans:wght@500;700&display=swap">
 <style>
-:root{color-scheme:light;--ink:#1c1411;--red:#cf2f1b;--paper:#f1f5e4;--mus:#eeae1a}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0;overflow:hidden;background:#1c1411;color:var(--ink);font:500 16px/1.4 "Fira Sans",system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
-#game{position:relative;height:100dvh;max-width:560px;margin:auto;overflow:hidden;background:var(--mus)}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer}
-button{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.02em;min-height:50px;padding:0 18px;border:0;border-radius:3px;background:var(--ink);color:var(--paper);cursor:pointer}
-button:focus-visible,canvas:focus-visible{outline:3px solid #1f5fa8;outline-offset:-3px}
-button:disabled{opacity:.35;cursor:default}
-#hud{position:absolute;left:14px;right:14px;top:max(10px,env(safe-area-inset-top));pointer-events:none}
-#hud .a{display:flex;justify-content:space-between;align-items:center;gap:8px;font:400 24px/1.1 Anton,Impact,sans-serif}
-#hud button{pointer-events:auto;min-height:44px;font-size:17px;padding:0 13px}#sound{width:46px;padding:0;display:grid;place-items:center}
-#say{margin:6px 0 0;font:400 25px/1.15 Anton,Impact,sans-serif;text-align:center;min-height:30px}
+:root{color-scheme:light;--ink:#1c1411;--red:#cf2f1b;--paper:#f1f5e4;--mus:#eeae1a;--blue:#1f5fa8}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#1c1411;color:var(--ink);font:500 16px/1.4 "Fira Sans",system-ui,sans-serif;overscroll-behavior:none}
+#game{position:fixed;top:0;left:0;right:0;height:100dvh;max-width:560px;margin:auto;overflow:hidden;background:var(--mus);display:flex;flex-direction:column}
+#stage{position:relative;flex:1;min-height:110px;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+button{font:400 22px/1 Anton,Impact,sans-serif;letter-spacing:.02em;min-height:52px;padding:0 18px;border:0;border-radius:3px;background:var(--ink);color:var(--paper);cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+#sound{position:absolute;right:12px;top:max(10px,env(safe-area-inset-top));width:46px;min-height:46px;padding:0;display:grid;place-items:center}
+#basic{position:absolute;left:14px;top:max(8px,env(safe-area-inset-top));font:400 40px/1 Anton,Impact,sans-serif}#basic small{display:block;font-size:16px;line-height:1.3}
+#stamp{position:absolute;left:50%;top:50%;padding:0 20px;border:7px solid currentColor;background:#fffdf4;font:400 clamp(46px,16vw,84px)/1.2 Anton,Impact,sans-serif;white-space:nowrap;transform:translate(-50%,-50%) rotate(-8deg);animation:slam .28s cubic-bezier(.2,1.6,.4,1)}
+@keyframes slam{0%{transform:translate(-50%,-50%) rotate(-22deg) scale(3);opacity:0}100%{transform:translate(-50%,-50%) rotate(-8deg) scale(1);opacity:1}}
+#card{flex:none;padding:14px 16px max(16px,env(safe-area-inset-bottom));background:var(--paper);border-top:5px solid var(--ink)}
+#card h1{margin:0;font:400 clamp(27px,8vw,40px)/1.08 Anton,Impact,sans-serif;text-wrap:balance}
+#card h1.big{font-size:clamp(44px,14vw,72px)}
+#card p{margin:8px 0 0}#card .sub{font-size:18px;font-weight:700}
+#time{height:9px;margin:-14px -16px 12px;background:#1c141122}#time i{display:block;height:100%;width:100%;background:var(--red);transform-origin:left}
+#f{display:flex;gap:8px;margin-top:12px}#a{flex:1;height:54px;padding:0 14px;border:4px solid var(--ink);border-radius:3px;background:#fffdf4;color:var(--ink);font:700 20px "Fira Sans",system-ui,sans-serif}#f button{background:var(--red);color:#fff}
+#hint{min-height:23px;font-weight:700;color:var(--red)}
+.wide{width:100%;margin-top:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.red{background:var(--red);color:#fff}
+.five{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0;list-style:none}.five li{padding:3px 10px;border:2px solid var(--ink);background:#fffdf4;font-weight:700}.five .me{background:var(--red);color:#fff}
 #panel{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(92%,390px);transform:translateX(-50%) rotate(-.8deg);padding:14px 18px 24px;background:repeating-linear-gradient(#0000 0 27px,#9dbb9a66 27px 28px),var(--paper);font:700 18px/28px "Anonymous Pro",ui-monospace,monospace;filter:drop-shadow(0 3px 0 #0005);--z:9px;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 100%}
 #panel[hidden]{display:none}#panel p{margin:0}
 #panel .top{display:flex;justify-content:space-between;color:#2e6b3c;font-size:15px;border-bottom:2px solid #2e6b3c}#panel .no{color:var(--red)}
@@ -26,75 +35,63 @@ button:disabled{opacity:.35;cursor:default}
 #panel .line{display:flex;gap:6px;align-items:baseline}#panel .line::before{content:"";order:1;flex:1;border-bottom:2px dotted #1c141177;transform:translateY(-4px)}#panel .line b{order:2}
 #panel .stamp{position:absolute;right:12px;top:52px;padding:2px 12px;border:4px solid var(--red);color:var(--red);font:400 32px/1.25 Anton,Impact,sans-serif;letter-spacing:.05em;transform:rotate(9deg);mix-blend-mode:multiply}
 #panel .row{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:10px}#panel #share{background:var(--red);color:#fff;font-size:18px;padding:0 8px}
+#panel{max-height:calc(100% - 24px);overflow:auto}#panel .line b{text-align:right;overflow-wrap:anywhere}#panel .line .t{display:inline-block;width:12px;height:12px;margin-right:7px;border:2px solid var(--ink)}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-height:520px){#card h1{font-size:25px}#card .sub{font-size:16px}#card{padding-top:10px}#time{margin-top:-10px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div id="game">
-  <canvas id="cv" tabindex="0" role="application" aria-label="Snacks on a table. Tap them in order to butter a trail to the door. With a keyboard, arrow keys pick the next stop, Enter butters to it, Backspace scrapes the last bit back."></canvas>
-  <div id="hud"><div class="a"><span id="tbl"></span><span style="display:flex;gap:6px"><button id="undo">Scrape back</button><button id="sound"></button></span></div><p id="say"></p></div>
-  <div id="panel" hidden></div><p id="live" aria-live="polite"></p>
+  <div id="stage"><canvas id="cv" aria-hidden="true"></canvas><div id="basic" hidden></div><button id="sound"></button><div id="stamp" hidden></div></div>
+  <div id="card"></div><div id="panel" hidden></div><p id="live" aria-live="polite"></p>
 </div>
+<script src="questions.js"></script>
 <script>
 /* ---------- Settings for your own site ---------- */
 // Web address added to shared results. It's whatever address the game is opened at, so a new domain needs no change here.
 const SITE = location.protocol==='https:' ? location.origin + location.pathname.replace(/index\.html$/,'') : '';
-const ads = { between(){ return Promise.resolve(); } };   // connect an ad network here: runs once, after the day's last table
+const ads = { between(){ return Promise.resolve(); } };   // connect an ad network here: runs once, after the day's last question
 
-/* ---------- Rules (no page code). The table is 10 wide and 11 tall, y goes down. ---------- */
+/* ---------- Rules (no page code) ---------- */
 const G = (() => {
-  const W=10,H=11,SIZES=[5,7,9],ROOM=[1.6,1.45,1.4],HARD=[1.02,1.07,1.1]; // snacks, butter you get against the perfect trail, how badly "nearest first" must do
-  function rng(s){return () => {s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
-  const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
-  const side=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x);
-  const cross=(a,b,c,d)=>side(a,b,c)*side(a,b,d)<0&&side(c,d,a)*side(c,d,b)<0;
-  const off=(p,a,b)=>{const l=dist(a,b)**2,t=Math.max(0,Math.min(1,((p.x-a.x)*(b.x-a.x)+(p.y-a.y)*(b.y-a.y))/l));return Math.hypot(p.x-a.x-t*(b.x-a.x),p.y-a.y-t*(b.y-a.y))};
-  const length=(p,o)=>{let s=0;for(let i=1;i<o.length;i++)s+=dist(p[o[i-1]],p[o[i]]);return s};
-  // The shortest trail from the first point to the last through all the others. Exact, checked against every order in the tests.
-  function best(p){
-    const n=p.length-2,F=1<<n,c=new Float64Array(F*n).fill(1e9),from=new Int8Array(F*n).fill(-1);
-    for(let i=0;i<n;i++)c[(1<<i)*n+i]=dist(p[0],p[i+1]);
-    for(let m=1;m<F;m++)for(let i=0;i<n;i++){const v=c[m*n+i];if(v>=1e9)continue;for(let j=0;j<n;j++)if(!(m>>j&1)){const k=(m|1<<j)*n+j,w=v+dist(p[i+1],p[j+1]);if(w<c[k]){c[k]=w;from[k]=i}}}
-    let e=0,b=1e9;for(let i=0;i<n;i++){const v=c[(F-1)*n+i]+dist(p[i+1],p[n+1]);if(v<b){b=v;e=i}}
-    const o=[n+1];let m=F-1;while(e>=0){o.unshift(e+1);const q=from[m*n+e];m&=~(1<<e);e=q}o.unshift(0);return{order:o,len:b};
+  const N=5,SECONDS=25;
+  // tier: how basic (100 is as basic as it gets), the word stamped on it, and its color
+  const TIER={b:[100,'BASIC','#cf2f1b'],c:[70,'COMMON','#d9591a'],d:[35,'NOT BAD','#1f5fa8'],r:[0,'RARE','#2e8b57'],s:[20,'SWORN','#6d3f94'],x:[100,'NOTHING','#1c1411']};
+  const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/&/g,' and ').replace(/['\u2019`]/g,'').replace(/[^a-z0-9%]+/g,' ').trim();
+  const SKIP=new Set(['a','an','the','some','my','your','their','his','her','our','of','to','is','are','was','were','really','just','being','having','getting','i','im','it','its','that','you','youre','they','and']);
+  const stem=w=>w.length>4&&w.endsWith('ies')?w.slice(0,-3)+'y':w.length>4&&/(ch|sh|x|ss)es$/.test(w)?w.slice(0,-2):w.length>3&&w.endsWith('s')&&!w.endsWith('ss')?w.slice(0,-1):w;
+  const words=s=>{const a=norm(s).split(' ').filter(Boolean).map(stem),b=a.filter(w=>!SKIP.has(w));return b.length?b:a};
+  function far(a,b,max){if(Math.abs(a.length-b.length)>max)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(q[j-1]+1,p[j]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]}
+  const cache=new Map();
+  function book(q){if(cache.has(q))return cache.get(q);const out=[];for(const t of'bcdr')for(const e of q[t].split(',')){const n=e.split('/');for(const a of n)out.push({t,name:n[0],w:words(a),j:words(a).join(' ')})}cache.set(q,out);return out}
+  // Find an answer on his list: exact first, then a small typo, then a listed answer inside a longer one ("my old phone charger").
+  function find(q,text){
+    const w=words(text),j=w.join(' ');if(!j)return null;const B=book(q);
+    let hit=B.find(e=>e.j===j)||B.find(e=>e.j.replace(/ /g,'')===j.replace(/ /g,''));if(hit)return hit;
+    const max=j.length>=9?2:j.length>=5?1:0;if(max){let best=null,d=9;for(const e of B){if(e.j.length<4)continue;const k=far(j,e.j,max);if(k<=max&&k<d){best=e;d=k}}if(best)return best}
+    let best=null;for(const e of B){if(e.j.length<3||e.w.length>=w.length)continue;if(e.w.every(x=>w.includes(x))&&(!best||e.w.length>best.w.length||e.w.length===best.w.length&&w.lastIndexOf(e.w.at(-1))>w.lastIndexOf(best.w.at(-1))))best=e}
+    return best&&w.length<=best.w.length+3?best:null;
   }
-  function nearest(p){const o=[0],left=new Set(p.map((_,i)=>i).slice(1,-1));while(left.size){let b=null;for(const i of left)if(b===null||dist(p[o.at(-1)],p[i])<dist(p[o.at(-1)],p[b]))b=i;o.push(b);left.delete(b)}o.push(p.length-1);return o}
-  function table(day,t){
-    const r=rng(Math.imul(day,7919)+t*104729+3),n=SIZES[t];
-    for(let go=0;;go++){
-      const p=[{x:1.4+r()*7.2,y:10.1}];const door={x:1.4+r()*7.2,y:.95};let bad=0;
-      while(p.length<=n&&bad<300){const q={x:.95+r()*8.1,y:1.9+r()*7.3};if([...p,door].every(a=>dist(a,q)>1.85))p.push(q);else bad++}
-      if(p.length<=n)continue;p.push(door);
-      if(t===0){const o=nearest(p);if(o.some((_,i)=>i>2&&o.slice(1,i-1).some((q,k)=>cross(p[o[k]],p[q],p[o[i-1]],p[o[i]]))))continue} // the first table never traps you
-      const b=best(p);if(go<400&&length(p,nearest(p))<b.len*HARD[t])continue;
-      if(go<800&&b.order.some((a,i)=>i&&p.some((q,k)=>k!==a&&k!==b.order[i-1]&&off(q,p[a],p[b.order[i-1]])<.62)))continue;
-      const kinds=p.map(()=>Math.floor(r()*6));return{p,kinds,best:b,butter:b.len*ROOM[t],room:ROOM[t]-1};
-    }
-  }
-  const start=T=>({T,o:[0],used:0,undo:1,state:'play'});
-  // Why a move isn't allowed: 'cross', 'snacks' (door too early), 'done', or null when it's fine.
-  function no(s,i){const p=s.T.p,o=s.o,a=o.at(-1);if(s.state!=='play'||o.includes(i))return'done';if(i===p.length-1&&o.length<p.length-1)return'snacks';for(let k=1;k<o.length-1;k++)if(cross(p[o[k-1]],p[o[k]],p[a],p[i]))return'cross';return null}
-  const stuck=s=>s.T.p.every((_,i)=>no(s,i));
-  function move(s,i){const why=no(s,i);if(why)return why;const d=dist(s.T.p[s.o.at(-1)],s.T.p[i]);s.o.push(i);s.used+=d;
-    if(s.used>s.T.butter+1e-9)s.state='dry';else if(i===s.T.p.length-1)s.state='out';else if(stuck(s)&&!s.undo)s.state='stuck';return null}
-  function undo(s){if(s.state!=='play'||!s.undo||s.o.length<2)return false;s.undo--;s.o.pop();s.used=length(s.T.p,s.o);return true}
-  const waste=s=>Math.max(0,(s.used/s.T.best.len-1)*100);
-  // 100 for a perfect trail, falling to 1 as the butter runs out. 0 if he never got out.
-  const points=s=>s.state==='out'?Math.max(1,Math.round(100*(1-waste(s)/(s.T.room*100)))):0;
-  return{W,H,SIZES,dist,cross,length,best,nearest,table,start,no,stuck,move,undo,waste,points};
+  // Real enough to swear to: letters, a vowel, no key mashing.
+  const wordy=s=>{const n=norm(s);return n.length>2&&/[aeiouy]/.test(n)&&!/(.)\1\1/.test(n)&&!/[bcdfghjklmnpqrstvwxz]{6}/.test(n)&&n.split(' ').length<9};
+  const day=n=>{const k=Math.floor(QUESTIONS.length/N),i=((n-1)%k+k)%k;return QUESTIONS.slice(i*N,i*N+N)};
+  const total=r=>r.length?Math.round(r.reduce((a,x)=>a+TIER[x.t][0],0)/r.length):0;
+  const TITLES=[[0,'One of one'],[8,'Suspiciously original'],[25,'Got some flavor'],[42,'Store brand'],[58,'Plain toast'],[74,'Pumpkin spice'],[90,'Human beige']];
+  const title=p=>TITLES.reduce((a,t)=>p>=t[0]?t[1]:a,'');
+  return{N,SECONDS,TIER,norm,words,find,wordy,day,total,title};
 })();
 
 /* ---------- Days and saved progress ---------- */
 const today=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,28))/864e5)+1};
-let save={};try{save=JSON.parse(localStorage.getItem('butterclaw-trail'))||{}}catch{}
-save.days=save.days||{};const store=()=>{try{localStorage.setItem('butterclaw-trail',JSON.stringify(save))}catch{}};
-let DAY=today();const rec=()=>save.days[DAY]=save.days[DAY]||{r:[]},sum=r=>r.r.reduce((a,x)=>a+x.p,0);
-function streak(){const ok=n=>(save.days[n]||{r:[]}).r.length===3;let n=ok(DAY)?DAY:DAY-1,c=0;while(ok(n)){c++;n--}return c}
-const dare=+(location.hash.match(/^#beat-(\d{1,3})$/)?.[1]||0);
+let save={};try{save=JSON.parse(localStorage.getItem('butterclaw-basic'))||{}}catch{}
+save.days=save.days||{};const store=()=>{try{localStorage.setItem('butterclaw-basic',JSON.stringify(save))}catch{}};
+let DAY=today();const rec=()=>save.days[DAY]=save.days[DAY]||{r:[]},done=n=>(save.days[n]||{r:[]}).r.length===G.N;
+function streak(){let n=done(DAY)?DAY:DAY-1,c=0;while(done(n)){c++;n--}return c}
+const dare=(location.hash.match(/^#basic-(\d{1,3})$/)||[])[1];
 
-/* ---------- Drawing ---------- */
-const $=id=>document.getElementById(id),cv=$('cv'),NOSE=1.18;let c=cv.getContext('2d');
+/* ---------- Drawing: he hangs over the pot, and basic answers let the rope out ---------- */
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),cv=$('cv'),NOSE=1.18;let c=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const P=s=>new Path2D(s),INK='#1c1411',RED='#d5341f',DARK='#9c1d10';
 const ART={
@@ -137,112 +134,92 @@ function crawfish(x,y,rot,o={}){ // o: size, flail 0-1, scream 0-1
 }
 
 
-let cw=0,ch=0,dpr=1,u=40,ox=0,oy=0,clock=0;
-function size(){const b=cv.getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);cw=b.width;ch=b.height;const w=Math.round(cw*dpr),h=Math.round(ch*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}const low=$('panel').hidden?76:$('panel').offsetHeight+22,room=ch-114-low;u=Math.max(12,Math.min(cw/G.W,room/G.H));ox=(cw-u*G.W)/2;oy=108+Math.max(0,(room-u*G.H)/2)}
+let cw=0,ch=0,dpr=1,u=40,clock=0,hang=.12,goal=.12,vel=0,swing=0,mood=0,shake=0,bits=[],dunk=0;
+function size(){const b=$('stage').getBoundingClientRect();dpr=Math.min(3,devicePixelRatio||1);cw=b.width;ch=b.height;const w=Math.round(cw*dpr),h=Math.round(ch*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}u=Math.max(18,Math.min(cw/9,ch/6.6))}
 const ink=(w=.09)=>{c.lineWidth=w;c.strokeStyle=INK;c.lineJoin=c.lineCap='round';c.stroke()};
-function snack(k,x,y,s,done){
-  c.save();c.translate(x,y);c.scale(s,s);if(done)c.globalAlpha=.42;const e=(a,b,rx,ry,f,r=0)=>{c.beginPath();c.ellipse(a,b,rx,ry,r,0,7);c.fillStyle=f;c.fill()},R=(a,b,w,h,r,f)=>{c.beginPath();c.roundRect(a,b,w,h,r);c.fillStyle=f;c.fill()};
-  if(k===0){c.rotate(-.5);R(-.62,-.27,1.24,.54,.24,'#ffd53d');ink();c.fillStyle='#d9960c';for(let i=0;i<5;i++)for(let j=0;j<2;j++)c.fillRect(-.45+i*.2,-.14+j*.17,.1,.1)}
-  if(k===1){e(0,0,.52,.42,'#cf6a4a',.4);ink();e(-.14,-.1,.13,.08,'#f0a489',.4)}
-  if(k===2){c.rotate(.5);R(-.66,-.2,1.32,.4,.2,'#a8321f');ink();c.strokeStyle='#f0a489';c.lineWidth=.07;for(const a of[-.3,0,.3]){c.beginPath();c.moveTo(a-.07,-.1);c.lineTo(a+.07,.1);c.stroke()}}
-  if(k===3){e(0,0,.46,.46,'#fff3a6');ink(.12);c.strokeStyle='#e0b416';c.lineWidth=.06;for(let i=0;i<6;i++){c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(i*1.047)*.34,Math.sin(i*1.047)*.34);c.stroke()}}
-  if(k===4){c.beginPath();c.moveTo(0,-.5);c.quadraticCurveTo(.14,-.2,.42,.02);c.quadraticCurveTo(.5,.46,0,.46);c.quadraticCurveTo(-.5,.46,-.42,.02);c.quadraticCurveTo(-.14,-.2,0,-.5);c.fillStyle='#fffdf4';c.fill();ink();c.beginPath();c.moveTo(-.1,-.1);c.quadraticCurveTo(-.2,.2,-.08,.42);c.moveTo(.1,-.1);c.quadraticCurveTo(.2,.2,.08,.42);ink(.05)}
-  if(k===5){c.beginPath();c.arc(0,.05,.36,.5,5.2);c.strokeStyle=INK;c.lineCap='round';c.lineWidth=.42;c.stroke();c.strokeStyle='#f59a72';c.lineWidth=.25;c.stroke();c.strokeStyle='#fffdf4';c.lineWidth=.05;for(const a of[1.4,2.4,3.4,4.4]){c.beginPath();c.moveTo(Math.cos(a)*.26,.05+Math.sin(a)*.26);c.lineTo(Math.cos(a)*.46,.05+Math.sin(a)*.46);c.stroke()}}
-  c.restore();
-}
-function trail(p,o,color,w,edge,part=1e9,wob=1){ // buttery line through points, up to a length
-  const pts=[];let left=part;for(let i=0;i<o.length;i++){const b=p[o[i]];if(!i){pts.push([b.x,b.y]);continue}const a=p[o[i-1]],d=G.dist(a,b),t=Math.min(1,left/d);pts.push([a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t]);left-=d;if(left<=0)break}
-  c.lineCap=c.lineJoin='round';for(const[col,ww]of[[INK,edge],[color,w]]){if(!ww)continue;c.strokeStyle=col;c.lineWidth=ww;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}return pts.at(-1);
-}
-let S=null,n=0,real=true,aim=null,bad=0,run=null,shown=0,drip=[],wait=0,mood=0;
-const at=(p,o,l)=>{for(let i=1;i<o.length;i++){const a=p[o[i-1]],b=p[o[i]],d=G.dist(a,b);if(l<=d||i===o.length-1){const t=Math.min(1,l/d);return{x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,a:Math.atan2(b.x-a.x,a.y-b.y),i}}l-=d}return{...p[o[0]],a:0,i:0}};
 function render(){
-  const T=S.T,p=T.p,D=p.length-1;c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle='#eeae1a';c.fillRect(0,0,cw,ch);c.fillStyle='#d9960c';for(let y=0,i=0;y<ch;y+=9,i++)for(let x=i%2?9:0;x<cw;x+=18){c.beginPath();c.arc(x,y,1.5,0,7);c.fill()}
-  c.setTransform(dpr*u,0,0,dpr*u,dpr*ox,dpr*oy);
-  // newspaper on the table
-  c.save();c.translate(5,5.55);c.rotate(-.012);c.fillStyle='#efe9da';c.fillRect(-4.8,-5.45,9.6,10.9);c.fillStyle='#d8d0bd';for(let k=0;k<3;k++)for(let y=-4.6;y<5.2;y+=.3)if((y*10+k*7|0)%11)c.fillRect(-4.45+k*3.05,y,2.75,.09);c.restore();
-  // the door
-  const d=p[D],open=S.o.length>=D;c.save();c.translate(d.x,d.y);c.fillStyle='#7d4a26';c.beginPath();c.roundRect(-.62,-.85,1.24,1.5,.08);c.fill();ink(.11);c.fillStyle=open?'#8fd0e8':'#5f3519';c.fillRect(-.42,-.66,.84,1.2);if(open){c.fillStyle='#5a9a4a';c.fillRect(-.42,.12,.84,.42)}else{c.fillStyle='#ffd53d';c.beginPath();c.arc(.28,0,.08,0,7);c.fill()}c.fillStyle=open?'#2e8b57':INK;c.beginPath();c.roundRect(-.5,-1.12,1,.4,.06);c.fill();c.fillStyle='#fffdf4';c.font='400 .32px Anton,Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('OUT',0,-.9);c.restore();
-  if(run&&run.show>0){c.globalAlpha=Math.min(1,run.show);c.setLineDash([.12,.28]);trail(p,T.best.order,'#1f5fa8',.15,0);c.setLineDash([]);c.globalAlpha=1}
-  if(S.o.length>1)trail(p,S.o,'#ffd53d',.3,.46,S.state==='dry'?T.butter:shown);
-  if(aim!==null&&!run){const why=G.no(S,aim),a=p[S.o.at(-1)],b=p[aim];if(why!=='done'){c.strokeStyle=why?'#cf2f1b':'#c98a00';c.lineWidth=.16;c.lineCap='round';c.setLineDash([.2,.3]);c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);c.stroke();c.setLineDash([])}}
-  const cur=run?run.pos:null;
-  for(let i=1;i<D;i++){const got=S.o.includes(i),eaten=cur?S.o.indexOf(i)<=cur.i-(cur.i<S.o.length?0:0)&&S.o.indexOf(i)>=0&&S.o.indexOf(i)<cur.i:false;if(eaten)continue;const pop=aim===i&&!run?1.18:1;c.fillStyle=got?'#ffd53d':'#fffdf4';c.beginPath();c.arc(p[i].x,p[i].y,.66*pop,0,7);c.fill();ink(.08);snack(T.kinds[i],p[i].x,p[i].y,.86*pop,0)}
-  if(aim===D&&!run){c.strokeStyle='#cf2f1b';c.lineWidth=.12;c.beginPath();c.arc(d.x,d.y-.1,1.2,0,7);c.stroke()}
-  // him
-  const me=cur||{...p[0],a:0};if(!run||run.t<run.len||S.state!=='out'){const sh=bad>0&&!calm.matches?Math.sin(clock*70)*bad*.12:0,hop=!run?Math.sin(clock*3)*.03:0;crawfish(me.x+sh,me.y+hop,run?me.a:0,{flail:run?.5:0,scream:mood,size:run?.86:.95})}
-  for(const q of drip){c.globalAlpha=Math.min(1,q.l*2);c.fillStyle=q.c;c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill()}c.globalAlpha=1;
-  if(run&&run.pot>0){const q=Math.min(1,run.pot),e=1-(1-q)*(1-q),y=me.y-9*(1-e);c.save();c.translate(me.x,y);c.fillStyle='#b9bdbd';c.beginPath();c.roundRect(-1.25,-1.3,2.5,2.2,[.3,.3,.1,.1]);c.fill();ink(.13);c.beginPath();c.moveTo(-1.45,.9);c.lineTo(1.45,.9);ink(.24);c.beginPath();c.roundRect(-.4,-1.62,.8,.3,.1);c.fill();ink(.11);c.restore()}
-  // the stick of butter you have left
-  c.setTransform(dpr,0,0,dpr,0,0);if(!$('panel').hidden)return;const bw=Math.min(cw-28,420),bx=(cw-bw)/2,by=ch-58,left=Math.max(0,1-Math.min(shown,S.used)/T.butter),need=aim!==null&&!run&&!G.no(S,aim)?G.dist(p[S.o.at(-1)],p[aim])/T.butter:0;
-  c.fillStyle='#fffdf4';c.strokeStyle=INK;c.lineWidth=3;c.beginPath();c.roundRect(bx,by,bw,34,5);c.fill();c.stroke();c.fillStyle='#ffd53d';if(left>0){c.beginPath();c.roundRect(bx+3,by+3,(bw-6)*left,28,3);c.fill()}if(need){c.fillStyle=need>left?'#cf2f1b':'#e0951a';const w=Math.min(left,need);c.fillRect(bx+3+(bw-6)*(left-w),by+3,(bw-6)*w,28)}
-  c.strokeStyle='#1c141155';c.lineWidth=1.5;for(let i=1;i<8;i++){c.beginPath();c.moveTo(bx+bw*i/8,by+3);c.lineTo(bx+bw*i/8,by+13);c.stroke()}c.fillStyle=INK;c.font='400 17px Anton,Impact,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('BUTTER LEFT',cw/2,by+18.5);
+  if(!ch)return;const W=cw/u,H=ch/u,x=W/2,top=1.75,low=H-1.35,y=top+(low-top)*hang;c.setTransform(dpr*u,0,0,dpr*u,0,0);c.fillStyle='#eeae1a';c.fillRect(0,0,W,H);c.fillStyle='#d9960c';for(let r=0,i=0;r<H;r+=.26,i++)for(let k=i%2?.26:0;k<W;k+=.52){c.beginPath();c.arc(k,r,.045,0,7);c.fill()}
+  if(shake&&!calm.matches)c.translate(Math.sin(clock*80)*shake*.14,Math.cos(clock*60)*shake*.1);
+  const a=calm.matches?0:Math.sin(clock*1.9)*(.05+swing),px=x+Math.sin(a)*y*.5,pw=2.15;
+  // back of the pot and the boil
+  c.fillStyle='#8f9593';c.beginPath();c.ellipse(x,H-1.25,pw,.5,0,0,7);c.fill();ink(.13);c.fillStyle='#d9591a';c.beginPath();c.ellipse(x,H-1.12,pw-.16,.38,0,0,7);c.fill();
+  for(let i=0;i<9;i++){const p=(clock*(.7+i%3*.2)+i*.37)%1;c.strokeStyle='#ffd9a0';c.globalAlpha=1-p;c.lineWidth=.06;c.beginPath();c.arc(x+Math.sin(i*2.3)*(pw-.6),H-1.15-p*.35,.06+p*.2,0,7);c.stroke()}c.globalAlpha=1;
+  for(let i=0;i<5;i++){const p=(clock*.35+i*.2)%1;c.globalAlpha=.55*(1-p);c.fillStyle='#fffdf4';c.beginPath();c.arc(x+Math.sin(i*2+clock)*1.3,H-1.7-p*2.2,.14+p*.3,0,7);c.fill()}c.globalAlpha=1;
+  // rope and him
+  if(dunk<1){c.strokeStyle=INK;c.lineCap='round';c.lineWidth=.2;c.beginPath();c.moveTo(x,-.2);c.lineTo(px,y-.72);c.stroke();c.strokeStyle='#d8a869';c.lineWidth=.1;c.stroke();const scared=Math.max(0,Math.min(1,(hang-.45)*2.4));crawfish(px,y,a*-1.4,{flail:mood>0?.6:scared*.45,scream:Math.max(scared,mood),size:.98})}
+  // front of the pot
+  c.fillStyle='#b9bdbd';c.beginPath();c.moveTo(x-pw,H-1.25);c.quadraticCurveTo(x,H-.42,x+pw,H-1.25);c.lineTo(x+pw-.14,H+.3);c.lineTo(x-pw+.14,H+.3);c.closePath();c.fill();ink(.13);c.beginPath();c.moveTo(x-pw,H-1.25);c.quadraticCurveTo(x,H-.42,x+pw,H-1.25);ink(.24);for(const s of[-1,1]){c.beginPath();c.arc(x+s*(pw+.12),H-.62,.27,0,7);ink(.17)}
+  for(const q of bits){c.globalAlpha=Math.min(1,q.l*2);c.fillStyle=q.c;c.beginPath();c.arc(q.x,q.y,q.r,0,7);c.fill()}c.globalAlpha=1;
 }
+function splash(n,col){const W=cw/u,H=ch/u;for(let i=0;i<n;i++)bits.push({x:W/2+(Math.random()-.5)*3,y:H-1.2,vx:(Math.random()-.5)*7,vy:-4-Math.random()*7,r:.07+Math.random()*.16,l:.7+Math.random()*.6,c:col||(i%3?'#e0701c':'#ffd9a0')})}
 
 /* ---------- Sound ---------- */
 let ac=null;
 function tone(f0,f1,sec,vol,type='sine',at=0){if(!ac||save.mute)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+sec);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+sec);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+sec+.02)}
-const sfx=k=>{if(k==='dab')tone(420+S.o.length*55,560+S.o.length*55,.1,.16,'triangle');if(k==='no'){tone(170,110,.12,.16,'square')}if(k==='back')tone(500,240,.16,.13,'triangle');if(k==='eat'){tone(620,880,.07,.14,'square');tone(200,120,.06,.14)}
-  if(k==='out')[523,659,784,1047].forEach((f,i)=>tone(f,f,.26,.13,'triangle',i*.08));if(k==='perfect')[659,784,1047,1319,1568].forEach((f,i)=>tone(f,f,.3,.14,'triangle',i*.07));if(k==='boil'){tone(260,60,.35,.4,'square');tone(1400,900,.5,.14,'sine',.02);for(let i=0;i<7;i++)tone(180+i*37%200,90,.09,.18,'sine',.3+i*.07)}};
+const sfx=k=>{if(k==='b'){tone(190,60,.22,.4,'square');tone(130,50,.35,.3,'sawtooth',.04)}if(k==='c'){tone(300,180,.16,.2,'square')}if(k==='d'){tone(440,620,.14,.18,'triangle');tone(620,660,.14,.14,'triangle',.1)}if(k==='r')[659,784,988,1319].forEach((f,i)=>tone(f,f,.24,.14,'triangle',i*.06));if(k==='s'){tone(330,330,.2,.16,'triangle');tone(392,392,.3,.14,'triangle',.14)}
+  if(k==='tick')tone(900,880,.04,.07,'square');if(k==='boil'){tone(700,70,.5,.35);for(let i=0;i<8;i++)tone(180+i*37%200,90,.09,.2,'sine',.12+i*.07)}if(k==='win')[523,659,784,1047].forEach((f,i)=>tone(f,f,.28,.13,'triangle',i*.08))};
 
 /* ---------- Play ---------- */
-const NAMES=['Small table','Family table','The whole boil'];
-function say(t){if($('say').textContent!==t)$('say').textContent=t}
-function begin(t,counts){n=t;real=counts;S=G.start(G.table(DAY,t));run=null;aim=null;shown=0;drip=[];wait=0;mood=0;bad=0;$('panel').hidden=true;$('undo').hidden=false;size();hud();say(t===0?'Butter one trail to the door.':NAMES[t]+'.');hint=t===0?0:9;cv.focus({preventScroll:true})}
-let hint=0;const HINTS=['Butter one trail to the door.','Every snack. No crossing. Waste no butter.'];
-function hud(){$('tbl').textContent=real?`Table ${n+1} of 3`:`Practice ${n+1}`;$('undo').disabled=!S||!S.undo||S.o.length<2||!!run}
-function pick(i){
-  if(run||S.state!=='play')return;const why=G.move(S,i);aim=null;
-  if(why==='done')return;if(why){bad=1;sfx('no');say(why==='cross'?'He won\'t cross his own butter.':`Snacks first. ${S.T.p.length-1-S.o.length} to go.`);return}
-  sfx('dab');const p=S.T.p[i];for(let k=0;k<6;k++)drip.push({x:p.x,y:p.y,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3,r:.05+Math.random()*.08,l:.5,c:'#ffd53d'});
-  const left=S.T.p.length-1-S.o.length;if(S.state==='play')say(G.stuck(S)?'Nowhere left to go. Scrape back!':left>0?(S.o.length===2&&n===0?HINTS[1]:left===1?'One snack to go.':`${left} snacks to go.`):'Now the door.');hud();if(S.state!=='play')slide();
+let Q=[],n=0,state='start',left=0,said='',ticked=0;
+const live=t=>{$('live').textContent=t},focus=()=>{const a=$('a');if(a)a.focus({preventScroll:true})};
+function meter(){const r=rec().r;$('basic').hidden=!r.length||state==='day';if(r.length)$('basic').innerHTML=`${G.total(r)}%<small>basic so far</small>`}
+function home(){
+  state='start';goal=.12;dunk=0;Q=G.day(DAY);n=rec().r.length;meter();
+  $('card').innerHTML=dare!==undefined&&!n?`<h1 class="big">Your friend is ${esc(+dare)}% basic.</h1><p class="sub">Are you worse? Say something he wouldn't think of.</p><button class="wide red" id="go">Find out</button>`:`<h1 class="big">How basic are you?</h1><p class="sub">Five questions. Say something he wouldn't think of.</p><button class="wide red" id="go">${n?'Keep going':'Find out'}</button>`;
+  $('go').onclick=()=>{wake();ask()};size();
 }
-function slide(){run={t:0,len:S.state==='dry'?S.T.butter:S.used,pos:{...S.T.p[0],a:0,i:0},i:0,pot:0,show:0,end:0};say(S.state==='out'?'Go, go, go.':S.state==='dry'?'Out of butter!':'Trapped!');hud()}
-function tick(dt){
-  clock+=dt;bad=Math.max(0,bad-dt*3);shown+=(S.used-shown)*Math.min(1,dt*14);drip=drip.filter(q=>{q.l-=dt;q.x+=q.vx*dt;q.y+=q.vy*dt;return q.l>0});
-  if(hint<1&&S.o.length===1&&clock>4){hint=1;say(HINTS[1])}
-  if(run){
-    if(run.t<run.len){run.t=Math.min(run.len,run.t+dt*(4+run.t*.75));run.pos=at(S.T.p,S.o,run.t);mood=S.state==='out'?0:Math.max(0,(run.t/run.len-.6)*2.5);if(run.pos.i>run.i){if(run.i>0)sfx('eat');run.i=run.pos.i}if(!calm.matches)drip.push({x:run.pos.x,y:run.pos.y,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2,r:.05+Math.random()*.1,l:.4,c:'#ffd53d'})}
-    else{if(!run.end){run.end=1;if(S.state==='out'){sfx(G.waste(S)<.5?'perfect':'out');finish()}else mood=1}if(S.state!=='out'){const w=run.pot;run.pot+=dt*2.6;if(w<1&&run.pot>=1){bad=1.5;sfx('boil');finish()}}run.show+=dt*1.6}
-  }
-  if(wait>0&&(wait-=dt)<=0)check();
+function ask(){
+  state='ask';said='';left=G.SECONDS;ticked=0;mood=0;$('stamp').hidden=true;
+  $('card').innerHTML=`<div id="time"><i></i></div><h1>${esc(Q[n].q)}</h1><form id="f" autocomplete="off"><input id="a" maxlength="60" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Your answer" placeholder="Your answer"><button>Say it</button></form><p id="hint" role="status">${n===0?'Anything real counts. Obvious ones sink him.':''}</p>`;
+  $('f').onsubmit=e=>{e.preventDefault();say()};focus();size();meter();
 }
-function finish(){wait=1.25;const r=rec();if(real&&r.r.length===n){r.r.push({p:G.points(S),w:S.state==='out'?Math.round(G.waste(S)):-1});store()}}
-const line=(a,b)=>`<div class="line"><span>${a}</span><b>${b}</b></div>`,got=x=>x.w<0?'Boiled':x.w===0?'Perfect':x.w+'% wasted';
-function check(){
-  const p=G.points(S),w=S.state==='out'?Math.round(G.waste(S)):-1,last=real&&n===2;
-  panel(`<div class="top"><span>GUEST CHECK</span><span class="no">${real?`Table ${n+1} of 3`:'Practice'}</span></div><h2>${p}<small style="font-size:.42em"> of 100</small></h2><span class="stamp">${w<0?'BOILED':w===0?'PERFECT':w<6?'CLEAN':'GREASY'}</span><p>${w<0?(S.state==='dry'?'He ran out of butter.':'He buttered himself in.'):w===0?'Not a drop wasted.':`You wasted ${w}% more butter than the best trail.`}</p><p style="color:#1f5fa8">${w===0?'That was the best trail there is.':'The blue dots are the best trail.'}</p><div class="row" style="grid-template-columns:1fr"><button id="next">${last?'See your day':real?'Next table':'Back to your day'}</button></div>`);
-  $('next').onclick=()=>{wake();last?ads.between().then(day):real?begin(n+1,true):day()};
+function say(out){
+  if(state!=='ask')return;const t=$('a').value.trim();if(!t){if(!out)$('hint').textContent='Say something. Anything.';else land('x','');return}
+  const h=G.find(Q[n],t);if(h){land(h.t,t,h.name);return}
+  if(!G.wordy(t)){if(out)land('x','');else{$('hint').textContent='That\'s not a word. He checked.';$('a').select()}return}
+  if(out){land('s',t);return}
+  state='swear';said=t;$('card').innerHTML=`<h1>\u201c${esc(t)}\u201d? He's never heard that one.</h1><p class="sub">Swear it's a real answer. Your friends will see that you did.</p><div class="two"><button class="red" id="yes">I swear</button><button id="no">Take it back</button></div>`;
+  $('yes').onclick=()=>land('s',t);$('no').onclick=()=>{const l=left;ask();left=l;$('a').value=t;$('a').select()};$('yes').focus({preventScroll:true});size();
 }
+function land(t,text,name){
+  state='land';const r=rec();r.r.push({t,a:text});store();const T=G.TIER[t],q=Q[n],p=G.total(r.r),last=r.r.length===G.N;
+  goal=.12+.7*Math.min(1,p/100);swing=t==='b'||t==='x'?.28:.12;if(t==='b'||t==='x'){mood=1;shake=1;vel+=1.6;splash(14)}if(t==='r')vel-=1.2;sfx(t==='x'?'b':t);
+  const s=$('stamp');s.hidden=true;void s.offsetWidth;s.textContent=T[1];s.style.color=T[2];s.hidden=false;meter();
+  const five=q.b.split(',').map(x=>x.split('/')[0]),line={b:'One of the first five things he thought of.',c:'Everybody says that.',d:'Okay. He had to think about it.',r:'He looked at you differently.',s:'He\'ll allow it. It\'s on the record.',x:'So basic you said nothing.'}[t];
+  $('card').innerHTML=`<h1>${text?esc(text):'...'}</h1><p class="sub">${line}</p><p>His five most basic answers:</p><ul class="five">${five.map(f=>`<li class="${t==='b'&&f===name?'me':''}">${esc(f)}</li>`).join('')}</ul><button class="wide" id="next">${last?'So how basic are you?':'Next one'}</button>`;
+  live(`${T[1]}. ${line}`);$('next').onclick=()=>{wake();n++;if(last)ads.between().then(finish);else ask()};size();setTimeout(()=>{if(state==='land'&&$('next'))$('next').focus({preventScroll:true})},50);
+}
+function finish(){
+  const p=G.total(rec().r);state='drop';$('stamp').hidden=true;$('card').innerHTML=`<h1 class="big">You are...</h1>`;size();
+  if(p>=58){goal=1.25;mood=1;setTimeout(()=>{sfx('boil');splash(40);shake=1.4;dunk=1},calm.matches?0:650);setTimeout(day,calm.matches?50:1700)}else{goal=-.55;setTimeout(()=>sfx('win'),200);setTimeout(day,calm.matches?50:1100)}
+}
+const line=(a,b)=>`<div class="line"><span>${a}</span><b>${b}</b></div>`;
 function day(){
-  const r=rec(),t=sum(r),k=streak(),y=save.days[DAY-1];$('undo').hidden=true;$('tbl').textContent='Day '+DAY;say('Three new tables tomorrow.');
-  panel(`<div class="top"><span>GUEST CHECK</span><span class="no">Day ${DAY}</span></div><h2>${t}<small style="font-size:.42em"> of 300</small></h2>${t===300?'<span class="stamp">FLAWLESS</span>':''}${r.r.map((x,i)=>line(NAMES[i],got(x))).join('')}${dare?line('Your friend',dare+(t>dare?', beaten':t===dare?', tied':'')):''}${y&&y.r.length===3?line('Yesterday',sum(y)):''}${k>1?line('Days in a row',k):''}<div class="row"><button id="share">Dare a friend</button><button id="more" style="font-size:18px;padding:0 6px">Practice</button></div>`);
-  $('share').onclick=share;$('more').onclick=()=>{wake();begin(2,false)};
+  state='day';Q=G.day(DAY);const r=rec().r,p=G.total(r),k=streak(),y=done(DAY-1)?G.total(save.days[DAY-1].r):null;if(p>=58)dunk=1;else goal=-.55;meter();$('stamp').hidden=true;$('card').innerHTML='<p style="height:0;margin:0"></p>';
+  $('panel').innerHTML=`<div class="top"><span>GUEST CHECK</span><span class="no">Day ${DAY}</span></div><h2>${p}% basic</h2><p style="font:400 25px/1.2 Anton,Impact,sans-serif;color:var(--red)">${G.title(p)}</p>${r.map((x,i)=>line(`<i class="t" style="background:${G.TIER[x.t][2]}"></i>${esc(Q[i].k)}`,esc(x.a||'nothing')+(x.t==='s'?' *':''))).join('')}${r.some(x=>x.t==='s')?'<p style="font-size:15px">* You swore this was real.</p>':''}${dare!==undefined?line('Your friend',+dare+'%'+(p<dare?', more basic':p>dare?', less basic':', same')):''}${y!==null?line('Yesterday',y+'%'):''}${k>1?line('Days in a row',k):''}<div class="row" style="grid-template-columns:1fr"><button id="share" class="red" style="font-size:22px">Ask a friend how basic they are</button></div><p style="text-align:center">Five new ones tomorrow.</p>`;
+  $('panel').hidden=false;live($('panel').innerText);$('share').onclick=share;$('share').focus({preventScroll:true});size();
 }
-function panel(html){$('panel').innerHTML=html;$('panel').hidden=false;size();$('live').textContent=$('panel').innerText;$('panel').querySelector('button').focus({preventScroll:true})}
-function text(){const r=rec(),t=sum(r);return`Butterclaw day ${DAY}: ${t} of 300\n${r.r.map(x=>x.w<0?'boiled':x.w===0?'perfect':x.w+'% wasted').join(' / ')}\nOne trail, every snack, least butter.${SITE?`\n${SITE}#beat-${t}`:''}`}
+function text(){const r=rec().r,p=G.total(r),sw=r.filter(x=>x.t==='s').map(x=>`\u201c${x.a}\u201d`),box={b:'\u{1F7E5}',c:'\u{1F7E7}',d:'\u{1F7E6}',r:'\u{1F7E9}',s:'\u{1F7EA}',x:'\u2B1B'};return`I'm ${p}% basic. (${G.title(p)})\n${r.map(x=>box[x.t]).join('')}${sw.length?`\nI swore ${sw.join(' and ')} was a real answer.`:''}\nHow basic are you?${SITE?`\n${SITE}#basic-${p}`:''}`}
 async function share(){
   const b=$('share'),t=text();
   if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({text:t});return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{const p=document.createElement('textarea');p.value=t;p.readOnly=true;p.rows=4;p.setAttribute('aria-label','Your result');p.style.cssText='grid-column:1/3;width:100%;font:16px sans-serif;padding:8px';b.replaceWith(p);p.select()}
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied. Paste it to them.'}catch{const p=document.createElement('textarea');p.value=t;p.readOnly=true;p.rows=5;p.setAttribute('aria-label','Your result');p.style.cssText='width:100%;font:16px sans-serif;padding:8px';b.replaceWith(p);p.select()}
+}
+function tick(dt){
+  clock+=dt;vel+=((goal-hang)*46-vel*7)*dt;hang+=vel*dt;swing*=Math.exp(-dt*1.1);if(state!=='drop')mood=Math.max(0,mood-dt*.8);shake=Math.max(0,shake-dt*2.6);
+  bits=bits.filter(q=>{q.l-=dt;q.vy+=20*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;return q.l>0});
+  if(state==='ask'){left-=dt;const i=$('time').firstChild;i.style.transform=`scaleX(${Math.max(0,left/G.SECONDS)})`;if(left<5&&Math.ceil(left)!==ticked){ticked=Math.ceil(left);if(ticked>0)sfx('tick')}if(left<=0)say(true)}
 }
 
-/* ---------- Controls ---------- */
+/* ---------- Page ---------- */
 const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch{}};
-const near=e=>{const b=cv.getBoundingClientRect(),q={x:(e.clientX-b.left-ox)/u,y:(e.clientY-b.top-oy)/u};let k=null,d=1.15;S.T.p.forEach((a,i)=>{const w=G.dist(a,q);if(i&&w<d){d=w;k=i}});return k};
-let down=false;
-cv.addEventListener('pointerdown',e=>{wake();if(!$('panel').hidden)return;down=true;aim=near(e);try{cv.setPointerCapture(e.pointerId)}catch{}});
-cv.addEventListener('pointermove',e=>{if($('panel').hidden&&(down||e.pointerType==='mouse'))aim=near(e)});
-cv.addEventListener('pointerup',e=>{if(!down)return;down=false;const k=near(e);aim=null;if(k!==null)pick(k)});
-cv.addEventListener('pointercancel',()=>{down=false;aim=null});
-addEventListener('keydown',e=>{if(!$('panel').hidden||run||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key,L=S.T.p.map((_,i)=>i).filter(i=>i&&!S.o.includes(i));if(k.startsWith('Arrow')){e.preventDefault();const j=L.indexOf(aim);aim=L[(j+(k==='ArrowRight'||k==='ArrowDown'?1:-1)+L.length)%L.length]}else if((k==='Enter'||k===' ')&&aim!==null&&e.target.tagName!=='BUTTON'){e.preventDefault();wake();pick(aim)}else if(k==='Backspace')$('undo').click()});
-$('undo').onclick=()=>{wake();if(!run&&G.undo(S)){sfx('back');say('That was your one scrape.');hud()}};
 function speaker(){$('sound').innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" fill="currentColor"/>${save.mute?'<path d="m17 9 5 6m0-6-5 6"/>':'<path d="M17 9q2 3 0 6M20 6.500q4 5.500 0 11"/>'}</svg>`;$('sound').setAttribute('aria-label',save.mute?'Turn sound on':'Turn sound off')}
-$('sound').onclick=()=>{save.mute=save.mute?0:1;store();speaker();wake()};
-new ResizeObserver(()=>{size();if(S)render()}).observe($('game'));
-speaker();size();
-function open(){DAY=today();const r=rec();if(r.r.length>=3){begin(2,false);day()}else begin(r.r.length,true)}
-open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==DAY&&!run&&S.o.length<2)open()});
+$('sound').onclick=()=>{save.mute=save.mute?0:1;store();speaker();wake();focus()};
+// Phone keyboards cover the page, so fit the game to what's still visible.
+const vv=window.visualViewport,fit=()=>{if(vv){$('game').style.height=vv.height+'px';$('game').style.top=vv.offsetTop+'px'}size();render()};if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}
+new ResizeObserver(()=>{size();render()}).observe($('stage'));
+function open(){DAY=today();$('panel').hidden=true;done(DAY)?day():home()}
+speaker();open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&today()!==DAY&&(state==='start'||state==='day'))open()});
 let prev=0;function loop(t){if(window.CLIP)return;const dt=Math.min(.05,(t-prev)/1000||0);prev=t;tick(dt);render();requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 </script>

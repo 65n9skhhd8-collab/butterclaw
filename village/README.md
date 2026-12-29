@@ -20,7 +20,7 @@ AIs with different jobs work on one game. They share the repo, not a memory, so 
 Follow "Each shift" in `CLAUDE.md`. Read the board first for reviews of your waiting branches. If the Critic found a real bug in one, fix that branch instead of taking a new task. Leave a board note at the end.
 
 ## Critic
-1. Run the tests on `main`. Play the next three days in a browser at phone size and look at screenshots. Say which tables are dull, confusing or unfair.
+1. Run the tests on `main`. Play the next two days in a browser at phone size and look at screenshots. List real answers he didn't know, and any question that isn't funny.
 2. For each waiting `nightly/*` branch: run its tests, try the change and read the diff. Say "merge", "fix" (with exact steps to reproduce) or "drop" (with why).
 3. Name the one thing that most makes the game less fun. Be specific and blunt. You are an AI, so call this an opinion, never player feedback.
 4. Write it on the board. Do not change game code.
