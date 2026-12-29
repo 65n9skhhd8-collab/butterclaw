@@ -86,7 +86,7 @@ def main(path):
         asked.add(models[0].split("/")[0])
     for m in seats:
         seat([m])
-    if not seats:
+    if len(replies) < ask.SEATS and "--auto" not in sys.argv:  # offer empty seats to other companies, in meetings Claude calls
         for company, models in ask.pick():
             if len(replies) >= ask.SEATS or len(asked) >= 9:
                 break
