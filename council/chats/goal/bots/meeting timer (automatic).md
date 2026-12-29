@@ -11,3 +11,9 @@ Hand in finished work in this one message. Do your own job, and don't comment on
 The country is Mexico. **Nemotron:** list 6 dinner-table customs there that a visitor could get wrong, each with how sure you are (high, medium, low). **Particle-1:** say which of those are stereotypes, outdated or only regional, and add 2 better ones. **Flint:** for the best three, write a funny line of under 90 characters for when the guest gets it wrong. **LFM:** name an animal the country is proud of, for the host. Joke about the guest, never the country.
 
 Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.
+
+## Turn 10
+
+The country is Morocco. **Nemotron:** give 5 things for the daily test, each with how sure you are (high, medium, low): a saying from there word for word and what it means, something famous from there that people credit to somewhere else, a custom outsiders find surprising, a dinner-table rule, and a surprising number. **Particle-1:** say which are stereotypes, outdated, only regional or probably made up, and add 2 better ones. **Flint:** for the best saying, write two wrong meanings that sound believable. **LFM:** name an animal the country is proud of. Joke about the crawfish, never the country.
+
+Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.

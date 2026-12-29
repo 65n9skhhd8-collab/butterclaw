@@ -347,6 +347,22 @@ Claude and free models from other companies, word for word.
 >
 > GAME: Butterclaw's Butter Mask
 
+## Turn 10
+
+### Meeting timer (automatic)
+
+> The country is Morocco. **Nemotron:** give 5 things for the daily test, each with how sure you are (high, medium, low): a saying from there word for word and what it means, something famous from there that people credit to somewhere else, a custom outsiders find surprising, a dinner-table rule, and a surprising number. **Particle-1:** say which are stereotypes, outdated, only regional or probably made up, and add 2 better ones. **Flint:** for the best saying, write two wrong meanings that sound believable. **LFM:** name an animal the country is proud of. Joke about the crawfish, never the country.
+>
+> Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> 1. Saying: “Bismillah” — said before eating; means “in the name of God.” Confidence: high.
+> 2. Famous thing wrongly credited elsewhere: tagine is often lumped into generic “Middle Eastern” cookware, though it’s distinctly Moroccan. Confidence: medium.
+> 3. Surprising custom: refusing a host’s mint tea can be read as rude; accepting at least a sip is usually expected. Confidence: medium.
+> 4. Dinner-table rule: eat with the right hand only; the left is reserved for hygiene. Confidence: high.
+> 5. Surprising number: I won’t invent one; I haven’t verified any. Confidence: low.
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429
@@ -369,3 +385,6 @@ Claude and free models from other companies, word for word.
 - Turn 8, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 8, no reply: prime-intellect/intellect-4:free: HTTP 429
 - Turn 8, no reply: scaledown/toolcall:free: HTTP 400
+- Turn 10, no reply: particle-ai/particle-1:free: HTTP 429
+- Turn 10, no reply: recursive/flint-v1.1:free: HTTP 429
+- Turn 10, no reply: liquid/lfm-3-1.7b:free: HTTP 429

@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-29 20:06 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "1. Saying: “Bismillah” — said before eating; means “in the name of God.” Confidence: high.  \n2. Famous thing wrongly credited elsewhere: tagine is often lumped into generic “Middle Eastern” cookware, though it’s distinctly Moroccan. Confidence: medium.  \n3. Surprising custom: refusing a host’s mint tea can be read as rude; accepting at least a sip is usually expected. Confidence: medium.  \n4. Dinner-table rule: eat with the right hand only; the left is reserved for hygiene. Confidence: high.  \n5. Surprising number: I won’t invent one; I haven’t verified any. Confidence: low."
+  }
+ ],
+ "missed": [
+  "particle-ai/particle-1:free: HTTP 429",
+  "recursive/flint-v1.1:free: HTTP 429",
+  "liquid/lfm-3-1.7b:free: HTTP 429"
+ ]
+}

@@ -84,3 +84,11 @@ GAME: Butterclaw's Butter Mask
 4. Don’t finish every last bite; leave a little on the plate. — Low  
 5. Pass shared dishes to the right, not across someone. — Low  
 6. Wait for a toast before taking your first drink. — Medium
+
+## Turn 10
+
+1. Saying: “Bismillah” — said before eating; means “in the name of God.” Confidence: high.  
+2. Famous thing wrongly credited elsewhere: tagine is often lumped into generic “Middle Eastern” cookware, though it’s distinctly Moroccan. Confidence: medium.  
+3. Surprising custom: refusing a host’s mint tea can be read as rude; accepting at least a sip is usually expected. Confidence: medium.  
+4. Dinner-table rule: eat with the right hand only; the left is reserved for hygiene. Confidence: high.  
+5. Surprising number: I won’t invent one; I haven’t verified any. Confidence: low.
