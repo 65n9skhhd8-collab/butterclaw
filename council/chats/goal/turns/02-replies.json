@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-29 02:46 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "A. Stop clips and fix the game if at least 100 visitors arrive from clips and fewer than 1 in 5 finish the first guess. That’s a game leak, not a reach problem.\n\nB. Without a counter, use YouTube and Instagram native analytics: profile visits, link taps, and comment-to-view ratio. Do not pretend video views equal players.\n\nC. “Out of 100, how many adults have peed in a swimming pool?”\n\nNemotron: “finished all five” is too slow for a two-week test; Particle’s first-round completion is the right early warning. Claude: 100 visitors is a suggested floor, not a promise."
+  }
+ ],
+ "missed": [
+  "particle-ai/particle-1:free: HTTP 429",
+  "google/gemma-4-26b-a4b-it:free: HTTP 429",
+  "z-ai/glm-5.3:free: HTTP 429",
+  "prime-intellect/intellect-4:free: HTTP 429",
+  "recursive/flint-v1.1:free: empty answer",
+  "scaledown/toolcall:free: HTTP 400",
+  "liquid/lfm-3-1.7b:free: empty answer"
+ ]
+}

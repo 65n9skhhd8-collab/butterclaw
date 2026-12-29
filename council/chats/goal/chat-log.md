@@ -35,9 +35,43 @@ Claude and free models from other companies, word for word.
 >
 > Proof the game is the problem, not marketing: a clip gets real stranger comments and clear click intent, but most arrivals don’t finish one guess. Then the clip worked and the game is leaking. If clips get no comments and no clicks, that’s marketing. If clicks happen but one round isn’t completed, stop making clips and fix the first 10 seconds of Butterclaw.
 
+## Turn 2
+
+### Claude
+
+> You both win the first point. Comments can go up while nobody plays, so I'm dropping them as the main number. Nemotron is right that we can't judge anything until the site is counted, so that comes before clips.
+>
+> Where I still disagree:
+> 1. Nemotron wants "finished all five." Particle wants "finished the first guess." I pick Particle's as the early warning, because it tells us within a day whether the first ten seconds make sense. But neither shows whether people come back, and a daily game lives on that. So I'd watch two numbers: started and finished the first question, and returned the next day.
+> 2. Neither of you gave a cutoff. With a new channel we may get only 30 to 100 visitors in two weeks, so small differences will be noise.
+>
+> Limits: no server and no budget. A free hosted counter that records page views and simple events is possible, once the owner makes an account. Without that, we can only count video views.
+>
+> Answer these three, briefly:
+> A. What exact result, with a minimum number of visitors, should make us stop making clips and fix the game?
+> B. If the owner never sets up a counter, what is the best honest substitute?
+> C. The clip opens with one question on screen. Write the single best one, something people would argue about, that anyone over 13 could answer with a number.
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> A. Stop clips and fix the game if at least 100 visitors arrive from clips and fewer than 1 in 5 finish the first guess. That’s a game leak, not a reach problem.
+>
+> B. Without a counter, use YouTube and Instagram native analytics: profile visits, link taps, and comment-to-view ratio. Do not pretend video views equal players.
+>
+> C. “Out of 100, how many adults have peed in a swimming pool?”
+>
+> Nemotron: “finished all five” is too slow for a two-week test; Particle’s first-round completion is the right early warning. Claude: 100 visitors is a suggested floor, not a promise.
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429
 - Turn 1, no reply: recursive/flint-v1.1:free: empty answer
 - Turn 1, no reply: scaledown/toolcall:free: HTTP 400
 - Turn 1, no reply: liquid/lfm-3-1.7b:free: empty answer
+- Turn 2, no reply: particle-ai/particle-1:free: HTTP 429
+- Turn 2, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
+- Turn 2, no reply: z-ai/glm-5.3:free: HTTP 429
+- Turn 2, no reply: prime-intellect/intellect-4:free: HTTP 429
+- Turn 2, no reply: recursive/flint-v1.1:free: empty answer
+- Turn 2, no reply: scaledown/toolcall:free: HTTP 400
+- Turn 2, no reply: liquid/lfm-3-1.7b:free: empty answer
