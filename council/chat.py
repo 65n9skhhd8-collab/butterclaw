@@ -62,7 +62,7 @@ def main(path):
         asked.add(models[0].split("/")[0])
     for m in seats:
         seat([m])
-    if len(replies) < 3:
+    if len(replies) < 2 or not seats:
         for company, models in ask.pick():
             if len(replies) >= ask.SEATS or len(asked) >= 9:
                 break
