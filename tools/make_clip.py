@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 CLIPS = {
     "pizza": ("Bet you miss<br>the first one.", 6, [("map", [-155.6, 19.7]), ("say", 1)]),
-    "panama": ("Panama hats are<br>from Panama, right?", 1, [("map", [-80.1, 8.6]), ("table", 0)]),
+    "panama": ("Where do Panama<br>hats come from?", 1, [("map", [-80.1, 8.6]), ("table", 0)]),
     "kiwi": ("Bet you'd tap<br>New Zealand.", 5, [("map", [175.6, -38.6]), ("say", 1)]),
 }
 FPS, W, H, SCALE = 30, 540, 960, 2
