@@ -42,7 +42,7 @@ def say(models, prompt):
         for wait in (0, 20):
             time.sleep(wait if BASE.startswith("https") else 0)
             try:
-                r = call("/chat/completions", {"model": m, "max_tokens": 1500, "messages": [
+                r = call("/chat/completions", {"model": m, "max_tokens": 7000, "messages": [
                     {"role": "system", "content": RULES}, {"role": "user", "content": prompt}]})
                 text = ((r.get("choices") or [{}])[0].get("message", {}).get("content") or "").strip()
                 if text:
