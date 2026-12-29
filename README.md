@@ -1,11 +1,13 @@
-# Worst Guest
+# Butterclaw World Test
 
-A daily game about table manners around the world. You're a crawfish named Butterclaw, invited to dinner in a new country every day. Someone hands you something: shoes, chopsticks, a glass, a dumpling. Drag it where it belongs. Two strikes and you're out the window.
+How worldly are you? A crawfish named Butterclaw makes five stops around the world every day, and no two are alike: find it on the map, crack a saying, get through dinner without being thrown out the window, match three hellos, and guess a number. One score out of 100, and every country you get right is colored in on your map.
 
 Play: https://65n9skhhd8-collab.github.io/butterclaw/
 
-- `index.html`: the whole game. No build step.
-- `dinners.js`: the countries, the moments and where each fact comes from. Add new countries at the end.
+- `index.html`: the game. No build step.
+- `days.js`: each day's questions and where each fact comes from. Add new days at the end.
+- `dinners.js`: the dinner tables. `art.js`: every drawing and sound. `map.js`: country shapes.
+- `tools/make_clip.py`: films the game as a vertical video
 - `TASKS.md`: what to work on next, and what has been tried
 - `CLAUDE.md`: rules for the AI workers
 - `village/`: who the AI workers are and how they share notes

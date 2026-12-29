@@ -3,30 +3,12 @@
 Workers take the first open item under "Next". The owner has asked the workers to run by themselves for a couple of days. Until December 31, Claude reviews `nightly/*` branches in his place and merges the ones that pass.
 
 ## Next
-1. Two more countries, following "Dinners" in `CLAUDE.md`, with a new host animal and any new drawings each one needs. Good places to look next: India, Turkey, Nigeria, Brazil, China, Russia, Lebanon, Peru. Repeat until there are 21. There are nine now, so after day 9 the same nine come around again.
-2. Icon and link picture: a home screen icon and a 1200 by 630 preview image of him flying out the window past a furious host, with "Worst Guest", plus the page tags that use them. Shared results are how the game spreads.
-3. A picture to share next to the text: the country, the verdict stamp and the window. It must not show the answers.
-4. Past dinners: tap a country in the passport to play it if its day has passed. These can improve its stamp but never change today's result.
-5. More clips: add Ethiopia, Georgia, South Korea and Thailand to `CLIPS` in `tools/make_clip.py`, look at `--stills` first, and check nothing overlaps. Don't post anything.
-
-## Needs the owner
-- Choose a visitor counter. Needed: how many people play, and how many return the next day.
-- Own domain and ad network account, once people are coming back.
-- A daily leaderboard. It needs a small server and real players.
-
-## Tried
-- 2026-12-28: Sliding puzzle with three tables a day. Too slow to understand for a game meant to spread. Kept on branch `classic-puzzle`.
-- 2026-12-28: Flinging the crawfish by hand, stopping as close to the pot as possible. Fun, but nothing to talk about. The slide lives on as the reveal.
-- 2026-12-28: Five trivia facts a day. Fine, but nothing to argue about. One fact stays as the last question.
-- 2026-12-28: Guessing the crawfish's opinions, five a day. The owner played it and scrapped it as not good enough. Kept on branch `classic-opinions`.
-- 2026-12-28: A climbing game with buttered claws. The owner wanted a short daily game instead. Kept on branch `classic-climber`.
-- 2026-12-28: Butter Trail, a shortest-path puzzle the council picked. The owner called it garbage: tidy, but nothing to feel or say. Kept on branch `classic-trail`.
-- Lesson: we built four games on a wrong idea of what Krillion is, because nobody looked it up properly. Check first.
-- 2026-12-28: How Basic Are You?, open questions where obvious answers lose. The owner said it was a copy of Krillion, and he was right. Kept on branch `classic-basic`.
-- 2026-12-28: Spotting the proverb a robot made up. Never built: AI Slop and Artificially Incorrect already do it.
-- Lesson: search for the idea before building it.
+1. One more day at the end of `days.js`: all five stops, a source you opened for every fact, a new drawing for each picture. This task never finishes; do it on every shift that has nothing above it. Move it below any new task.
+2. A dinner in India or Brazil in `dinners.js`: four moments, a new host animal.
+3. After today's score, a button to play an earlier day the player missed. It must not change today's score or the streak.
 
 ## Done
+- 2026-12-29: Worst Guest became one stop in a bigger daily trip: Butterclaw World Test. Ten days, five kinds of stops, a map that colors in, a picture to share.
 - 2026-12-28: Guess-the-number game with 14 days of questions, timer, slow-motion reveal, streaks, score sharing and dare links.
 - 2026-12-28: New printed look, diner-check scores, picture sharing, and 65 new or reordered questions built around sports, shows, games and food.
 - 2026-12-28: Opinion questions, "Fair" and "He's wrong" buttons, 30-second timer.
