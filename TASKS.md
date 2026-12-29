@@ -3,12 +3,17 @@
 Workers take the first open item under "Next". The owner sets the order.
 
 ## Next
-1. Link preview and icon: page description, a 1200 by 630 preview image of the crawfish mid-climb, and a home screen icon, using `brand/profile.png`. Dare links are how the game spreads.
-2. A clip maker in `tools/`: a pretend player climbs and dies, and the last 12 seconds are saved as a vertical video with sound. The old one is on the branch `classic-opinions`.
-3. Better fails: three or four falling poses and faces, picked by how far he falls.
-4. Hats: something new on his head for each zone reached (a bottle cap, a mug, a roof tile, a star). Saved on the device. Nothing to buy.
-5. A picture of your best climb to share: the zone and the height.
-6. Past days: play any earlier tower from a list. These must not change today's best.
+1. Icon and link picture that fit any game: a home screen icon and a 1200 by 630 preview image showing only the crawfish and the name Butterclaw, using `brand/profile.png` and `crawfish()`. No gameplay in it, because the game is changing.
+
+If that is done or waiting for review, stop and report. Don't start anything below.
+
+## On hold
+The owner wants a short daily game in the spirit of Krillion or Wordle, not the climber. The format is being chosen, and the climber stays up until then. Climber ideas, not to be built:
+- A clip maker in `tools/`: a pretend player climbs and dies, and the last 12 seconds are saved as a vertical video with sound. The old one is on the branch `classic-opinions`.
+- Better fails: three or four falling poses and faces, picked by how far he falls.
+- Hats: something new on his head for each zone reached (a bottle cap, a mug, a roof tile, a star). Saved on the device. Nothing to buy.
+- A picture of your best climb to share: the zone and the height.
+- Past days: play any earlier tower from a list. These must not change today's best.
 
 ## Needs the owner
 - Choose a visitor counter. Needed: how many people play, and how many return the next day.
