@@ -226,7 +226,10 @@ function render(){
     if(aim&&hang){ // slingshot and the start of the path
       const k=aim.p/G.PULL,px=hero.x-Math.sin(aim.a)*aim.p*.7,py=sy(hero.y)+slip+Math.cos(aim.a)*aim.p*.7;
       c.strokeStyle=INK;c.lineWidth=.42;c.lineCap='round';c.beginPath();c.moveTo(hero.x-.6,sy(hero.y)+.5);c.lineTo(px,py+.5);c.lineTo(hero.x+.6,sy(hero.y)+.5);c.stroke();c.strokeStyle=`hsl(${48-k*44} 95% 52%)`;c.lineWidth=.24;c.stroke();
-      const v=aim.p*G.KICK;for(let i=1;i<9;i++){const t=i*.055,x=hero.x+Math.sin(aim.a)*v*t,y=hero.y+Math.cos(aim.a)*v*t-G.GRAV*t*t/2;c.fillStyle='#fffdf4';c.beginPath();c.arc(x,sy(y),.17-i*.011,0,7);c.fill();ink(.05)}
+      const v=aim.p*G.KICK;let hit=null;const far=hero.y<12;if(far)for(let t=.05;t<1.4&&!hit;t+=.02){const x=hero.x+Math.sin(aim.a)*v*t,y=hero.y+Math.cos(aim.a)*v*t-G.GRAV*t*t/2;if(x<.7||x>G.W-.7)break;for(const h of hero.t.holds)if(h!==hero.hold&&!h.gone&&Math.hypot(G.hx(h,hero.time+t)-x,h.y-y)<.8)hit={h,t}}
+      // near the start, show the whole path and ring the hold it reaches
+      if(hit){c.strokeStyle='#ffd53d';c.lineWidth=.16;c.beginPath();c.arc(G.hx(hit.h,hero.time),sy(hit.h.y),.95,0,7);c.stroke()}
+      for(let i=1;i<(hit?Math.max(2,hit.t/.055):9);i++){const t=i*.055,x=hero.x+Math.sin(aim.a)*v*t,y=hero.y+Math.cos(aim.a)*v*t-G.GRAV*t*t/2;c.fillStyle='#fffdf4';c.beginPath();c.arc(x,sy(y),Math.max(.07,.17-i*.011),0,7);c.fill();ink(.05)}
     }
     const scared=hang?Math.max(0,(.42-hero.grip)/.42)*(hero.go?1:0):Math.max(0,Math.min(1,(-hero.vy-3)/8)),nearBoil=Math.max(0,1-(hero.y-hero.boil)/4);
     crawfish(hero.x,sy(hero.y)+slip+(hang?sit?-NOSE*.75:NOSE*.9:0),sit?0:rot,{flail:hang?scared*.5:.8,scream:Math.max(scared,nearBoil)});

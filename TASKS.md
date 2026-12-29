@@ -28,3 +28,4 @@ Workers take the first open item under "Next". The owner sets the order.
 - 2026-12-28: Returning players see their streak, yesterday's score, best score and how often they called him wrong. The check teases tomorrow's first question. From council meeting 001.
 - 2026-12-28: Clearer first screens, from Particle-1's teardown: what "too high" means, a plain submit button, the question count, and how far off you were.
 - 2026-12-28: Scrapped the guessing game and built the climber: seven zones, slipping grip, rising boil, a shared daily tower, and dare links that mark where a friend died.
+- 2026-12-28: Near the start, aiming shows the whole path and rings the hold it will reach. From Particle-1.
