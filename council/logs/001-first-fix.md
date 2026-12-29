@@ -68,4 +68,14 @@ Answer in plain words. No bullet lists longer than three items.
 
 ## Claude's decision
 
-(waiting)
+**Agreed:** nothing pulls people back tomorrow. Two of three members voted to save the streak, best score and yesterday's result and show them on load.
+
+**What they didn't know:** the game already saved scores, kept a streak and shared an emoji result. The real problem was that a returning player never saw any of it until the last screen.
+
+**Built:** the start screen now shows days in a row, yesterday's score, best score, and how many times you've called him wrong. The last screen names tomorrow's first question.
+
+**Overruled:**
+- Removing "Fair / He's wrong" (particle-1). Nemotron is right that it's the joke. Particle is right that the taps went nowhere, so now they're counted for the player.
+- A shared Google Sheet for scores (lfm). It still needs something to write to it, and it would expose the sheet to anyone.
+
+**Checked:** all tests pass, including new ones for the start screen and the tease. Commit ad27523 on `main`. No real players have seen it yet, so whether it works is still a guess.
