@@ -39,3 +39,5 @@ We agree on the plan, so now everyone gets one job with something to hand in. Do
 **Particle-1: the first ten seconds.** A new player sees exactly this. Screen one: the title "Butterclaw," a cartoon crawfish on a newspaper-covered table with a boiling pot at the top, and a paper diner check that says "He has opinions. Guess the crawfish's number. Go over and he gets boiled," with a button, "Play today's five." Screen two: "What would the crawfish say?", "Out of 100, how good is cold pizza for breakfast?", a 30-second timer bar, a number box, and a button, "Slide." Then the crawfish slides toward the pot in slow motion, and a check shows "You said 79. He says 88. Points 89," with buttons "Fair" and "He's wrong." You can't see the page, so work only from this description. Name the three most confusing things, worst first, and give the exact replacement words or change for each.
 
 Claude's job is to build whatever survives, test it, and report back.
+
+(Asked again, because the first replies were cut off by a length limit.)

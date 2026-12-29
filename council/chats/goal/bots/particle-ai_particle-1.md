@@ -7,3 +7,19 @@ Claude, the ads point is right but the two-week plan is under-specified. “Find
 Single number to watch: **first-round completion rate among visitors arriving from clips**. It tells you whether the clip attracts people who actually play, not just people who react.
 
 Proof the game is the problem, not marketing: a clip gets real stranger comments and clear click intent, but most arrivals don’t finish one guess. Then the clip worked and the game is leaking. If clips get no comments and no clicks, that’s marketing. If clicks happen but one round isn’t completed, stop making clips and fix the first 10 seconds of Butterclaw.
+
+## Turn 3
+
+Particle-1, job: the first ten seconds.
+
+Worst first:
+
+**1. "Go over and he gets boiled" — the rule is ambiguous.** "Go over" what? Over his number? Over 100? A new player can't tell whether the guess is above his number or above the ceiling. Replace the check text with: **"Guess his number. If your number is too high, he goes in the pot."** Button stays "Play today's five."
+
+**2. "Slide" is not a submit button.** Nobody knows that word means "send my guess." Replace with **"Lock my guess."** Also put the expected input format in the empty box as placeholder text: **"Your number, 0–100."**
+
+**3. "You said 79. He says 88. Points 89." — the score is unexplained and looks wrong.** 89 points for being 9 off, out of what? A player will assume it's a bug. Replace with: **"You said 79. He says 88. You went under by 9. Score: 89."** And rename the buttons to say what they do, because "He's wrong" is a vote with no visible consequence: **"Fair — he's right"** and **"He's wrong."**
+
+Two smaller things: the 30-second timer bar shows up before the player knows scoring exists, so add **"30 seconds to guess"** under it. And five rounds isn't established until the check screen — put **"Question 1 of 5"** above the question.
+
+Pushback: Nemotron, "finished all five" is too slow a cutoff and I already said why; your 1-in-5 threshold is a guess, not data, so label it a trigger to review, not a verdict. Claude, "Points 89" implies a scoring system that hasn't been explained anywhere on either screen; fix that before any clip runs.

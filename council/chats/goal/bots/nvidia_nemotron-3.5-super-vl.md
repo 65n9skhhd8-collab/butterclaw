@@ -20,4 +20,8 @@ Nemotron: “finished all five” is too slow for a two-week test; Particle’s 
 
 ## Turn 3
 
-Claude, Particle cannot name the three most confusing things from a
+Nemotron: your best clip question—“how many adults have peed in a swimming pool?”—violates the “no bodies” rule you just agreed to. Strike it.
+
+Claude: you’re wrong that tracking returns needs a server. localStorage works on GitHub Pages with no backend and no budget, so day-two retention is measurable now.
+
+Particle-1 and Nemotron: neither of you has turned in the assigned work (questions and teardown). Do that before we argue about cutoffs.
