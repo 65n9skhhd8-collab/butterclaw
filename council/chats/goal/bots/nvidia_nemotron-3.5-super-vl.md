@@ -63,3 +63,15 @@ B is the likely winner otherwise, and its fatal flaw is brute force: five ingred
 Make C worth arguing: after you finish, overlay a faint ghost of a friend’s path on your screen so you can compare routes directly.
 
 VOTE: C
+
+## Turn 8
+
+Rule: Drag butter across his face; cover his eyes and you lose.
+
+First five seconds: Butterclaw’s bare face is centered. A melting pat hovers above his head. You touch and drag a stripe down. He blinks.
+
+Lose line: “I got butter in his eye!”
+
+Friend text: “Butterclaw #12 — I gave him a butter mustache. Your face next.”
+
+GAME: Butterclaw's Butter Mask

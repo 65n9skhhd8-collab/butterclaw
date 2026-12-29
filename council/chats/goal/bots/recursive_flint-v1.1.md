@@ -6,3 +6,12 @@ B. One-Pot. Best reason: the ordering logic makes the solve feel earned, and the
 Fatal flaw: five items are brute-forceable by dragging, so trial and error beats reasoning.
 Change: make the clues interdependent so only a transitive chain yields the order, forcing deduction rather than dragging.
 VOTE: B
+
+## Turn 8
+
+1. Game: Butterclaw's Office.
+Rule: Bonk robots; pop heads with the frying pan in 90 seconds.
+2. First five seconds: A cartoon office loads; a crawfish with butter on its head swings a frying pan over a few robots.
+3. When you lose: "I missed."
+4. Send friend: "Butterclaw office: I popped some heads."
+GAME: Butterclaw's Office

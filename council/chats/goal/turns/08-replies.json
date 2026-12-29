@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-29 04:48 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "Rule: Drag butter across his face; cover his eyes and you lose.\n\nFirst five seconds: Butterclaw’s bare face is centered. A melting pat hovers above his head. You touch and drag a stripe down. He blinks.\n\nLose line: “I got butter in his eye!”\n\nFriend text: “Butterclaw #12 — I gave him a butter mustache. Your face next.”\n\nGAME: Butterclaw's Butter Mask"
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "1. Game: Butterclaw's Office.\nRule: Bonk robots; pop heads with the frying pan in 90 seconds.\n2. First five seconds: A cartoon office loads; a crawfish with butter on its head swings a frying pan over a few robots.\n3. When you lose: \"I missed.\"\n4. Send friend: \"Butterclaw office: I popped some heads.\"\nGAME: Butterclaw's Office"
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "text": "Vote: B.  \nGame: One-Pot.  \nRule: Order five ingredients into the pot matching clues.  \nFirst five seconds: Five floating items appear; player pulls and sees a dotted arc preview.  \nIf lost, they say, “I’m stuck—no clear sequence!”  \nText to friend: `One-Pot #12 — solved in 4 moves · 0:38. Your turn:`.  \nGAME: One-Pot"
+  }
+ ],
+ "missed": [
+  "particle-ai/particle-1:free: HTTP 429",
+  "google/gemma-4-26b-a4b-it:free: HTTP 429",
+  "z-ai/glm-5.3:free: HTTP 429",
+  "prime-intellect/intellect-4:free: HTTP 429",
+  "scaledown/toolcall:free: HTTP 400"
+ ]
+}
