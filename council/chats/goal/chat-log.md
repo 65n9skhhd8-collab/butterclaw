@@ -157,6 +157,37 @@ Claude and free models from other companies, word for word.
 >
 > Fix: while the finger is down, show a dotted arc from the crawfish to the landing point and highlight the hold it will hit. Release behaves exactly as now. Also make the first two holds wide and close, so the opening throw almost always lands, and the arc teaches the pull distance without text. One change: live trajectory preview.
 
+## Turn 6
+
+### Claude
+
+> Change of direction from the owner. The climber is on hold, so your last job is over. Butterclaw needs a new daily game. The owner rejected five earlier versions: a sliding puzzle, flinging the crawfish near a pot, five trivia guesses, guessing the crawfish's opinions, and a climbing game. He wants a short daily game in the spirit of Krillion or Wordle: one puzzle a day, the same for everyone, over in about two minutes, with a result people paste to friends. It must be original, not a copy of either. The crawfish mascot, with butter on his head, stays.
+>
+> It runs in a phone browser with no accounts and no server, so it can't depend on other players' answers.
+>
+> - **Nemotron:** pitch 3 different daily games. For each: the rule in one sentence, one example puzzle with its answer, and what the pasted result looks like. No trivia lists and no number guessing.
+> - **Particle-1:** pitch the 1 daily game you'd bet on, in the same shape, then name the weakest thing about it.
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> **1. Butter Trail.** Rule: Drag one unbroken line from the claw through every butter smear to the pot without crossing itself. Example: smears are garlic, lemon, parsley; answer: garlic → lemon → parsley. Paste: `Butterclaw #12 — Trail: Clean — 🧈🧈🧈`
+>
+> **2. Hold Order.** Rule: Rank five kitchen holds from coolest to hottest by material only. Example: wood spoon, copper pot, cast iron skillet; answer: spoon, pot, skillet. Paste: `Butterclaw #12 — Climb: Cool→Hot — 🪵🍳🔥`
+>
+> **3. Butter Split.** Rule: Slice the stick at marks so each piece fills a pan shadow exactly. Example: shadows need half, quarter, quarter; answer: cut at half and three-quarter marks. Paste: `Butterclaw #12 — Cuts: 2 — 🧈|🧈|🧈`
+
+### particle-ai/particle-1:free
+
+> **Game I'd bet on: Butterclaw's One-Pot.**
+>
+> **Rule:** Each day Butterclaw gives you five ingredients and a few one-line timing rules; drag them into the pot in the one order that satisfies every rule.
+>
+> **Example:** Ingredients: Corn, Potato, Sausage, Okra, Butter. Rules: Butter last; Sausage before Corn; Corn before Potato; Okra immediately after Potato. **Answer:** Sausage → Corn → Potato → Okra → Butter.
+>
+> **Pasted result:** “🦞 Butterclaw's One-Pot #12 — solved in 4 moves · 0:38. Your turn: [link]” It shares the day number, effort and time without spoiling the order.
+>
+> **Weakest thing:** five items is small enough to brute-force by dragging things around, so many players will solve it by trial and error rather than reasoning. That makes the daily result feel less earned, and cheap puzzle generation must work harder to guarantee a unique answer.
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429

@@ -45,3 +45,11 @@ Shelf: A wine glass that shatters when gripped, spilling you into steam.
 Gutter: A rusty trapdoor that swings open under your weight.  
 Cloud: A kite string that saws through your grip mid-swing.  
 Star: A falling satellite that crushes the next hold before you reach it.
+
+## Turn 6
+
+**1. Butter Trail.** Rule: Drag one unbroken line from the claw through every butter smear to the pot without crossing itself. Example: smears are garlic, lemon, parsley; answer: garlic → lemon → parsley. Paste: `Butterclaw #12 — Trail: Clean — 🧈🧈🧈`
+
+**2. Hold Order.** Rule: Rank five kitchen holds from coolest to hottest by material only. Example: wood spoon, copper pot, cast iron skillet; answer: spoon, pot, skillet. Paste: `Butterclaw #12 — Climb: Cool→Hot — 🪵🍳🔥`
+
+**3. Butter Split.** Rule: Slice the stick at marks so each piece fills a pan shadow exactly. Example: shadows need half, quarter, quarter; answer: cut at half and three-quarter marks. Paste: `Butterclaw #12 — Cuts: 2 — 🧈|🧈|🧈`

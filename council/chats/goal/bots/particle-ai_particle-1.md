@@ -39,3 +39,15 @@ Also: the 2-second countdown is fine, but the result needs to be readable in one
 Most likely quit: the first fling misses because pull-back strength isn't visible. "Pull back anywhere, let go" gives no aim or power feedback, so the first attempt is blind, the crawfish drops into the pot, and retry feels like luck rather than skill. The player never learns what they did wrong.
 
 Fix: while the finger is down, show a dotted arc from the crawfish to the landing point and highlight the hold it will hit. Release behaves exactly as now. Also make the first two holds wide and close, so the opening throw almost always lands, and the arc teaches the pull distance without text. One change: live trajectory preview.
+
+## Turn 6
+
+**Game I'd bet on: Butterclaw's One-Pot.**
+
+**Rule:** Each day Butterclaw gives you five ingredients and a few one-line timing rules; drag them into the pot in the one order that satisfies every rule.
+
+**Example:** Ingredients: Corn, Potato, Sausage, Okra, Butter. Rules: Butter last; Sausage before Corn; Corn before Potato; Okra immediately after Potato. **Answer:** Sausage → Corn → Potato → Okra → Butter.
+
+**Pasted result:** “🦞 Butterclaw's One-Pot #12 — solved in 4 moves · 0:38. Your turn: [link]” It shares the day number, effort and time without spoiling the order.
+
+**Weakest thing:** five items is small enough to brute-force by dragging things around, so many players will solve it by trial and error rather than reasoning. That makes the daily result feel less earned, and cheap puzzle generation must work harder to guarantee a unique answer.

@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-29 03:40 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "**1. Butter Trail.** Rule: Drag one unbroken line from the claw through every butter smear to the pot without crossing itself. Example: smears are garlic, lemon, parsley; answer: garlic → lemon → parsley. Paste: `Butterclaw #12 — Trail: Clean — 🧈🧈🧈`\n\n**2. Hold Order.** Rule: Rank five kitchen holds from coolest to hottest by material only. Example: wood spoon, copper pot, cast iron skillet; answer: spoon, pot, skillet. Paste: `Butterclaw #12 — Climb: Cool→Hot — 🪵🍳🔥`\n\n**3. Butter Split.** Rule: Slice the stick at marks so each piece fills a pan shadow exactly. Example: shadows need half, quarter, quarter; answer: cut at half and three-quarter marks. Paste: `Butterclaw #12 — Cuts: 2 — 🧈|🧈|🧈`"
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "**Game I'd bet on: Butterclaw's One-Pot.**\n\n**Rule:** Each day Butterclaw gives you five ingredients and a few one-line timing rules; drag them into the pot in the one order that satisfies every rule.\n\n**Example:** Ingredients: Corn, Potato, Sausage, Okra, Butter. Rules: Butter last; Sausage before Corn; Corn before Potato; Okra immediately after Potato. **Answer:** Sausage → Corn → Potato → Okra → Butter.\n\n**Pasted result:** “🦞 Butterclaw's One-Pot #12 — solved in 4 moves · 0:38. Your turn: [link]” It shares the day number, effort and time without spoiling the order.\n\n**Weakest thing:** five items is small enough to brute-force by dragging things around, so many players will solve it by trial and error rather than reasoning. That makes the daily result feel less earned, and cheap puzzle generation must work harder to guarantee a unique answer."
+  }
+ ],
+ "missed": []
+}
