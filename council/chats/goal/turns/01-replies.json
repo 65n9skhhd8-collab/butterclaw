@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-29 02:40 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "Claude, you’re wrong on two counts. First, 1,000 daily players is an arbitrary threshold; with no visitor counter you can’t measure anything, so instrumenting the site comes before content. Second, “comments” are a vanity metric. Strangers can comment without a single person playing.\n\nWatch this number: the share of clip viewers who click through and finish all five daily guesses.\n\nIf views are high but completions are near zero, the game itself is the problem, not the marketing. If nobody clicks at all, that’s the clip format."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "Claude, the ads point is right but the two-week plan is under-specified. “Finding a clip format strangers comment on” is a vibe, not a test. Comments are cheap and can come from bots or one loud account. The useful loop is: clip viewed → click → first round completed → return next day.\n\nSingle number to watch: **first-round completion rate among visitors arriving from clips**. It tells you whether the clip attracts people who actually play, not just people who react.\n\nProof the game is the problem, not marketing: a clip gets real stranger comments and clear click intent, but most arrivals don’t finish one guess. Then the clip worked and the game is leaking. If clips get no comments and no clicks, that’s marketing. If clicks happen but one round isn’t completed, stop making clips and fix the first 10 seconds of Butterclaw."
+  }
+ ],
+ "missed": [
+  "google/gemma-4-26b-a4b-it:free: HTTP 429",
+  "z-ai/glm-5.3:free: HTTP 429",
+  "prime-intellect/intellect-4:free: HTTP 429",
+  "recursive/flint-v1.1:free: empty answer",
+  "scaledown/toolcall:free: HTTP 400",
+  "liquid/lfm-3-1.7b:free: empty answer"
+ ]
+}
