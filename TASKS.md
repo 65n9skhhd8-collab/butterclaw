@@ -27,3 +27,4 @@ Workers take the first open item under "Next". The owner sets the order.
 - 2026-12-28: New printed look, diner-check scores, picture sharing, and 65 new or reordered questions built around sports, shows, games and food.
 - 2026-12-28: Opinion questions, "Fair" and "He's wrong" buttons, 30-second timer.
 - 2026-12-28: Returning players see their streak, yesterday's score, best score and how often they called him wrong. The check teases tomorrow's first question. From council meeting 001.
+- 2026-12-28: Clearer first screens, from Particle-1's teardown: what "too high" means, a plain submit button, the question count, and how far off you were.

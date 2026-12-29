@@ -57,7 +57,7 @@ h1{font-size:clamp(28px,8.6vw,42px);filter:url(#ink)}
   <section id="ask" hidden>
     <span id="who"></span><label id="q" for="guess"></label>
     <div id="time"><div id="bar"></div></div>
-    <form id="form"><input id="guess" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="Your guess"><button>Slide</button></form>
+    <form id="form"><input id="guess" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="Your number"><button>Lock it in</button></form>
   </section>
   <div id="stage"><canvas id="cv" role="img" aria-label="A crawfish on a table, facing a boiling pot"></canvas><div id="panel" hidden></div></div>
   <p id="live" aria-live="polite"></p>
@@ -225,12 +225,12 @@ function record(){
 function home(){
   reset();phase='idle';hero.y=10;hero.pose=true;const n=shots().length;
   if(n>=5)return summary();
-  panel(`${top_()}<h2>${n?'Sit back down.':finished().length?'Back for more?':'He has opinions.'}</h2>${n||!finished().length?`<p>Guess the crawfish's number.</p><p>Go over and he gets boiled.</p>`:record()}${dare?`<p style="color:var(--red)">A friend says you can't beat ${dare}.</p>`:''}<div class="row"><button id="next">${n?`Question ${n+1} of 5`:"Play today's five"}</button></div>`);
+  panel(`${top_()}<h2>${n?'Sit back down.':finished().length?'Back for more?':'He has opinions.'}</h2>${n||!finished().length?`<p>Guess his number.</p><p>Guess too high and he goes in the pot.</p>`:record()}${dare?`<p style="color:var(--red)">A friend says you can't beat ${dare}.</p>`:''}<div class="row"><button id="next">${n?`Question ${n+1} of 5`:"Play today's five"}</button></div>`);
   $('next').onclick=()=>{wake();ask()};
 }
 function ask(){
   reset();Q=G.day(QUESTIONS,DAY)[shots().length];phase='ask';left=SECONDS;
-  $('q').textContent=Q.q;$('who').textContent=Q.real?'Last one. This has a real answer.':'What would the crawfish say?';$('guess').value='';$('ask').hidden=false;$('guess').focus();
+  $('q').textContent=Q.q;$('who').textContent=`Question ${shots().length+1} of 5. `+(Q.real?'This one has a real answer.':'What would the crawfish say?');$('guess').value='';$('ask').hidden=false;$('guess').focus();
 }
 function go(){
   if(phase!=='ask')return;
@@ -258,7 +258,7 @@ function tick(dt){ // everything that moves is driven from here
   splash.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.r=Math.max(0,b.r-dt)});
 }
 const verdict=(p,over)=>over?(run.wild?'Way over.':'Just over.'):p===100?'Nailed it.':p>=95?'Called it.':p>=80?'Sharp.':p>=50?'Played it safe.':p>=15?'Chicken.':'Were you awake?';
-const ticket=(g,pts,over)=>`${top_()}<h2>${verdict(pts,over)}</h2>${over?'<span class="stamp">BOILED</span>':pts>=95?`<span class="stamp">${pts===100?'PERFECT':'WOW'}</span>`:''}${line('You said',show(g))}${line(Q.real?'It was':'He says',show(Q.a))}${line('Points',pts,'sum')}`;
+const ticket=(g,pts,over)=>`${top_()}<h2>${verdict(pts,over)}</h2>${over?'<span class="stamp">BOILED</span>':pts>=95?`<span class="stamp">${pts===100?'PERFECT':'WOW'}</span>`:''}${line('You said',show(g))}${line(Q.real?'It was':'He says',show(Q.a))}${over||pts===100?'':line('Too low by',show(Q.a-g))}${line('Points',pts+' of 100','sum')}`;
 function result(){
   const all=shots(),s=all.at(-1),n=all.length;let hot=0;while(hot<n&&all[n-1-hot].pts>=80)hot++;hud();
   panel(`${ticket(s.g,s.pts,s.over)}<p id="fact"></p>${hot>1?`<p style="color:var(--red)">${hot} sharp ones in a row.</p>`:''}<div class="row ${Q.real?'':'two'}"><button id="next">${Q.real?'Get the check':'Fair'}</button>${Q.real?'':'<button id="no">He\'s wrong</button>'}</div>`);
