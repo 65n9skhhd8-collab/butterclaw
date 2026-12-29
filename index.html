@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Butterclaw</title>
-<meta name="claude:search" content="Butterclaw is a daily number-guessing trivia game. The player gets five questions a day and types a number for each, trying to get as close as possible without going over. A cartoon crawfish slides across a newspaper-covered table toward a boiling pot to show how close the guess was, and falls in if it was too high. Printed-ink look, with the score on a diner check that can be shared.">
-<meta name="description" content="Guess the number. Get as close as you can. Go over and you're boiled. Five questions a day.">
+<meta name="claude:search" content="Butterclaw is a daily opinion guessing game. A crawfish has a number for everything, from how good cold pizza is to how late is rude. The player types a guess for five questions a day, as close as possible without going over. A cartoon crawfish slides across a newspaper-covered table toward a boiling pot to show how close the guess was, and falls in if it was too high. Printed-ink look, with the score on a diner check that can be shared.">
+<meta name="description" content="A crawfish with strong opinions. Guess his number. Go over and he gets boiled.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@400;700&family=Anton&family=Fira+Sans:wght@500;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eeae1a,#2a1512);--dot:light-dark(#d9960c,#3a1f19);--ink:light-dark(#1c1411,#f6ead2);--soft:light-dark(#f8cf62,#4a2a21);--red:#cf2f1b}
@@ -31,6 +31,7 @@ h1{font-size:clamp(28px,8.6vw,42px);filter:url(#ink)}
 #hud i.now,#hud i.got{opacity:1}#hud i.now{background:var(--soft)}#hud i.hot{opacity:1;background:var(--red);color:#fff}
 #ask{width:100%;padding:0 14px 10px;display:grid;gap:8px}#ask[hidden]{display:none}
 #q{font:400 clamp(24px,7vw,33px)/1.14 Anton,Impact,sans-serif;text-wrap:balance}
+#who{font-weight:700;margin-bottom:-6px}
 #form{display:grid;grid-template-columns:1fr auto;gap:8px}
 #guess{width:100%;height:56px;border:0;border-bottom:5px solid #1c1411;border-radius:0;background:#fffdf4;color:#1c1411;padding:0 14px;font:400 30px/1 Anton,Impact,sans-serif;letter-spacing:.03em}
 #guess::placeholder{color:#8b8172}#guess:focus{outline:3px solid #1f5fa8;outline-offset:1px}#form button{height:56px;font-size:23px;background:var(--red);color:#fff}
@@ -46,7 +47,7 @@ h1{font-size:clamp(28px,8.6vw,42px);filter:url(#ink)}
 #panel .line{display:flex;gap:6px;align-items:baseline}#panel .line::before{content:"";order:1;flex:1;border-bottom:2px dotted #1c141177;transform:translateY(-4px)}#panel .line b{order:2}
 #panel .sum{border-top:2px solid #1c1411;font:400 26px/42px Anton,Impact,sans-serif}#panel .sum::before{border:0}
 #panel .stamp{position:absolute;right:12px;top:36px;padding:2px 12px;border:4px solid var(--red);color:var(--red);font:400 clamp(26px,8vw,34px)/1.25 Anton,Impact,sans-serif;letter-spacing:.05em;transform:rotate(9deg);filter:url(#ink);mix-blend-mode:multiply}
-#panel .row{margin-top:10px}#panel button{width:100%;background:#1c1411;color:#f1f5e4}
+#panel .row{margin-top:10px}#panel .two{display:grid;grid-template-columns:1fr 1.35fr;gap:8px}#panel #no{background:var(--red);color:#fff}#panel button{width:100%;background:#1c1411;color:#f1f5e4}
 #live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 </style>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".5" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></svg>
@@ -54,7 +55,7 @@ h1{font-size:clamp(28px,8.6vw,42px);filter:url(#ink)}
   <header><h1>Butterclaw</h1><span id="day"></span><button id="sound"></button></header>
   <div id="hud"></div>
   <section id="ask" hidden>
-    <label id="q" for="guess"></label>
+    <span id="who"></span><label id="q" for="guess"></label>
     <div id="time"><div id="bar"></div></div>
     <form id="form"><input id="guess" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="Your guess"><button>Slide</button></form>
   </section>
@@ -67,7 +68,7 @@ h1{font-size:clamp(28px,8.6vw,42px);filter:url(#ink)}
 // Web address added to shared results. Fills itself in on GitHub Pages; set it by hand on another host.
 const SITE = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname : '';
 const ads = { between(){ return Promise.resolve(); } };   // connect an ad network here: runs after question five
-const SECONDS = 20;
+const SECONDS = 30;
 
 /* ---------- Rules (no page code) ---------- */
 const G = (() => {
@@ -89,13 +90,14 @@ const G = (() => {
 
 /* ---------- Days and saved progress ---------- */
 const today=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,28))/864e5)+1};
-let save={};try{save=JSON.parse(localStorage.getItem('butterclaw-guess'))||{}}catch{}
+let save={};try{save=JSON.parse(localStorage.getItem('butterclaw-takes'))||{}}catch{}
 save.days=save.days||{};
-const store=()=>{try{localStorage.setItem('butterclaw-guess',JSON.stringify(save))}catch{}};
+const store=()=>{try{localStorage.setItem('butterclaw-takes',JSON.stringify(save))}catch{}};
 let DAY=today();
 const shots=(n=DAY)=>save.days[n]||[];
 const total=s=>s.reduce((a,b)=>a+b.pts,0);
 function streak(){let n=shots().length===5?DAY:DAY-1,c=0;while(shots(n).length===5){c++;n--}return c}
+const finished=()=>Object.keys(save.days).map(Number).filter(n=>n<DAY&&shots(n).length===5);
 const dare=Math.min(500,+(location.hash.match(/^#beat-(\d{1,3})$/)?.[1]||0));
 
 /* ---------- Drawing ---------- */
@@ -215,15 +217,20 @@ function reset(){zoom=0;lift=0;shake=0;splash=[];then=null;run=null;hero={x:G.W/
 function panel(html){$('panel').innerHTML=html;$('panel').hidden=false;$('live').textContent=$('panel').innerText;$('panel').querySelector('button')?.focus({preventScroll:true})}
 const top_=()=>`<div class="top"><span>GUEST CHECK</span><span class="no">No. ${String(DAY).padStart(4,'0')}</span></div>`;
 const line=(a,b,k='')=>`<div class="line ${k}"><span>${a}</span><b>${b}</b></div>`;
+// what a returning player sees first: their own record to beat
+function record(){
+  const f=finished(),y=shots(DAY-1),k=streak(),no=f.reduce((a,n)=>a+shots(n).filter(x=>x.no).length,0);
+  return(k?line('Days in a row',k):'')+(y.length===5?line('Yesterday',total(y)+'/500'):'')+line('Your best',Math.max(...f.map(n=>total(shots(n))))+'/500')+(no?line("Times he's been wrong",no):'');
+}
 function home(){
   reset();phase='idle';hero.y=10;hero.pose=true;const n=shots().length;
   if(n>=5)return summary();
-  panel(`${top_()}<h2>${n?'Sit back down.':'Guess the number.'}</h2><p>Get as close as you can.</p><p>Go over and he gets boiled.</p>${dare?`<p style="color:var(--red)">A friend says you can't beat ${dare}.</p>`:''}<div class="row"><button id="next">${n?`Question ${n+1} of 5`:"Play today's five"}</button></div>`);
+  panel(`${top_()}<h2>${n?'Sit back down.':finished().length?'Back for more?':'He has opinions.'}</h2>${n||!finished().length?`<p>Guess the crawfish's number.</p><p>Go over and he gets boiled.</p>`:record()}${dare?`<p style="color:var(--red)">A friend says you can't beat ${dare}.</p>`:''}<div class="row"><button id="next">${n?`Question ${n+1} of 5`:"Play today's five"}</button></div>`);
   $('next').onclick=()=>{wake();ask()};
 }
 function ask(){
   reset();Q=G.day(QUESTIONS,DAY)[shots().length];phase='ask';left=SECONDS;
-  $('q').textContent=Q.q;$('guess').value='';$('ask').hidden=false;$('guess').focus();
+  $('q').textContent=Q.q;$('who').textContent=Q.real?'Last one. This has a real answer.':'What would the crawfish say?';$('guess').value='';$('ask').hidden=false;$('guess').focus();
 }
 function go(){
   if(phase!=='ask')return;
@@ -251,19 +258,20 @@ function tick(dt){ // everything that moves is driven from here
   splash.forEach(b=>{b.x+=b.vx*dt;b.y+=b.vy*dt;b.r=Math.max(0,b.r-dt)});
 }
 const verdict=(p,over)=>over?(run.wild?'Way over.':'Just over.'):p===100?'Nailed it.':p>=95?'Called it.':p>=80?'Sharp.':p>=50?'Played it safe.':p>=15?'Chicken.':'Were you awake?';
-const ticket=(g,pts,over)=>`${top_()}<h2>${verdict(pts,over)}</h2>${over?'<span class="stamp">BOILED</span>':pts>=95?`<span class="stamp">${pts===100?'PERFECT':'WOW'}</span>`:''}${line('You said',show(g))}${line('It was',show(Q.a))}${line('Points',pts,'sum')}`;
+const ticket=(g,pts,over)=>`${top_()}<h2>${verdict(pts,over)}</h2>${over?'<span class="stamp">BOILED</span>':pts>=95?`<span class="stamp">${pts===100?'PERFECT':'WOW'}</span>`:''}${line('You said',show(g))}${line(Q.real?'It was':'He says',show(Q.a))}${line('Points',pts,'sum')}`;
 function result(){
   const all=shots(),s=all.at(-1),n=all.length;let hot=0;while(hot<n&&all[n-1-hot].pts>=80)hot++;hud();
-  panel(`${ticket(s.g,s.pts,s.over)}<p id="fact"></p>${hot>1?`<p style="color:var(--red)">${hot} sharp ones in a row.</p>`:''}<div class="row"><button id="next">${n<5?`Question ${n+1} of 5`:'Get the check'}</button></div>`);
-  $('fact').textContent=Q.f;$('next').onclick=()=>n<5?ask():ads.between().then(home);
+  panel(`${ticket(s.g,s.pts,s.over)}<p id="fact"></p>${hot>1?`<p style="color:var(--red)">${hot} sharp ones in a row.</p>`:''}<div class="row ${Q.real?'':'two'}"><button id="next">${Q.real?'Get the check':'Fair'}</button>${Q.real?'':'<button id="no">He\'s wrong</button>'}</div>`);
+  $('fact').textContent=Q.f;const on=()=>n<5?ask():ads.between().then(home);$('next').onclick=on;if($('no'))$('no').onclick=()=>{s.no=1;store();on()};
 }
+const name=i=>G.day(QUESTIONS,DAY)[i].k,beef=()=>shots().filter(x=>x.no).length;
 const rank=t=>t===500?'Perfect check':t>=425?'Smartest at the table':t>=350?'Knows ball':t>=250?'Good company':t>=125?'Side dish':'Dinner';
 function summary(){
   phase='done';hud();hero.y=4.5;hero.pose=true;const s=shots(),t=total(s),k=streak(),m=new Date();m.setHours(24,0,0,0);const w=Math.max(1,Math.round((m-new Date())/6e4));
-  panel(`${top_()}<h2>${rank(t)}</h2>${s.map((x,i)=>line('Question '+(i+1),x.over?'boiled':x.pts)).join('')}${line('Total',t+'/500','sum')}${dare?`<p style="color:var(--red)">${t>dare?`You beat your friend's ${dare}.`:t===dare?`Tied with your friend's ${dare}.`:`Your friend still has you, ${dare} to ${t}.`}</p>`:''}<p>${k>1?k+' days in a row. ':''}New five in ${w>=60?Math.floor(w/60)+'h ':''}${w%60}m.</p><div class="row"><button id="share">Dare a friend</button></div>`);
+  panel(`${top_()}<h2>${rank(t)}</h2>${s.map((x,i)=>line(name(i)+(x.no?' *':''),x.over?'boiled':x.pts)).join('')}${line('Total',t+'/500','sum')}${dare?`<p style="color:var(--red)">${t>dare?`You beat your friend's ${dare}.`:t===dare?`Tied with your friend's ${dare}.`:`Your friend still has you, ${dare} to ${t}.`}</p>`:''}${beef()?`<p>* You say he's wrong.</p>`:''}<p>${k>1?k+' days in a row. ':''}Tomorrow: ${G.day(QUESTIONS,DAY+1)[0].k}. New five in ${w>=60?Math.floor(w/60)+'h ':''}${w%60}m.</p><div class="row"><button id="share">Dare a friend</button></div>`);
   $('share').onclick=share;
 }
-function text(){const s=shots(),t=total(s);return`Butterclaw day ${DAY}: ${t}/500 (${rank(t)})\n${s.map(x=>x.over?'🍲':(x.pts>=95?'🎯':'🦞')+x.pts).join(' ')}\nBet you get boiled.${SITE?`\n${SITE}#beat-${t}`:''}`}
+function text(){const s=shots(),t=total(s);return`Butterclaw day ${DAY}: ${t}/500 (${rank(t)})\n${s.map(x=>x.over?'🍲':(x.pts>=95?'🎯':'🦞')+x.pts).join(' ')}\n${beef()?`He's wrong about ${s.map((x,i)=>x.no?name(i).replace(/^The /,'the '):'').filter(Boolean).join(' and ')}. Tell me I'm crazy.`:'Bet you get boiled.'}${SITE?`\n${SITE}#beat-${t}`:''}`}
 // the check as a picture, for stories and group chats
 function picture(){
   const d=document.createElement('canvas');d.width=1080;d.height=1350;const g=d.getContext('2d'),s=shots(),t=total(s),keep=[c,clock];
@@ -273,8 +281,8 @@ function picture(){
   const T=(v,x,y,f,k='#1c1411',a='left',mw=700)=>{g.font=f;g.fillStyle=k;g.textAlign=a;g.fillText(v,x,y,mw)};
   T('GUEST CHECK',50,80,'700 40px "Anonymous Pro",monospace','#2e6b3c');T('Day '+DAY,750,80,'700 40px "Anonymous Pro",monospace','#cf2f1b','right');
   T(rank(t),50,215,'400 92px Anton,Impact,sans-serif');
-  s.forEach((x,i)=>{const y=325+i*74;T('Question '+(i+1),50,y,'700 46px "Anonymous Pro",monospace');T(x.over?'boiled':x.pts,750,y,'700 46px "Anonymous Pro",monospace',x.over?'#cf2f1b':'#1c1411','right')});
-  g.fillStyle='#1c1411';g.fillRect(50,665,700,5);T('Total',50,790,'400 92px Anton,Impact,sans-serif');T(t+'/500',750,790,'400 110px Anton,Impact,sans-serif','#1c1411','right');T('Bet you get boiled.',50,880,'700 42px "Anonymous Pro",monospace');g.restore();
+  s.forEach((x,i)=>{const y=325+i*74;T(name(i)+(x.no?' *':''),50,y,'700 46px "Anonymous Pro",monospace');T(x.over?'boiled':x.pts,750,y,'700 46px "Anonymous Pro",monospace',x.over?'#cf2f1b':'#1c1411','right')});
+  g.fillStyle='#1c1411';g.fillRect(50,665,700,5);T('Total',50,790,'400 92px Anton,Impact,sans-serif');T(t+'/500',750,790,'400 110px Anton,Impact,sans-serif','#1c1411','right');T(beef()?"* He's wrong and I said so.":'Bet you get boiled.',50,880,'700 42px "Anonymous Pro",monospace');g.restore();
   T('BUTTERCLAW',60,215,'400 150px Anton,Impact,sans-serif');
   c=g;g.save();g.translate(905,190);g.scale(44,44);crawfish(0,0,.16,{});g.restore();c=keep[0];return d;
 }

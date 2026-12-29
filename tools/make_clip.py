@@ -5,7 +5,7 @@
 
 NUMBER picks a pair from tools/clip_questions.json, starting at 1. Those questions are never used in
 the daily game, so clips don't spoil a day. Each entry is [question, answer, guess]. Add pairs at the
-end, with facts you have checked. Needs playwright, numpy and ffmpeg."""
+end. Needs playwright, numpy and ffmpeg."""
 import json, pathlib, subprocess, sys, wave
 import numpy as np
 from playwright.sync_api import sync_playwright
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     for i, (q, a, g) in enumerate(pair):
         pg.evaluate("([q,a,g])=>{reset();Q={q,a};guess=g;phase='idle';$('cap').textContent=q}", [q, a, g])
         for left in (3, 2, 1):
-            pg.evaluate("n=>{$('sub').textContent='Closest without going over: '+n;sfx('tick')}", left); step(20)
+            pg.evaluate("n=>{$('sub').textContent='What would the crawfish say? '+n;sfx('tick')}", left); step(20)
         still(f"{i}a")
         pg.evaluate("g=>{$('sub').textContent='My guess: '+num(g)}", g); step(12)
         pg.evaluate("()=>{run=G.slide(guess,Q.a);at=0;screamed=false;phase='fly';sfx('go')}")
@@ -74,7 +74,7 @@ with sync_playwright() as p:
         step(10)
         pg.evaluate("()=>panel(ticket(guess,G.score(guess,Q.a),guess>Q.a))")
         step(42); still(f"{i}c"); pg.evaluate("window.seen=0")
-    pg.evaluate("""()=>{reset();phase='idle';hero.y=4.5;hero.pose=true;$('cap').textContent='Bet you get boiled.';$('sub').textContent='';
+    pg.evaluate("""()=>{reset();phase='idle';hero.y=4.5;hero.pose=true;$('cap').textContent='Is he wrong?';$('sub').textContent='';
       panel(top_()+'<h2 style="font-size:62px;line-height:84px">Butterclaw</h2><p>Five questions a day.</p><p>Free. Link in bio.</p>')}""")
     step(56); still("end")
     if stills: sys.exit()

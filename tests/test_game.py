@@ -30,7 +30,8 @@ with sync_playwright() as p:
     pg = page()
     qs = pg.evaluate("QUESTIONS")
     check("whole days of questions", len(qs) >= 5 and len(qs) % 5 == 0, f"{len(qs)//5} days")
-    bad = [x["q"] for x in qs if not (isinstance(x["a"], int) and 10 <= x["a"] < 10**12 and x["f"] and x["q"].endswith("?") and len(x["q"]) <= 95)]
+    bad = [x["q"] for x in qs if not (isinstance(x["a"], int) and 10 <= x["a"] < 10**12 and x["f"] and x["q"].endswith("?") and len(x["q"]) <= 95 and 0 < len(x.get("k", "")) <= 22)]
+    bad += [n + 1 for n in range(len(qs) // 5) if [bool(x.get('real')) for x in qs[n*5:n*5+5]] != [False] * 4 + [True]]
     check("every question is well formed", not bad, str(bad[:3]) if bad else "")
     check("no question repeats", len({x["q"].lower() for x in qs}) == len(qs))
     ids = [f"{x['q']}|{x['a']}" for x in qs]
@@ -48,7 +49,7 @@ with sync_playwright() as p:
     plan = [int(a[0] * .9), a[1] + 1, a[2], a[3] * 5, None]       # close, just over, exact, way over, out of time
     for i, g in enumerate(plan):
         if g is None:
-            pg.keyboard.type("9"); adv(pg, 21)
+            pg.keyboard.type("9"); adv(pg, pg.evaluate('SECONDS') + 1)
         else:
             pg.keyboard.type(str(g)); snap(pg, f"2-ask{i}"); pg.keyboard.press("Enter")
             for _ in range(400):
@@ -56,17 +57,24 @@ with sync_playwright() as p:
                 if pg.evaluate("zoom>.9||phase!=='fly'"): break
             snap(pg, f"3-slide{i}")
         adv(pg, 9); snap(pg, f"4-result{i}")
-        pg.click("#next")
+        pg.click("#no" if i == 1 else "#next")
     pg.wait_for_timeout(50); snap(pg, "5-score")
     s = pg.evaluate("shots()")
     check("a whole day plays correctly", [x["pts"] for x in s] == [plan[0] * 100 // a[0], 0, 100, 0, 9 * 100 // a[4]] and [x["over"] for x in s] == [False, True, False, True, False])
-    check("result text", pg.evaluate("text()").count("🍲") == 2)
+    check("result text", pg.evaluate("text()").count("🍲") == 2 and "He's wrong about" in pg.evaluate("text()"))
     pic = pg.evaluate("picture().toDataURL('image/jpeg',.9)")
     check("share picture draws", len(pic) > 50000)
     if SHOTS:
         import base64; (SHOTS / "7-picture.jpg").write_bytes(base64.b64decode(pic.split(",")[1]))
     pg.reload(wait_until="domcontentloaded"); pg.wait_for_timeout(100)
     check("a finished day stays finished", "/500" in pg.inner_text("#panel") and pg.evaluate("streak()") == 1)
+    check("tomorrow is teased", "Tomorrow: " in pg.inner_text("#panel"))
+    pg.evaluate("""()=>{const d=p=>Array.from({length:5},(_,i)=>({g:1,pts:p,over:false,...(i?{}:{no:1})}));
+      save.days={[DAY-1]:d(80),[DAY-2]:d(60),[DAY-3]:d(90),[DAY-9]:[{g:1,pts:100,over:false}]};store()}""")
+    pg.reload(wait_until="domcontentloaded"); pg.wait_for_timeout(100)
+    back = " ".join(pg.inner_text("#panel").split())
+    check("returning players see their record", all(x in back for x in ["Days in a row 3", "Yesterday 400/500", "Your best 450/500", "been wrong 3"]), back)
+    snap(pg, "8-back")
     d = page(url=URL + "#beat-437")
     check("dare link works", "437" in d.inner_text("#panel"))
     for w, h, theme in [(360, 560, "light"), (720, 800, "dark"), (1280, 800, "light")]:
