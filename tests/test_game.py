@@ -67,6 +67,10 @@ with sync_playwright() as p:
     check("a terrible day still ends", pg.evaluate("state") == "end" and sum(pts(pg)) < 25, pts(pg)); shot(pg, "8-bad")
     pg.evaluate("open()"); check("a finished day stays finished", pg.evaluate("state") == "end" and len(pts(pg)) == 5)
 
+    pg = page(); pg.evaluate("window.seen=[];window.goatcounter={count:o=>seen.push(o.path)}"); pg.click("#go")
+    for s in ["map", "say", "table", "hello", "number"]: play(pg, s); pg.click("#next"); pg.wait_for_timeout(30)
+    pg.click("#share"); check("the visitor counter hears each step once", pg.evaluate("seen") == ["start", "stop-1", "stop-2", "stop-3", "stop-4", "stop-5", "score-90s", "share"], pg.evaluate("seen"))
+    check("and stays quiet off the real site", pg.evaluate("!document.querySelector('script[src*=\"zgo.at\"]')&&!hits.length"))
     pg = page(day=2); pg.click("#go"); play(pg, "map"); pg.evaluate("n=0;home()"); check("leaving halfway picks up where you were", "stop 2 of 5" in pg.inner_text("#card")); pg.click("#go"); check("at the next stop", pg.evaluate("state") == "say")
     i = pg.evaluate("T.say.a.findIndex(a=>a[1])"); pg.locator(".opt").nth((i + 1) % 3).click(); pg.locator(".opt").nth(i).click(); check("second try is worth half", pts(pg)[-1] == 10); pg.click("#next")
     it = pg.locator("#item").bounding_box(); sp = pg.locator(f".spot[data-i='{pg.evaluate('D.m[T.table[1]].a.findIndex(a=>a[1]===2)')}']").bounding_box()

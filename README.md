@@ -17,3 +17,5 @@ Older versions are on the `classic-*` branches.
 
     pip install playwright && playwright install chromium
     python tests/test_game.py
+
+Visits are counted with GoatCounter: page views and which stop people reach. No cookies, and nothing that says who anyone is.
