@@ -38,8 +38,8 @@ button:disabled{opacity:.35;cursor:default}
 </div>
 <script>
 /* ---------- Settings for your own site ---------- */
-// Web address added to shared results. Fills itself in on GitHub Pages; set it by hand on another host.
-const SITE = /\.github\.io$/.test(location.hostname) ? location.origin + location.pathname : '';
+// Web address added to shared results. It's whatever address the game is opened at, so a new domain needs no change here.
+const SITE = location.protocol==='https:' ? location.origin + location.pathname.replace(/index\.html$/,'') : '';
 const ads = { between(){ return Promise.resolve(); } };   // connect an ad network here: runs once, after the day's last table
 
 /* ---------- Rules (no page code). The table is 10 wide and 11 tall, y goes down. ---------- */
