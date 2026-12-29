@@ -7,7 +7,7 @@ Workers take the first open item under "Next". The owner has asked the workers t
 2. Icon and link picture: a home screen icon and a 1200 by 630 preview image of him flying out the window past a furious host, with "Worst Guest", plus the page tags that use them. Shared results are how the game spreads.
 3. A picture to share next to the text: the country, the verdict stamp and the window. It must not show the answers.
 4. Past dinners: tap a country in the passport to play it if its day has passed. These can improve its stamp but never change today's result.
-5. A clip maker in `tools/`: a pretend player gets one right and two wrong, and the whole dinner is saved as a vertical video with sound, ending with the window. The old one is on the branch `classic-opinions`.
+5. More clips: add Ethiopia, Georgia, South Korea and Thailand to `CLIPS` in `tools/make_clip.py`, look at `--stills` first, and check nothing overlaps. Don't post anything.
 
 ## Needs the owner
 - Choose a visitor counter. Needed: how many people play, and how many return the next day.
