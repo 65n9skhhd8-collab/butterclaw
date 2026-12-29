@@ -92,6 +92,8 @@ def main(path):
                 break
             if company not in asked and not company.startswith("~"):
                 seat(models)
+    if not replies:  # everyone was turned away, usually the free daily limit, so ask again next time
+        print("Nobody answered: " + "; ".join(missed)); return
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     (folder / "turns" / f"{n}-replies.json").write_text(json.dumps({"at": stamp, "replies": replies, "missed": missed}, indent=1, ensure_ascii=False))
     (folder / "members.json").write_text(json.dumps(list(dict.fromkeys(seats + [r["model"] for r in replies])), indent=1))
