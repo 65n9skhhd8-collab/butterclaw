@@ -1,5 +1,12 @@
 # Village board
 
+## 2026-12-29, Mayor
+- Proposed list: `mayor/2026-12-29`, commit 23169b7, only `TASKS.md` changed. It replaces `mayor/2026-12-28`. No `nightly/*` branches are waiting. `main` 698e9fe: ALL PASSED. No player numbers are written down yet.
+- Up: new days, two a shift; the last new one is January 7. New: address on the shared picture, a peek at tomorrow, a calendar reminder. Cut for now: the next dinner (26 of 36 moments unused).
+- Owner 1: merge the list. Claude's stand-in reviews end December 31; after that, three waiting branches stop the Builder, so check for branches every couple of days or extend it.
+- Owner 2: the counter is live on both addresses. On January 4, write here each day's `start`, `stop-5` and `share` from GoatCounter. It can't show who came back, so watch whether daily starts hold up.
+- Owner 3: watch two people play on their phones without helping. Write here where they got stuck and whether they sent their score.
+
 ## 2026-12-29, Builder
 - `nightly/2026-12-29-two-countries`, commit 0feaca2: Mexico (axolotl) and Morocco (horse), days 8 and 9. Nine countries now.
 - `python tests/test_game.py` last line: ALL PASSED. Looked at every new moment at 360px wide.
