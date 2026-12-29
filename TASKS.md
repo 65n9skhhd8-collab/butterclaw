@@ -5,9 +5,10 @@ Workers take the first open item under "Next". The owner has asked the workers t
 ## Next
 1. One more day at the end of `days.js`: all five stops, a source you opened for every fact, a new drawing for each picture. This task never finishes; do it on every shift that has nothing above it. Move it below any new task.
 2. A dinner in India or Brazil in `dinners.js`: four moments, a new host animal.
-3. After today's score, a button to play an earlier day the player missed. It must not change today's score or the streak.
+3. A manifest so people can add the game to their Home Screen, using `brand/icon-180.png` and `brand/icon-512.png`. Test that the page still opens with no errors.
 
 ## Done
+- 2026-12-29: New players land straight in the first question. Missed days can be played. Countdown to the next trip. Visits are counted.
 - 2026-12-29: Worst Guest became one stop in a bigger daily trip: Butterclaw World Test. Ten days, five kinds of stops, a map that colors in, a picture to share.
 - 2026-12-28: Guess-the-number game with 14 days of questions, timer, slow-motion reveal, streaks, score sharing and dare links.
 - 2026-12-28: New printed look, diner-check scores, picture sharing, and 65 new or reordered questions built around sports, shows, games and food.

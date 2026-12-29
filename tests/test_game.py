@@ -20,6 +20,7 @@ with sync_playwright() as p:
         q.goto(url, wait_until="domcontentloaded"); q.wait_for_timeout(120)
         q.evaluate("d=>{window.CLIP=1;today=()=>d;save.days={};save.got={};open()}", day); q.wait_for_timeout(40)
         return q
+    go = lambda q: q.locator("#go").count() and q.locator("#go").is_visible() and q.click("#go")
     adv = lambda q, s=.6: q.evaluate("s=>{for(let i=0;i<s*60;i++)tick(1/60);render()}", s)
     shot = lambda q, n: SHOTS and q.screenshot(path=str(SHOTS / f"{n}.png"))
     pts = lambda q: q.evaluate("rec().s")
@@ -48,17 +49,17 @@ with sync_playwright() as p:
       const u=d.number;if(!(u.n>=u.min&&u.n<=u.max))bad.push(n+'number out of range');if(G.number(Math.round((u.min+u.max)/2),u)>=12)bad.push(n+'leaving the slider alone scores too well');if(d.chips.every((x,j)=>x===d.hello[j][1]))bad.push(n+'hello is already in order')});
       if(new Set(DAYS.map(d=>d.say.q)).size!==DAYS.length||new Set(DAYS.map(d=>d.map.q)).size!==DAYS.length||new Set(DAYS.map(d=>d.table.join())).size!==DAYS.length)bad.push('a question is used twice');return bad}""")
     check("every question is complete and has a source", not bad, " | ".join(bad))
-    adv(pg); shot(pg, "0-start"); pg.click("#go")
+    adv(pg); shot(pg, "0-start"); go(pg)
     for i, s in enumerate(["map", "say", "table", "hello", "number"]):
         check(f"{s} stop opens and fits", pg.evaluate("state") == s and fits(pg)); shot(pg, f"{i+1}-{s}")
         play(pg, s); check(f"{s} can be aced", pts(pg)[-1] == 20 and len(pts(pg)) == i + 1, pts(pg)); shot(pg, f"{i+1}-{s}-done"); pg.click("#next"); pg.wait_for_timeout(40)
     check("a perfect day is 100", pg.inner_text("#total").startswith("100") and "Citizen of the world" in pg.inner_text("#card")); shot(pg, "6-end")
     check("countries get colored in", pg.evaluate("Object.keys(save.got).length") >= 5, pg.evaluate("Object.keys(save.got).length"))
-    t = pg.evaluate("text()"); check("shared text gives nothing away", "100/100" in t and t.count("\U0001F7E9") == 5 and not any(w in t for w in ["Ecuador", "cow", "Greek", "108"]), t.replace("\n", " / "))
+    t = pg.evaluate("text()"); check("shared text gives nothing away", "100 out of 100" in t and t.count("\U0001F7E9") == 5 and not any(w in t for w in ["Ecuador", "cow", "Greek", "108"]), t.replace("\n", " / "))
     check("the share picture draws", pg.evaluate("(()=>{const o=picture(),d=o.getContext('2d').getImageData(0,0,1080,1350).data,s=new Set;for(let i=0;i<d.length;i+=40004)s.add(d[i]+','+d[i+1]+','+d[i+2]);return o.width===1080&&s.size>4&&c===cv.getContext('2d')})()"))
     if SHOTS: pg.evaluate("()=>{const o=picture();o.style.cssText='position:fixed;inset:0;width:390px;z-index:99';document.body.append(o)}"); shot(pg, "7-picture")
 
-    pg = page(); pg.click("#go")
+    pg = page(); go(pg)
     for s in ["map", "say", "table", "hello", "number"]:
         play(pg, s, False)
         if s == "table": check("rude gets the red stamp", pg.inner_text("#stamp") == "RUDE")
@@ -67,11 +68,18 @@ with sync_playwright() as p:
     check("a terrible day still ends", pg.evaluate("state") == "end" and sum(pts(pg)) < 25, pts(pg)); shot(pg, "8-bad")
     pg.evaluate("open()"); check("a finished day stays finished", pg.evaluate("state") == "end" and len(pts(pg)) == 5)
 
-    pg = page(); pg.evaluate("window.seen=[];window.goatcounter={count:o=>seen.push(o.path)}"); pg.click("#go")
+    pg = page(); pg.evaluate("window.seen=[];window.goatcounter={count:o=>seen.push(o.path)}"); go(pg)
     for s in ["map", "say", "table", "hello", "number"]: play(pg, s); pg.click("#next"); pg.wait_for_timeout(30)
     pg.click("#share"); check("the visitor counter hears each step once", pg.evaluate("seen") == ["start", "stop-1", "stop-2", "stop-3", "stop-4", "stop-5", "score-90s", "share"], pg.evaluate("seen"))
     check("and stays quiet off the real site", pg.evaluate("!document.querySelector('script[src*=\"zgo.at\"]')&&!hits.length"))
-    pg = page(day=2); pg.click("#go"); play(pg, "map"); pg.evaluate("n=0;home()"); check("leaving halfway picks up where you were", "stop 2 of 5" in pg.inner_text("#card")); pg.click("#go"); check("at the next stop", pg.evaluate("state") == "say")
+    pg = page(); check("someone new lands in the first question", pg.evaluate("state") == "map" and pg.locator("#intro").is_visible() and pg.locator("#q").is_visible()); shot(pg, "0-new")
+    box = pg.evaluate("[$('intro').getBoundingClientRect().bottom,mapH/2-55*V.z*TALL]"); check("the title stays clear of the land", box[0] < box[1] + 40, box)
+    pg.mouse.click(100, 300); check("the first tap clears the title", pg.locator("#intro").is_hidden())
+    pg = page(day=3); pg.evaluate("save.days[1]={s:[20,20,20,20,20]};save.days[2]={s:[]};save.days[3]={s:[20,20,20,20,20]};open()")
+    check("a missed day can be played", "Play day 2" in pg.inner_text("#card") and pg.evaluate("streak()") == 1); shot(pg, "9-missed"); pg.click("#old")
+    for s in ["map", "say", "table", "hello", "number"]: play(pg, s); pg.click("#next"); pg.wait_for_timeout(30)
+    check("it counts for that day, not for the streak", pg.evaluate("[DAY,streak(),rec().late]") == [2, 1, 1] and "#2" in pg.evaluate("text()")); pg.click("#now"); check("and leads back to today", pg.evaluate("DAY") == 3 and pg.evaluate("state") == "end" and pg.locator("#old").count() == 0)
+    pg = page(day=2); go(pg); play(pg, "map"); pg.evaluate("n=0;home()"); check("leaving halfway picks up where you were", "stop 2 of 5" in pg.inner_text("#card")); go(pg); check("at the next stop", pg.evaluate("state") == "say")
     i = pg.evaluate("T.say.a.findIndex(a=>a[1])"); pg.locator(".opt").nth((i + 1) % 3).click(); pg.locator(".opt").nth(i).click(); check("second try is worth half", pts(pg)[-1] == 10); pg.click("#next")
     it = pg.locator("#item").bounding_box(); sp = pg.locator(f".spot[data-i='{pg.evaluate('D.m[T.table[1]].a.findIndex(a=>a[1]===2)')}']").bounding_box()
     pg.mouse.move(it["x"] + 50, it["y"] + 50); pg.mouse.down(); pg.mouse.move(it["x"] + 60, it["y"] + 60, steps=3); pg.mouse.up(); check("letting go nowhere does nothing", len(pts(pg)) == 2)
@@ -81,19 +89,19 @@ with sync_playwright() as p:
         pg.mouse.move(a["x"] + 20, a["y"] + 20); pg.mouse.down(); pg.mouse.move(z["x"] + z["width"] - 40, z["y"] + 25, steps=6); pg.mouse.up(); pg.wait_for_timeout(80)
     pg.click("#lock"); check("dragging names to hellos works", pts(pg)[-1] == 20, pts(pg))
 
-    pg = page(); pg.click("#go"); pg.locator("#cv").focus()
+    pg = page(); go(pg); pg.locator("#cv").focus()
     for k in ["ArrowLeft"] * 3 + ["Enter"]: pg.keyboard.press(k)
     check("the map works by keyboard", len(pts(pg)) == 1)
-    pg = page(); pg.click("#go"); z0 = pg.evaluate("V.z"); pg.mouse.click(100, 230); adv(pg, 2); check("first tap moves closer", pg.evaluate("V.z") > z0 * 3)
+    pg = page(); go(pg); z0 = pg.evaluate("V.z"); pg.mouse.click(100, 230); adv(pg, 2); check("first tap moves closer", pg.evaluate("V.z") > z0 * 3)
     x0 = pg.evaluate("V.x"); keep = pg.evaluate("pin.join()"); pg.mouse.move(200, 250); pg.mouse.down(); pg.mouse.move(120, 250, steps=5); pg.mouse.up(); check("dragging moves the map, not the pin", pg.evaluate("V.x") > x0 and pg.evaluate("pin.join()") == keep)
     check("distances are right", pg.evaluate("(()=>{const a=distance([2.35,48.85],['FRA']).km,b=distance([-0.1,51.5],['FRA']).km,c=distance([-90,30],['JPN']).km;return a===0&&b>90&&b<220&&c>9500&&c<11800})()"))
     check("one trip a day from December 29", pg.evaluate("(()=>G.day(1)===DAYS[0]&&G.day(DAYS.length+1)===DAYS[0])()"))
-    d = page(url=URL + "#d1-74"); check("a friend's link sets the score to beat", "got 74" in d.inner_text("#card")); d = page(url=URL + "#d1-999"); check("a silly link is ignored", "999" not in d.inner_text("#card"))
+    d = page(url=URL + "#d1-74"); check("a friend's link sets the score to beat", "got 74" in d.inner_text("#intro")); d = page(url=URL + "#d1-999"); check("a silly link is ignored", "999" not in d.inner_text("#intro"))
 
     for w, h in [(360, 560), (375, 667), (414, 896), (768, 1024), (1280, 800)]:
         worst = []
         for day in range(1, pg.evaluate("DAYS.length") + 1):
-            q = page(w, h, day=day); q.click("#go")
+            q = page(w, h, day=day); go(q)
             for s in ["map", "say", "table", "hello", "number"]:
                 if not fits(q) or q.evaluate("tableY") < 100: worst.append(f"{day} {s}")
                 play(q, s)
