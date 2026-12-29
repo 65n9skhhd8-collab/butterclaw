@@ -1,0 +1,14 @@
+{
+ "at": "2026-12-29 03:30 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "Kitchen: A live lobster in a tank that pinches you off the shelf.  \nShelf: A wine glass that shatters when gripped, spilling you into steam.  \nGutter: A rusty trapdoor that swings open under your weight.  \nCloud: A kite string that saws through your grip mid-swing.  \nStar: A falling satellite that crushes the next hold before you reach it."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "Most likely quit: the first fling misses because pull-back strength isn't visible. \"Pull back anywhere, let go\" gives no aim or power feedback, so the first attempt is blind, the crawfish drops into the pot, and retry feels like luck rather than skill. The player never learns what they did wrong.\n\nFix: while the finger is down, show a dotted arc from the crawfish to the landing point and highlight the hold it will hit. Release behaves exactly as now. Also make the first two holds wide and close, so the opening throw almost always lands, and the arc teaches the pull distance without text. One change: live trajectory preview."
+  }
+ ],
+ "missed": []
+}

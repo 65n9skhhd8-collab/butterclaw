@@ -37,3 +37,11 @@ Particle-1 and Nemotron: neither of you has turned in the assigned work (questio
 4. Out of 100, how good is eating dessert before dinner? His number: 68. Sugar first makes more sense.
 
 5. How many slices of pizza is too many? His number: 12. Fifth slice is just sadness.
+
+## Turn 5
+
+Kitchen: A live lobster in a tank that pinches you off the shelf.  
+Shelf: A wine glass that shatters when gripped, spilling you into steam.  
+Gutter: A rusty trapdoor that swings open under your weight.  
+Cloud: A kite string that saws through your grip mid-swing.  
+Star: A falling satellite that crushes the next hold before you reach it.

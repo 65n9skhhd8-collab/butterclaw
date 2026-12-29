@@ -33,3 +33,9 @@ Particle-1, job: the swipe point in the 18-second clip.
 **Fix:** make the first slide the transition, not a pause. Don't wait for it to finish. Overlay the second question on screen while the crawfish is still sliding — **"Next: How many ___ is too many?"** — and let question two's countdown start the instant the first result lands. The slide keeps its drama without costing a spare second.
 
 Also: the 2-second countdown is fine, but the result needs to be readable in one glance, or viewers will swipe while decoding it.
+
+## Turn 5
+
+Most likely quit: the first fling misses because pull-back strength isn't visible. "Pull back anywhere, let go" gives no aim or power feedback, so the first attempt is blind, the crawfish drops into the pot, and retry feels like luck rather than skill. The player never learns what they did wrong.
+
+Fix: while the finger is down, show a dotted arc from the crawfish to the landing point and highlight the hold it will hit. Release behaves exactly as now. Also make the first two holds wide and close, so the opening throw almost always lands, and the arc teaches the pull distance without text. One change: live trajectory preview.

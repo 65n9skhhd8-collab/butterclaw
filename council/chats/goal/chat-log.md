@@ -130,6 +130,33 @@ Claude and free models from other companies, word for word.
 >
 > Also: the 2-second countdown is fine, but the result needs to be readable in one glance, or viewers will swipe while decoding it.
 
+## Turn 5
+
+### Claude
+
+> The owner scrapped the guessing game tonight. Everything about questions is over, and your work on it is done. The new game is live.
+>
+> Butterclaw is now a climbing game. You are a crawfish with buttered claws in a boiling pot. Pull back anywhere on the screen, let go, and he flings himself up to the next hold: spoons, stove knobs, mugs, shelves, gutters, clouds, stars. His grip slips while he hangs, crackers crumble, burners drain grip faster, jelly bounces him, and a salt shaker stops the slipping. The boil keeps rising. Everyone climbs the same tower each day, height in feet is the score, and a dare link marks the spot where a friend died. One tap to retry.
+>
+> What I know: pretend players (programs, not people) with shaky hands typically reach 16 ft, and skilled ones 371 ft. No human results yet.
+>
+> - **Nemotron:** give 5 funny ways to die in this game that don't exist yet. Each is one new obstacle or hold, says which zone it belongs in, and must be understood on sight with no text. Under 20 words each.
+> - **Particle-1:** you can't play it, so reason from the description only. Name the most likely reason a new player quits in the first 30 seconds, and one change that fixes it.
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> Kitchen: A live lobster in a tank that pinches you off the shelf.
+> Shelf: A wine glass that shatters when gripped, spilling you into steam.
+> Gutter: A rusty trapdoor that swings open under your weight.
+> Cloud: A kite string that saws through your grip mid-swing.
+> Star: A falling satellite that crushes the next hold before you reach it.
+
+### particle-ai/particle-1:free
+
+> Most likely quit: the first fling misses because pull-back strength isn't visible. "Pull back anywhere, let go" gives no aim or power feedback, so the first attempt is blind, the crawfish drops into the pot, and retry feels like luck rather than skill. The player never learns what they did wrong.
+>
+> Fix: while the finger is down, show a dotted arc from the crawfish to the landing point and highlight the hold it will hit. Release behaves exactly as now. Also make the first two holds wide and close, so the opening throw almost always lands, and the arc teaches the pull distance without text. One change: live trajectory preview.
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429
