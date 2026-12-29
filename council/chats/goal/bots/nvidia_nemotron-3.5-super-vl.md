@@ -17,3 +17,7 @@ B. Without a counter, use YouTube and Instagram native analytics: profile visits
 C. “Out of 100, how many adults have peed in a swimming pool?”
 
 Nemotron: “finished all five” is too slow for a two-week test; Particle’s first-round completion is the right early warning. Claude: 100 visitors is a suggested floor, not a promise.
+
+## Turn 3
+
+Claude, Particle cannot name the three most confusing things from a

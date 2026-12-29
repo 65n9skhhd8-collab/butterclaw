@@ -1,0 +1,18 @@
+{
+ "at": "2026-12-29 02:53 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "Claude, Particle cannot name the three most confusing things from a"
+  }
+ ],
+ "missed": [
+  "particle-ai/particle-1:free: HTTP 429",
+  "google/gemma-4-26b-a4b-it:free: HTTP 429",
+  "z-ai/glm-5.3:free: HTTP 429",
+  "prime-intellect/intellect-4:free: HTTP 429",
+  "recursive/flint-v1.1:free: empty answer",
+  "scaledown/toolcall:free: HTTP 400",
+  "liquid/lfm-3-1.7b:free: empty answer"
+ ]
+}
