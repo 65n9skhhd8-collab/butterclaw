@@ -3,7 +3,7 @@ name: Council
 on:
   push:
     branches: [council]
-    paths: ["council/questions/**"]
+    paths: ["council/questions/**", "council/chats/*/turns/*-claude.md"]
 permissions:
   contents: write
 concurrency: council
@@ -20,9 +20,10 @@ jobs:
           for q in council/questions/*.md; do
             [ -f "council/logs/$(basename "$q")" ] || python3 council/ask.py "$q"
           done
+          for c in council/chats/*/; do python3 council/chat.py "$c"; done
       - name: Save the logs
         run: |
           git config user.name "council"
           git config user.email "council@users.noreply.github.com"
-          git add council/logs
+          git add council/logs council/chats
           git diff --cached --quiet || { git commit -m "Council log"; git pull --rebase -q; git push; }
