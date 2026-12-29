@@ -14,41 +14,47 @@ def check(name, ok, detail=""):
 
 with sync_playwright() as p:
     b = p.chromium.launch(); errors = []
-    def page(w=390, h=760, url=URL):
+    def page(w=390, h=760, url=URL, day=1):
         q = b.new_context(viewport={"width": w, "height": h}, has_touch=True).new_page()
         q.on("pageerror", lambda e: errors.append(str(e)))
-        q.goto(url, wait_until="domcontentloaded"); q.evaluate("window.CLIP=1"); q.wait_for_timeout(60)
+        q.goto(url, wait_until="domcontentloaded"); q.wait_for_timeout(80); q.evaluate("d=>{window.CLIP=1;today=()=>d}".replace("today=()=>d", "DAY=d;save.days={};save.pass={};home()"), day); q.wait_for_timeout(60)
         return q
     adv = lambda q, s: q.evaluate("s=>{for(let i=0;i<s*60;i++)tick(1/60);render()}", s)
     shot = lambda q, n: SHOTS and q.screenshot(path=str(SHOTS / f"{n}.png"))
-    def say(q, t): q.fill("#a", t); q.click("#f button"); adv(q, .6)
+    idx = lambda q, score: q.evaluate("s=>D.m[n].a.findIndex(a=>a[1]===s)", score)
+    def put(q, score):
+        q.click(f".spot[data-i='{idx(q, score)}']"); q.wait_for_timeout(300); adv(q, .5)
 
     pg = page()
-    bad = pg.evaluate("""()=>{const bad=[];if(QUESTIONS.length%5)bad.push('not a multiple of five');const seen=new Set();for(const q of QUESTIONS){if(seen.has(q.q))bad.push('twice: '+q.q);seen.add(q.q);if(q.b.split(',').length!==5)bad.push(q.k+': needs exactly five basics');if(q.q.length>60||q.k.length>18)bad.push(q.k+': too long');let n=0;const at={};
-      for(const t of 'bcdr')for(const e of q[t].split(','))for(const a of e.split('/')){n++;const j=G.words(a).join(' ');if(!j)bad.push(q.k+': empty');if(at[j]&&at[j]!==t)bad.push(q.k+': "'+a+'" is in '+at[j]+' and '+t);at[j]=at[j]||t;const h=G.find(q,a);if(!h||h.t!==at[j])bad.push(q.k+': "'+a+'" not found as '+t)}
-      if(n<45)bad.push(q.k+': only '+n+' answers')}return bad}""")
-    check("every question and every listed answer works", not bad, " | ".join(bad[:12]))
-    want = [(0, "Batteries", "b"), (0, "some old batteries", "b"), (0, "battries", "b"), (0, "a chopstick", "r"), (0, "phone chargers", "c"), (2, "PEPPERONI!!", "b"), (2, "pineaple", "b"), (3, "watching war documentaries", "d"), (0, "xylophone", None), (0, "asdfghjkl", None), (2, "ham", "c"), (2, "yam", None)]
-    got = [(i, t, pg.evaluate("([i,t])=>(G.find(QUESTIONS[i],t)||{t:null}).t", [i, t])) for i, t, _ in want]
-    check("spelling, plurals and extra words are forgiven", [x[2] for x in got] == [x[2] for x in want], str([g for g, w in zip(got, want) if g[2] != w[2]]))
-    check("key mashing doesn't count", not pg.evaluate("G.wordy('asdfghjkl')||G.wordy('zzz')||G.wordy('k')") and pg.evaluate("G.wordy('xylophone')&&G.wordy('my uncle Dale')"))
-
-    pg.evaluate("DAY=1;save.days={};home()"); adv(pg, .5); shot(pg, "1-start"); pg.click("#go"); adv(pg, .5); shot(pg, "2-ask")
-    check("the keyboard is ready at once", pg.evaluate("document.activeElement.id") == "a")
-    say(pg, "batteries"); shot(pg, "3-basic"); check("an obvious answer is stamped basic", pg.inner_text("#stamp") == "BASIC" and pg.evaluate("rec().r[0].t") == "b")
-    pg.click("#next"); say(pg, "a wasp in the car"); shot(pg, "4-rare"); check("a rare one is stamped rare", pg.inner_text("#stamp") == "RARE")
-    pg.click("#next"); pg.fill("#a", "smoked gouda"); pg.click("#f button"); shot(pg, "5-swear"); check("an unknown answer asks you to swear", "never heard" in pg.inner_text("#card"))
-    pg.click("#no"); check("you can take it back", pg.input_value("#a") == "smoked gouda"); pg.click("#f button"); pg.click("#yes"); check("sworn answers are marked", pg.evaluate("rec().r[2].t") == "s")
-    pg.click("#next"); pg.fill("#a", "qqq"); pg.click("#f button"); check("nonsense is turned away", "not a word" in pg.inner_text("#hint").lower()); pg.fill("#a", ""); adv(pg, 26)
-    check("running out of time counts as nothing", pg.evaluate("rec().r[3].t") == "x")
-    pg.reload(wait_until="domcontentloaded"); pg.evaluate("window.CLIP=1;DAY=1;home()"); pg.click("#go"); check("a half-finished day picks up where it was", pg.evaluate("n") == 4)
-    say(pg, "santa"); pg.click("#next"); pg.wait_for_timeout(1900); adv(pg, 1); shot(pg, "6-day"); t = pg.inner_text("#panel")
-    check("the day adds up", f"{pg.evaluate('G.total(rec().r)')}% basic" in t and pg.evaluate("G.total([{t:'b'},{t:'r'},{t:'s'},{t:'x'},{t:'c'}])") == 58)
-    s = pg.evaluate("text()"); check("the shared text shows what you swore to, and no other answers", "smoked gouda" in s and "batteries" not in s and "wasp" not in s, s.replace("\n", " / "))
-    d = page(url=URL + "#basic-62"); shot(d, "7-dare"); check("dare link works", "62% basic" in d.inner_text("#card"))
-    for w, h in [(360, 560), (390, 400), (720, 800), (1280, 800)]:
-        q = page(w, h); q.evaluate("DAY=1;save.days={};home()"); q.click("#go"); adv(q, .2); shot(q, f"8-{w}x{h}"); ok = q.evaluate("document.documentElement.scrollWidth<=innerWidth&&$('card').getBoundingClientRect().bottom<=innerHeight+1&&$('stage').offsetHeight>=100")
-        say(q, "batteries"); ok = ok and q.evaluate("$('next').getBoundingClientRect().bottom<=innerHeight+1"); check(f"fits {w}x{h}", ok)
+    bad = pg.evaluate("""()=>{const bad=[],ids=new Set;for(const d of DINNERS){if(ids.has(d.id))bad.push('twice: '+d.id);ids.add(d.id);if(!HOST[d.host])bad.push(d.id+': no host');if(!FOOD[d.food])bad.push(d.id+': no food');if(d.m.length!==4)bad.push(d.id+': needs four moments');
+      for(const m of d.m){const s=m.a.map(a=>a[1]);if(!ICON[m.item])bad.push(d.id+': no drawing for '+m.item);if(m.a.length!==3||s.filter(x=>x===2).length!==1||!s.includes(0))bad.push(d.id+': '+m.q);if(!/^https:/.test(m.src||''))bad.push(d.id+': no source for '+m.q);if(m.q.length>66)bad.push(d.id+': too long: '+m.q);for(const a of m.a)if(a[0].length>30||a[2].length>90)bad.push(d.id+': too long: '+a[0])}
+      if(new Set(d.m.map(m=>m.a.findIndex(a=>a[1]===2))).size<2)bad.push(d.id+': the right answer is always in the same place')}return bad}""")
+    check("every dinner is complete and has sources", not bad, " | ".join(bad))
+    adv(pg, .5); shot(pg, "1-start"); pg.click("#go"); adv(pg, .5); shot(pg, "2-moment")
+    check("dinner starts", pg.locator(".spot").count() == 3)
+    it = pg.locator("#item").bounding_box(); sp = pg.locator(f".spot[data-i='{idx(pg, 2)}']").bounding_box()
+    pg.mouse.move(it["x"] + 50, it["y"] + 50); pg.mouse.down(); pg.mouse.move(it["x"] + 60, it["y"] - 10, steps=3); pg.mouse.move(sp["x"] + sp["width"] / 2, sp["y"] + sp["height"] / 2, steps=5); shot(pg, "3-drag"); pg.mouse.up(); pg.wait_for_timeout(320); adv(pg, .5); shot(pg, "4-lovely")
+    check("dragging it to the right place is lovely", pg.inner_text("#stamp") == "LOVELY" and pg.evaluate("rec().r[0]") == 2)
+    pg.click("#next"); it = pg.locator("#item").bounding_box(); pg.mouse.move(it["x"] + 50, it["y"] + 50); pg.mouse.down(); pg.mouse.move(it["x"] + 60, it["y"] + 40, steps=3); pg.mouse.up()
+    check("letting go nowhere does nothing", pg.evaluate("rec().r.length===1&&state==='pick'"))
+    put(pg, 0); shot(pg, "5-rude"); check("rude is a strike", pg.inner_text("#stamp") == "RUDE" and pg.inner_text("#strikes").count("X") == 1)
+    pg.reload(wait_until="domcontentloaded"); pg.evaluate("window.CLIP=1;DAY=1;home()"); pg.click("#go"); check("a half-finished dinner picks up where it was", pg.evaluate("n") == 2)
+    put(pg, 0); pg.click("#next"); adv(pg, .35); shot(pg, "6-flying"); pg.wait_for_timeout(900); adv(pg, .1); shot(pg, "7-window"); pg.wait_for_timeout(1500); adv(pg, .2); shot(pg, "8-out")
+    t = pg.inner_text("#card"); check("two strikes and you're thrown out", "Thrown out" in t and "Tomorrow: Italy" in t)
+    s = pg.evaluate("text()"); check("the shared text says so", "thrown out of dinner in Japan" in s and s.count("\U0001F7E5") == 2, s.replace("\n", " / "))
+    pg.click("#again"); put(pg, 2); check("going back to apologize doesn't change the result", pg.evaluate("rec().r.length") == 3)
+    for d in range(1, 8):
+        q = page(day=d); q.click("#go"); adv(q, .3); shot(q, f"c{d}")
+        for i in range(4): put(q, 2); q.click("#next"); adv(q, .1)
+        q.wait_for_timeout(60); ok = "Adopted" in q.inner_text("#card"); adv(q, .3)
+        if d in (2, 7): shot(q, f"d{d}")
+        check(f"day {d} can be done perfectly", ok, q.evaluate("D.name"))
+    q = page(); q.click("#go"); adv(q, 21); check("freezing up is not a strike", q.evaluate("rec().r[0]") == 1)
+    d = page(url=URL + "#out-italy"); shot(d, "9-dare"); check("dare link works", "thrown out of Italy" in d.inner_text("#card"))
+    k = page(); k.click("#go"); k.keyboard.press("Tab"); k.evaluate("document.querySelector('.spot').focus()"); k.keyboard.press("Enter"); k.wait_for_timeout(320); check("keyboard works", k.evaluate("rec().r.length") == 1)
+    for w, h in [(360, 560), (390, 664), (720, 800), (1280, 800)]:
+        q = page(w, h, day=3); q.click("#go"); adv(q, .2); shot(q, f"s-{w}x{h}")
+        check(f"fits {w}x{h}", q.evaluate("document.documentElement.scrollWidth<=innerWidth&&$('play').getBoundingClientRect().bottom<=innerHeight+1&&$('play').getBoundingClientRect().top>110"))
     check("no page errors", not errors, "; ".join(errors)); b.close()
 
 print("\nALL PASSED" if not fails else f"\n{len(fails)} FAILED")
