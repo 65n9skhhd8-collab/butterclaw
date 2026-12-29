@@ -1,10 +1,13 @@
 """Checks every change must pass. Run: python tests/test_game.py [--shots DIR]
 Needs: pip install playwright && playwright install chromium"""
-import pathlib, sys
+import functools, http.server, pathlib, sys, threading
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-URL = (ROOT / "index.html").as_uri()
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a): pass
+WEB = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT))); threading.Thread(target=WEB.serve_forever, daemon=True).start()
+URL = f"http://127.0.0.1:{WEB.server_port}/index.html"
 SHOTS = pathlib.Path(sys.argv[sys.argv.index("--shots") + 1]) if "--shots" in sys.argv else None
 fails = []
 
@@ -43,12 +46,13 @@ with sync_playwright() as p:
         adv(q)
 
     pg = page()
-    bad = pg.evaluate("""()=>{const bad=[],https=u=>/^https:/.test(u||'');DINNERS.forEach(d=>{if(!HOST[d.host])bad.push(d.id+': no host');if(!FOOD[d.food])bad.push(d.id+': no food');if(!ISO[d.id])bad.push(d.id+': no country code');for(const m of d.m){const s=m.a.map(a=>a[1]);if(!ICON[m.item])bad.push(d.id+': no drawing for '+m.item);if(m.a.length!==3||s.filter(x=>x===2).length!==1||!s.includes(0))bad.push(d.id+': '+m.q);if(!https(m.src))bad.push(d.id+': no source for '+m.q);if(m.q.length>66)bad.push('too long: '+m.q)}});
-      DAYS.forEach((d,i)=>{const n='day '+(i+1)+': ',t=DINNERS.find(x=>x.id===d.table[0]);if(!t||!t.m[d.table[1]])bad.push(n+'no such dinner');for(const k of['map','say','number']){const q=d[k];if(!ICON[q.pic])bad.push(n+'no drawing '+q.pic);if(!https(q.src))bad.push(n+'no source for '+k);if(!q.fact||q.fact.length>95)bad.push(n+k+' fact too long');if(q.q.length>84)bad.push(n+k+' question too long')}
+    bad = pg.evaluate("""()=>{const bad=[],https=u=>/^https:/.test(u||'');DINNERS.forEach(d=>{if(!HOST[d.host])bad.push(d.id+': no host');if(!FOOD[d.food])bad.push(d.id+': no food');if(!ISO[d.id])bad.push(d.id+': no country code');for(const m of d.m){const s=m.a.map(a=>a[1]);if(!ICON[m.item])bad.push(d.id+': no drawing for '+m.item);if(m.a.length!==3||s.filter(x=>x===2).length!==1||!s.includes(0))bad.push(d.id+': '+m.q);if(!https(m.src))bad.push(d.id+': no source for '+m.q);if(m.q.length>84)bad.push('too long: '+m.q)}});
+      DAYS.forEach((d,i)=>{const n='day '+(i+1)+': ',t=DINNERS.find(x=>x.id===d.table[0]);if(!t||!t.m[d.table[1]])bad.push(n+'no such dinner');for(const k of['map','say','number']){const q=d[k];if(!ICON[q.pic])bad.push(n+'no drawing '+q.pic);if(!https(q.src))bad.push(n+'no source for '+k);if(!q.fact||q.fact.length>95)bad.push(n+k+' fact too long');if(q.q.length>96)bad.push(n+k+' question too long')}
       for(const c of[...d.map.at,d.say.at,d.number.at,...d.hello.map(h=>h[2])])if(!PLACE[c])bad.push(n+'not on the map: '+c);if(d.say.a.filter(a=>a[1]).length!==1||new Set(d.say.a.map(a=>a[0])).size!==3)bad.push(n+'saying answers');if(new Set(d.hello.map(h=>h[1])).size!==3||[...d.chips].sort().join()!==d.hello.map(h=>h[1]).sort().join())bad.push(n+'hello');
       const u=d.number;if(!(u.n>=u.min&&u.n<=u.max))bad.push(n+'number out of range');if(G.number(Math.round((u.min+u.max)/2),u)>=12)bad.push(n+'leaving the slider alone scores too well');if(d.chips.every((x,j)=>x===d.hello[j][1]))bad.push(n+'hello is already in order')});
       if(new Set(DAYS.map(d=>d.say.q)).size!==DAYS.length||new Set(DAYS.map(d=>d.map.q)).size!==DAYS.length||new Set(DAYS.map(d=>d.table.join())).size!==DAYS.length)bad.push('a question is used twice');return bad}""")
     check("every question is complete and has a source", not bad, " | ".join(bad))
+    lost = pg.evaluate("Promise.all(['crawfish',...Object.keys(HOST),...FILES].map(k=>(img(k),PIC[k].decode().then(()=>'',()=>k)))).then(a=>a.filter(Boolean))"); check("every drawing is there", not lost, lost)
     adv(pg); shot(pg, "0-start"); go(pg)
     for i, s in enumerate(["map", "say", "table", "hello", "number"]):
         check(f"{s} stop opens and fits", pg.evaluate("state") == s and fits(pg)); shot(pg, f"{i+1}-{s}")
@@ -62,7 +66,7 @@ with sync_playwright() as p:
     pg = page(); go(pg)
     for s in ["map", "say", "table", "hello", "number"]:
         play(pg, s, False)
-        if s == "table": check("rude gets the red stamp", pg.inner_text("#stamp") == "RUDE")
+        if s == "table": check("rude gets the red stamp", pg.inner_text("#stamp") == "Rude!")
         pg.click("#next")
         if s == "table": pg.wait_for_timeout(30); check("and out the window he goes", pg.evaluate("me.fly===true||hole===1")); pg.wait_for_timeout(150); check("then the trip goes on", pg.evaluate("state") == "hello")
     check("a terrible day still ends", pg.evaluate("state") == "end" and sum(pts(pg)) < 25, pts(pg)); shot(pg, "8-bad")

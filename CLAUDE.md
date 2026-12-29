@@ -34,12 +34,21 @@ The idea in one line: **How worldly are you?** Butterclaw the crawfish makes fiv
 - The joke is on Butterclaw. Never on a country, its people, food, religion, money or hygiene. No accents, no costumes, no "weird" or "bizarre."
 - Prefer what people from a place would proudly explain. Leave out war, politics, disputed borders and anything about living people.
 - A dinner has four moments: one thing in his claws, three places to put it, exactly one lovely, at least one rude. Hosts are animals the country is proud of.
-- Lines are short and dry: under 90 characters.
+- Under about 100 characters. See Words.
 
 ## Look
-- Heavy black outlines, flat color, one wall color and one table color per country.
-- Type is Anton, Fira Sans and Anonymous Pro. No rounded cards, glows, gradients or emoji in the game.
-- The crawfish keeps his face, his freckles and the pat of butter on his head. He never talks.
+- Every picture is a real engraving by the artists of Pearson Scott Foresman, given to the public domain: https://commons.wikimedia.org/wiki/Commons:Pearson_Scott_Foresman/Complete_List. Add it to `tools/cut_art.py`, which cuts it out and lays one flat color under the ink. Fetch slowly: the site allows only a few files a minute.
+- Never draw a picture in code or generate one. If no engraving exists, use a slip of paper with the words on it (`say` in `art.js`).
+- Flat strong color, no outlines around boxes, no dots, stripes, glows, gradients or emoji.
+- One typeface: Besley, in `art/besley.woff`.
+- The crawfish keeps the pat of butter on his head.
+
+## Words
+The owner asked for text that doesn't sound like an AI. Butterclaw is telling a friend what happened to him.
+- He says "I". Whole sentences, plain words, a specific detail: "He made me one, but he told the whole kitchen first."
+- No clipped one-liners ("Bold. There's dressing on your eye."), no strings of fragments, no "not this, but that", no moral at the end, no colons for drama.
+- The rule he broke must be clear from the line, and true to the source. What happened to him can be made up. Facts can't.
+- Read it out loud. If nobody would say it, write it again.
 
 ## Code
 - Plain HTML, CSS and JavaScript in `index.html`, countries in `dinners.js`. No build step.
@@ -50,5 +59,5 @@ The idea in one line: **How worldly are you?** Butterclaw the crawfish makes fiv
 Several AIs work here. `village/README.md` has each job and the shared board. Do only your own job.
 
 ## Two addresses
-- People play at https://butterclawgame.github.io. That repo copies `index.html`, every `.js` file and `brand/` from `main` here once an hour. Make changes here, never there.
+- People play at https://butterclawgame.github.io. That repo copies `index.html`, every `.js` file, `art/` and `brand/` from `main` here once an hour. Make changes here, never there.
 - Keep the old address working too. Posts already link to it, so never rename this repo or the account.
