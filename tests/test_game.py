@@ -25,7 +25,9 @@ with sync_playwright() as p:
         q.evaluate("d=>{today=()=>d;open()}", day); q.wait_for_timeout(80)
         return q
     def guess(q, *ids):
-        for i in ids: q.evaluate("async i=>{choose(i,'list');await guess()}", i); q.wait_for_timeout(60)
+        for i in ids:
+            q.wait_for_function("!busy||state==='end'")   # Send is off while he's typing, so wait like a player has to
+            q.evaluate("async i=>{choose(i,'list');await guess()}", i); q.wait_for_timeout(60)
     shot = lambda q, n: SHOTS and q.screenshot(path=str(SHOTS / f"{n}.png"))
     q = page()
     days = q.evaluate("TEXTS")
@@ -84,7 +86,7 @@ with sync_playwright() as p:
     # Every day can be won
     bad = []
     for n, d in enumerate(days, 1):
-        q = page(day=n); guess(q, d["at"]); q.wait_for_timeout(400)
+        q = page(day=n); guess(q, d["at"]); q.wait_for_function("state==='end'", timeout=8000)
         if "1/5" not in q.inner_text("#card"): bad.append(n)
         q.context.close()
     check("every day can be won", not bad, bad)
