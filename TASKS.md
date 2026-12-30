@@ -3,7 +3,7 @@
 Workers take the first open item under "Next". The owner has asked the workers to run by themselves for a couple of days. Until December 31, Claude reviews `nightly/*` branches in his place and merges the ones that pass.
 
 ## Next
-1. More days at the end of `texts.js`, two a shift: a country, five texts, a page you opened for every fact, and a host with a real engraving (see Texts and Look in CLAUDE.md). This task never finishes. *Why: day 10 is January 7, and after day 9 the game starts over from France.*
+1. More days at the end of `texts.js`, two a shift: a country, five texts, a page you opened for every fact, and a host with a real engraving (see Texts and Look in CLAUDE.md). This task never finishes. *Why: day 12 is January 9, and after day 11 the game starts over from France.*
 2. On the result screen, a small "Remind me tomorrow" button that saves a daily calendar reminder with the game's link, made in the browser, with no account or tracker. *Why: nothing reaches a player once they close the page.*
 3. Add to `TRIED` for the ten countries people are most likely to guess wrong, so he does something funny there. *Why: his answer to a wrong guess is the joke people repeat.*
 
@@ -13,6 +13,7 @@ Workers take the first open item under "Next". The owner has asked the workers t
 - 2026-12-29: Weekly total and party mode, from the Mayor's December 28 list, which was never merged. Both were planned for the old quiz game.
 
 ## Done
+- 2026-12-30: The Netherlands (cow) and New Zealand (kiwi), days 10 and 11, with a source for every text. Both hosts are engravings we already had. The tests now check that each host's drawing loads and that days keep their places.
 - 2026-12-29: Rebuilt as Where's Butterclaw?: one country a day, his texts are the clues, five guesses, a result that fits on one line.
 - 2026-12-29: The owner said the drawings and the text looked like an AI made them. Every drawing is now a real engraving, with one typeface and flat color, and every joke is rewritten in Butterclaw's own voice.
 - 2026-12-29: The picture people send now carries the game's address. From the Mayor.
