@@ -60,8 +60,10 @@ with sync_playwright() as p:
     check("streak counts today", q.evaluate("streak()") == 1)
     q.evaluate("today=()=>2;open()"); q.wait_for_timeout(80)
     check("tomorrow is a new country", days[1]["t"][0][0] in q.inner_text("#thread"))
+    q.evaluate("window.seen=[];window.goatcounter={count:o=>seen.push(o.path)}")
     guess(q, "USA", "CAN", "BRA", "IND", "CHN"); q.wait_for_timeout(500); shot(q, "4-lost")
     check("five wrong guesses ends the day", q.evaluate("state") == "end" and "X/5" in q.inner_text("#card") and "Italy" in q.inner_text("#card"))
+    check("someone who played yesterday is counted as back, once", q.evaluate("seen").count("back-next-day") == 1, q.evaluate("seen"))
     check("losing ends the streak", q.evaluate("today=()=>3,streak()") == 0)
     # Friends
     code = q.evaluate("['USA','ESP','FRA'].map(x=>hide(x,1)).join('')")

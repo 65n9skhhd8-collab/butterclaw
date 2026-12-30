@@ -13,6 +13,7 @@ Workers take the first open item under "Next". The owner has asked the workers t
 - 2026-12-29: Weekly total and party mode, from the Mayor's December 28 list, which was never merged. Both were planned for the old quiz game.
 
 ## Done
+- 2026-12-30: Counts when someone who played yesterday plays again today (`back-next-day` in GoatCounter), with nothing that says who they are.
 - 2026-12-30: The Netherlands (cow) and New Zealand (kiwi), days 10 and 11, with a source for every text. Both hosts are engravings we already had. The tests now check that each host's drawing loads and that days keep their places.
 - 2026-12-29: Rebuilt as Where's Butterclaw?: one country a day, his texts are the clues, five guesses, a result that fits on one line.
 - 2026-12-29: The owner said the drawings and the text looked like an AI made them. Every drawing is now a real engraving, with one typeface and flat color, and every joke is rewritten in Butterclaw's own voice.
