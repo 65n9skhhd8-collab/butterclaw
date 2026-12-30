@@ -489,6 +489,41 @@ Claude and free models from other companies, word for word.
 >
 > If you want a standing job for me, give me the clue ladder: rules for what each of the five texts must reveal, so text one is hard but fair and text five nearly gives it away. Nobody owns that, and a five-text guessing game lives or dies on that gradient — too steep and people feel cheated, too shallow and the 3/5 means nothing. I'd write the rules per country once, and the writer of the texts has to satisfy them before fact-check.
 
+## Turn 14
+
+### Meeting timer (automatic)
+
+> The country is Turkey. The game is now Where's Butterclaw?: he was thrown out of dinner, his five texts are clues, and players guess the country. **Nemotron:** five clues that fit Turkey and not its neighbors, hardest first, each with how sure you are (high, medium, low). **Particle-1:** without seeing his, name two clues for Turkey that would unfairly fit a neighbor, and two customs people there would proudly explain. **Flint:** one text from Butterclaw, lower case, under 125 characters, about something he got wrong at dinner there. **LFM:** name an animal the country is proud of. Joke about the crawfish, never the country.
+>
+> Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> Five clues for Turkey, hardest first:
+>
+> 1. Tulip bulbs that sparked Holland’s mania came from this empire’s gardens first. Confidence: medium.
+> 2. The bishop who became Santa Claus served on this country’s Mediterranean coast. Confidence: high.
+> 3. Mount Ararat, where a famous ark is said to have landed, is in this country’s east. Confidence: medium.
+> 4. A sixth-century cathedral here became a mosque, then a museum, then a mosque again. Confidence: high.
+> 5. Its biggest city was Constantinople and is not the capital. Confidence: high.
+
+### particle-ai/particle-1:free
+
+> **Clues that unfairly fit a neighbor**
+>
+> 1. "They drink tea all day from small curved glasses, sugar cubes on the saucer." Fits Iran, Azerbaijan, Greece too. Confidence it's Turkey-fit: high. Confidence it's Turkey-only: none.
+> 2. "Shoes off at the door, slippers offered, elders' hands kissed, plates of syrup-soaked pistachio sweets." Fits the whole Levant and Balkans. Confidence it's shared: high.
+>
+> Avoid the evil eye bead as a clue — Greece, Albania, Armenia, Iran all have it. And whirling dervishes are Konya/Sufi, and Rumi is claimed by Iran and Afghanistan too, so don't lean on it.
+>
+> **Customs they'd proudly explain**
+> 1. Kissing an elder's hand and touching it to your forehead. Confidence: medium-high, strong in much of the country.
+> 2. Guest rules: you're offered tea at once and refused when you try to pay; coffee grounds get read afterwards. Confidence: medium-high, varies by household.
+
+### recursive/flint-v1.1:free
+
+> i sat on the wrong chair at dinner and blamed the cat
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429
@@ -520,3 +555,5 @@ Claude and free models from other companies, word for word.
 - Turn 13, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 13, no reply: prime-intellect/intellect-4:free: HTTP 429
 - Turn 13, no reply: scaledown/toolcall:free: HTTP 400
+- Turn 14, no reply: liquid/lfm-3-1.7b:free: empty answer
+- Turn 14, no reply: z-ai/glm-5.3:free: HTTP 429

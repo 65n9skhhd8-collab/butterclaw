@@ -95,3 +95,16 @@ Both are host-guest manners, not caricatures.
 The quit is the first wrong map tap. They think one tap equals one answer, the screen doesn't clearly say another text is coming, and they assume they've failed before they've played. Remove the ambiguity before changing any clue.
 
 Smallest fix: on a wrong tap, immediately slide in the next text and label it "Wrong country — here's the next clue." Show progress as five clue slots filling in, not a hidden counter. That makes a wrong guess read as the game advancing, not a loss, and it costs no extra content. The hardest-clue-first order is fine once that is visible; without it, the first clue feels like a test, not a chase.
+
+## Turn 14
+
+**Clues that unfairly fit a neighbor**
+
+1. "They drink tea all day from small curved glasses, sugar cubes on the saucer." Fits Iran, Azerbaijan, Greece too. Confidence it's Turkey-fit: high. Confidence it's Turkey-only: none.
+2. "Shoes off at the door, slippers offered, elders' hands kissed, plates of syrup-soaked pistachio sweets." Fits the whole Levant and Balkans. Confidence it's shared: high.
+
+Avoid the evil eye bead as a clue — Greece, Albania, Armenia, Iran all have it. And whirling dervishes are Konya/Sufi, and Rumi is claimed by Iran and Afghanistan too, so don't lean on it.
+
+**Customs they'd proudly explain**
+1. Kissing an elder's hand and touching it to your forehead. Confidence: medium-high, strong in much of the country.
+2. Guest rules: you're offered tea at once and refused when you try to pay; coffee grounds get read afterwards. Confidence: medium-high, varies by household.

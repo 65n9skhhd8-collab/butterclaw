@@ -109,3 +109,13 @@ GAME: Butterclaw's Butter Mask
 3. Surprising custom: Taking shoes off before entering a home is expected across much of India; visitors often miss it. Confidence: High.  
 4. Dinner-table rule: Eat with the right hand only; the left is reserved for hygiene. Confidence: High.  
 5. Surprising number: None yet — I won’t invent one. Confidence: Low.
+
+## Turn 14
+
+Five clues for Turkey, hardest first:
+
+1. Tulip bulbs that sparked Holland’s mania came from this empire’s gardens first. Confidence: medium.  
+2. The bishop who became Santa Claus served on this country’s Mediterranean coast. Confidence: high.  
+3. Mount Ararat, where a famous ark is said to have landed, is in this country’s east. Confidence: medium.  
+4. A sixth-century cathedral here became a mosque, then a museum, then a mosque again. Confidence: high.  
+5. Its biggest city was Constantinople and is not the capital. Confidence: high.

@@ -34,3 +34,7 @@ Score 99, send the game, want a rematch.
 ## Turn 12
 
 Best saying: "Vasudhaiva Kutumbakam" (confidence: medium) — The world is one family. Two wrong meanings: 1. The whole world is one person's family. 2. Everyone is equal to God.
+
+## Turn 14
+
+i sat on the wrong chair at dinner and blamed the cat

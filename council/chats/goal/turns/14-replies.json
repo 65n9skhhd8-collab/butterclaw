@@ -1,0 +1,21 @@
+{
+ "at": "2026-12-30 19:45 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "Five clues for Turkey, hardest first:\n\n1. Tulip bulbs that sparked Holland’s mania came from this empire’s gardens first. Confidence: medium.  \n2. The bishop who became Santa Claus served on this country’s Mediterranean coast. Confidence: high.  \n3. Mount Ararat, where a famous ark is said to have landed, is in this country’s east. Confidence: medium.  \n4. A sixth-century cathedral here became a mosque, then a museum, then a mosque again. Confidence: high.  \n5. Its biggest city was Constantinople and is not the capital. Confidence: high."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "**Clues that unfairly fit a neighbor**\n\n1. \"They drink tea all day from small curved glasses, sugar cubes on the saucer.\" Fits Iran, Azerbaijan, Greece too. Confidence it's Turkey-fit: high. Confidence it's Turkey-only: none.\n2. \"Shoes off at the door, slippers offered, elders' hands kissed, plates of syrup-soaked pistachio sweets.\" Fits the whole Levant and Balkans. Confidence it's shared: high.\n\nAvoid the evil eye bead as a clue — Greece, Albania, Armenia, Iran all have it. And whirling dervishes are Konya/Sufi, and Rumi is claimed by Iran and Afghanistan too, so don't lean on it.\n\n**Customs they'd proudly explain**\n1. Kissing an elder's hand and touching it to your forehead. Confidence: medium-high, strong in much of the country.\n2. Guest rules: you're offered tea at once and refused when you try to pay; coffee grounds get read afterwards. Confidence: medium-high, varies by household."
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "i sat on the wrong chair at dinner and blamed the cat"
+  }
+ ],
+ "missed": [
+  "liquid/lfm-3-1.7b:free: empty answer",
+  "z-ai/glm-5.3:free: HTTP 429"
+ ]
+}
