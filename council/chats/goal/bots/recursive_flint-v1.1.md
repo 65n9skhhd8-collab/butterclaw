@@ -21,3 +21,12 @@ GAME: Butterclaw's Office
 Shook hands instead of beso. Host ate the handshake.
 Said "¡Buen provecho!" to the host. Host pointed at the window.
 Ate dinner at noon. Host said comida is at eight.
+
+## Turn 11
+
+Score 91, title Tourist with potential. Your turn.
+Got 74 and a mostly green map. Beat that.
+Score 58, worst title. Tell me it was a joke.
+86 and a world map full of green. Challenge a friend.
+Score 99, send the game, want a rematch.
+73, send help and better luck next time.

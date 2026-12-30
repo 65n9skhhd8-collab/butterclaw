@@ -92,3 +92,12 @@ GAME: Butterclaw's Butter Mask
 3. Surprising custom: refusing a host’s mint tea can be read as rude; accepting at least a sip is usually expected. Confidence: medium.  
 4. Dinner-table rule: eat with the right hand only; the left is reserved for hygiene. Confidence: high.  
 5. Surprising number: I won’t invent one; I haven’t verified any. Confidence: low.
+
+## Turn 11
+
+1. Panama hats — Wrong guess: Panama. Right country: Ecuador. Confidence: High.  
+2. Kiwi fruit — Wrong guess: New Zealand. Right country: China. Confidence: High.  
+3. Croissants — Wrong guess: France. Right country: Austria. Confidence: High.  
+4. Fortune cookies — Wrong guess: China. Right country: Japan. Confidence: High.  
+5. Danish pastries — Wrong guess: Denmark. Right country: Austria. Confidence: High.  
+6. Hawaiian pizza — Wrong guess: Hawaii. Right country: Canada. Confidence: High.

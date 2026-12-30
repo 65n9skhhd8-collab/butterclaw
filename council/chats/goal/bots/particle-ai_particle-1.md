@@ -71,3 +71,9 @@ Two better customs:
 2. If invited to a home, bring something small for the host—dessert, wine, flowers—not cash, and don’t assume a split bill. Confidence: medium.
 
 Both are host-guest manners, not national caricatures.
+
+## Turn 11
+
+The quit is the first wrong tap on question one. "Panama hats" is a trap: the landing question punishes the exact answer a normal person would give, and if the map also makes them hunt for a small country on a phone, they read it as "this game is a trick" and leave before question two.
+
+Smallest fix: after every wrong tap, light up the right country and give one line of why, like "Ecuador — they were woven there, shipped via Panama." Two seconds, no score change. It turns the first wrong answer from a humiliation into a "huh, neat" and buys you question two. Judgment, not data — nobody's been counted yet.

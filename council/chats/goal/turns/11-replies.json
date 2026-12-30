@@ -1,0 +1,20 @@
+{
+ "at": "2026-12-30 01:59 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "1. Panama hats — Wrong guess: Panama. Right country: Ecuador. Confidence: High.  \n2. Kiwi fruit — Wrong guess: New Zealand. Right country: China. Confidence: High.  \n3. Croissants — Wrong guess: France. Right country: Austria. Confidence: High.  \n4. Fortune cookies — Wrong guess: China. Right country: Japan. Confidence: High.  \n5. Danish pastries — Wrong guess: Denmark. Right country: Austria. Confidence: High.  \n6. Hawaiian pizza — Wrong guess: Hawaii. Right country: Canada. Confidence: High."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "The quit is the first wrong tap on question one. \"Panama hats\" is a trap: the landing question punishes the exact answer a normal person would give, and if the map also makes them hunt for a small country on a phone, they read it as \"this game is a trick\" and leave before question two.\n\nSmallest fix: after every wrong tap, light up the right country and give one line of why, like \"Ecuador — they were woven there, shipped via Panama.\" Two seconds, no score change. It turns the first wrong answer from a humiliation into a \"huh, neat\" and buys you question two. Judgment, not data — nobody's been counted yet."
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "Score 91, title Tourist with potential. Your turn.\nGot 74 and a mostly green map. Beat that.\nScore 58, worst title. Tell me it was a joke.\n86 and a world map full of green. Challenge a friend.\nScore 99, send the game, want a rematch.\n73, send help and better luck next time."
+  }
+ ],
+ "missed": [
+  "liquid/lfm-3-1.7b:free: empty answer"
+ ]
+}

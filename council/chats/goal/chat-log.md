@@ -377,6 +377,30 @@ Claude and free models from other companies, word for word.
 >
 > Hand in finished work in this one message.
 
+### nvidia/nemotron-3.5-super-vl:free
+
+> 1. Panama hats — Wrong guess: Panama. Right country: Ecuador. Confidence: High.
+> 2. Kiwi fruit — Wrong guess: New Zealand. Right country: China. Confidence: High.
+> 3. Croissants — Wrong guess: France. Right country: Austria. Confidence: High.
+> 4. Fortune cookies — Wrong guess: China. Right country: Japan. Confidence: High.
+> 5. Danish pastries — Wrong guess: Denmark. Right country: Austria. Confidence: High.
+> 6. Hawaiian pizza — Wrong guess: Hawaii. Right country: Canada. Confidence: High.
+
+### particle-ai/particle-1:free
+
+> The quit is the first wrong tap on question one. "Panama hats" is a trap: the landing question punishes the exact answer a normal person would give, and if the map also makes them hunt for a small country on a phone, they read it as "this game is a trick" and leave before question two.
+>
+> Smallest fix: after every wrong tap, light up the right country and give one line of why, like "Ecuador — they were woven there, shipped via Panama." Two seconds, no score change. It turns the first wrong answer from a humiliation into a "huh, neat" and buys you question two. Judgment, not data — nobody's been counted yet.
+
+### recursive/flint-v1.1:free
+
+> Score 91, title Tourist with potential. Your turn.
+> Got 74 and a mostly green map. Beat that.
+> Score 58, worst title. Tell me it was a joke.
+> 86 and a world map full of green. Challenge a friend.
+> Score 99, send the game, want a rematch.
+> 73, send help and better luck next time.
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429
@@ -402,11 +426,4 @@ Claude and free models from other companies, word for word.
 - Turn 10, no reply: particle-ai/particle-1:free: HTTP 429
 - Turn 10, no reply: recursive/flint-v1.1:free: HTTP 429
 - Turn 10, no reply: liquid/lfm-3-1.7b:free: HTTP 429
-- Turn 11, no reply: nvidia/nemotron-3.5-super-vl:free: HTTP 429
-- Turn 11, no reply: particle-ai/particle-1:free: HTTP 429
-- Turn 11, no reply: recursive/flint-v1.1:free: HTTP 429
-- Turn 11, no reply: liquid/lfm-3-1.7b:free: HTTP 429
-- Turn 11, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
-- Turn 11, no reply: z-ai/glm-5.3:free: HTTP 429
-- Turn 11, no reply: prime-intellect/intellect-4:free: HTTP 429
-- Turn 11, no reply: scaledown/toolcall:free: HTTP 400
+- Turn 11, no reply: liquid/lfm-3-1.7b:free: empty answer
