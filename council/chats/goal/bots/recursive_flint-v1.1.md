@@ -30,3 +30,7 @@ Score 58, worst title. Tell me it was a joke.
 86 and a world map full of green. Challenge a friend.
 Score 99, send the game, want a rematch.
 73, send help and better luck next time.
+
+## Turn 12
+
+Best saying: "Vasudhaiva Kutumbakam" (confidence: medium) — The world is one family. Two wrong meanings: 1. The whole world is one person's family. 2. Everyone is equal to God.

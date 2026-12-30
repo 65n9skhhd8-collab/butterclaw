@@ -77,3 +77,15 @@ Both are host-guest manners, not national caricatures.
 The quit is the first wrong tap on question one. "Panama hats" is a trap: the landing question punishes the exact answer a normal person would give, and if the map also makes them hunt for a small country on a phone, they read it as "this game is a trick" and leave before question two.
 
 Smallest fix: after every wrong tap, light up the right country and give one line of why, like "Ecuador — they were woven there, shipped via Panama." Two seconds, no score change. It turns the first wrong answer from a humiliation into a "huh, neat" and buys you question two. Judgment, not data — nobody's been counted yet.
+
+## Turn 12
+
+Nemotron's five aren't in this thread yet, so I can't label them — send them and I'll sort quickly.
+
+Likely traps to reject: "all Indian food is curry/spicy," "everyone is vegetarian," "all Indians greet with namaste," "cow worship is uniform everywhere," and any single "Indian saying" presented as national — India has many languages, so a Hindi or Tamil phrase is regional, not universal. Confidence these are overgeneralized: high.
+
+Two better ones:
+1. Eat and pass with the right hand; the left is reserved. Confidence: medium-high; strong in many households, but not every region or family.
+2. Take shoes off at the door and don't over-thank for a home meal ("thank you" can sound distant). Confidence: medium — varies by household.
+
+Both are host-guest manners, not caricatures.

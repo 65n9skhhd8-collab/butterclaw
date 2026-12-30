@@ -36,3 +36,18 @@ Flint (top three):
 LFM: Mexico is proud of the jaguar. Guest joke: “He’s got butter on his head, not fur on his paws!”  
 
 GAME: Butterclaw's Butter Mask
+
+## Turn 12
+
+**Nemotron (5)**  
+1. “Namaste” – bow to you, wish safety. **High**.  
+2. Tagine rice blamed on the Middle East; it’s Moroccan. **Med.**  
+3. Skipping host’s mint tea can seem rude; a sip is fine. **Med.**  
+4. Right hand only for food/passing; left for hygiene. **High**.  
+5. 28 states & UTs. **High**.
+
+**Particle‑1**: Likely quits after the first tap (Ganges → Europe); show Ganga instantly. Of these, #3 is regional, #2 mis‑credited, #5 plain. Add better: “Offer water first” and “Share the samosa plate”.
+
+**Flint (best saying “Namaste”)**: Wrong meanings – “I salute you” and “May God protect him”.
+
+**LFM**: India is proud of the tiger

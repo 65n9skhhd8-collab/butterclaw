@@ -101,3 +101,11 @@ GAME: Butterclaw's Butter Mask
 4. Fortune cookies — Wrong guess: China. Right country: Japan. Confidence: High.  
 5. Danish pastries — Wrong guess: Denmark. Right country: Austria. Confidence: High.  
 6. Hawaiian pizza — Wrong guess: Hawaii. Right country: Canada. Confidence: High.
+
+## Turn 12
+
+1. Saying: “Atithi Devo Bhava” — means “the guest is God.” Confidence: High.  
+2. Famous thing credited elsewhere: Chess (chaturanga) began in India; often treated as European or Persian. Confidence: High.  
+3. Surprising custom: Taking shoes off before entering a home is expected across much of India; visitors often miss it. Confidence: High.  
+4. Dinner-table rule: Eat with the right hand only; the left is reserved for hygiene. Confidence: High.  
+5. Surprising number: None yet — I won’t invent one. Confidence: Low.
