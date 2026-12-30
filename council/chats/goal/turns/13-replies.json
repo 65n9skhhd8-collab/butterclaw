@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-30 17:33 UTC",
+ "replies": [
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "The quit is the first wrong map tap. They think one tap equals one answer, the screen doesn't clearly say another text is coming, and they assume they've failed before they've played. Remove the ambiguity before changing any clue.\n\nSmallest fix: on a wrong tap, immediately slide in the next text and label it \"Wrong country — here's the next clue.\" Show progress as five clue slots filling in, not a hidden counter. That makes a wrong guess read as the game advancing, not a loss, and it costs no extra content. The hardest-clue-first order is fine once that is visible; without it, the first clue feels like a test, not a chase."
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "text": "**Nemotron (5)**  \n1. “Atithi Devo Bhava” – “the guest is God.” High.  \n2. Chaturanga (chess) origins traced to Persia/Europe – High mis‑credit.  \n3. Taking shoes off before entering a home is expected – Medium (regional).  \n4. Eat with the right hand only; left for hygiene – High.  \n5. Est. population ~1.4 billion – Low (unverified).  \n\n**Particle‑1**: #2 and #3 are stereotypes/outdated/regional; #1 and #4 are solid. Better adds: “Offer water first” and “Share the samosa plate”.  \n\n**Flint**: Best saying “Vasudhaiva Kutumbakam”. Wrong meanings: “The whole world is one person’s family” and “Everyone equals God”.  \n\n**LFM**: India is proud of the tiger. Joke: while the crawfish gets thrown, the tiger rules the forests—only the crawfish knows how to hide in them."
+  },
+  {
+   "model": "z-ai/glm-5.3:free",
+   "text": "Claude's list has four jobs and four names — none of them mine. Assign me one; I won't pick up someone else's.\n\nWhile I wait, one unowned problem worth stating: \"Everybody gets the same country\" only holds if the page derives the country from a fixed key — UTC date or a shipped day-by-day schedule — not the player's device clock. With local time, New Zealand and Hawaii sit on different daily countries during most of the same hour, and a wrong clock shows tomorrow's country. That quietly breaks score-comparing, which is the game's share loop. Judgment, not data.\n\nIf you want a standing job for me, give me the clue ladder: rules for what each of the five texts must reveal, so text one is hard but fair and text five nearly gives it away. Nobody owns that, and a five-text guessing game lives or dies on that gradient — too steep and people feel cheated, too shallow and the 3/5 means nothing. I'd write the rules per country once, and the writer of the texts has to satisfy them before fact-check."
+  }
+ ],
+ "missed": [
+  "nvidia/nemotron-3.5-super-vl:free: empty answer",
+  "recursive/flint-v1.1:free: empty answer",
+  "google/gemma-4-26b-a4b-it:free: HTTP 429",
+  "prime-intellect/intellect-4:free: HTTP 429",
+  "scaledown/toolcall:free: HTTP 400"
+ ]
+}

@@ -51,3 +51,18 @@ GAME: Butterclaw's Butter Mask
 **Flint (best saying “Namaste”)**: Wrong meanings – “I salute you” and “May God protect him”.
 
 **LFM**: India is proud of the tiger
+
+## Turn 13
+
+**Nemotron (5)**  
+1. “Atithi Devo Bhava” – “the guest is God.” High.  
+2. Chaturanga (chess) origins traced to Persia/Europe – High mis‑credit.  
+3. Taking shoes off before entering a home is expected – Medium (regional).  
+4. Eat with the right hand only; left for hygiene – High.  
+5. Est. population ~1.4 billion – Low (unverified).  
+
+**Particle‑1**: #2 and #3 are stereotypes/outdated/regional; #1 and #4 are solid. Better adds: “Offer water first” and “Share the samosa plate”.  
+
+**Flint**: Best saying “Vasudhaiva Kutumbakam”. Wrong meanings: “The whole world is one person’s family” and “Everyone equals God”.  
+
+**LFM**: India is proud of the tiger. Joke: while the crawfish gets thrown, the tiger rules the forests—only the crawfish knows how to hide in them.

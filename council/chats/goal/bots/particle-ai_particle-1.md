@@ -89,3 +89,9 @@ Two better ones:
 2. Take shoes off at the door and don't over-thank for a home meal ("thank you" can sound distant). Confidence: medium — varies by household.
 
 Both are host-guest manners, not caricatures.
+
+## Turn 13
+
+The quit is the first wrong map tap. They think one tap equals one answer, the screen doesn't clearly say another text is coming, and they assume they've failed before they've played. Remove the ambiguity before changing any clue.
+
+Smallest fix: on a wrong tap, immediately slide in the next text and label it "Wrong country — here's the next clue." Show progress as five clue slots filling in, not a hidden counter. That makes a wrong guess read as the game advancing, not a loss, and it costs no extra content. The hardest-clue-first order is fine once that is visible; without it, the first clue feels like a test, not a chase.
