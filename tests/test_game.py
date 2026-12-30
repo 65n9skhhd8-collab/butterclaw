@@ -17,106 +17,74 @@ def check(name, ok, detail=""):
 
 with sync_playwright() as p:
     b = p.chromium.launch(); errors = []
-    def page(w=390, h=760, url=URL, day=1, **k):
-        q = b.new_context(viewport={"width": w, "height": h}, has_touch=True, reduced_motion="reduce", **k).new_page()
-        q.on("pageerror", lambda e: errors.append(str(e)))
-        q.goto(url, wait_until="domcontentloaded"); q.wait_for_timeout(120)
-        q.evaluate("d=>{window.CLIP=1;today=()=>d;save.days={};save.got={};open()}", day); q.wait_for_timeout(40)
+    def page(w=390, h=760, hash="", day=1, saved=None, **k):
+        x = b.new_context(viewport={"width": w, "height": h}, has_touch=True, reduced_motion="reduce", **k)
+        x.add_init_script("window.FAST=1;" + (f"if(!localStorage.getItem('butterclaw-world'))localStorage.setItem('butterclaw-world',{saved!r});" if saved else ""))
+        q = x.new_page(); q.on("pageerror", lambda e: errors.append(str(e)))
+        q.goto(URL + hash, wait_until="domcontentloaded"); q.wait_for_timeout(120)
+        q.evaluate("d=>{today=()=>d;open()}", day); q.wait_for_timeout(80)
         return q
-    go = lambda q: q.locator("#go").count() and q.locator("#go").is_visible() and q.click("#go")
-    adv = lambda q, s=.6: q.evaluate("s=>{for(let i=0;i<s*60;i++)tick(1/60);render()}", s)
+    def guess(q, *ids):
+        for i in ids: q.evaluate("async i=>{choose(i,'list');await guess()}", i); q.wait_for_timeout(60)
     shot = lambda q, n: SHOTS and q.screenshot(path=str(SHOTS / f"{n}.png"))
-    pts = lambda q: q.evaluate("rec().s")
-    fits = lambda q: q.evaluate("[...document.querySelectorAll('#play>*,#top>*:not([hidden])')].every(e=>{const r=e.getBoundingClientRect(),g=$('game').getBoundingClientRect();return r.left>=g.left-1&&r.right<=g.right+1&&r.bottom<=g.bottom+1&&r.top>=0})")
-    def play(q, stop, good=True):
-        """Do one stop the way a person would. Good means full marks."""
-        if stop == "map":
-            q.evaluate("g=>{const l=PLACE[T.map.at[0]];VT=null;V=clampV({x:l.mid[0],y:l.mid[1],z:fitZ()*4})}", good); adv(q, .1)
-            at = q.evaluate("g=>g?toScreen(PLACE[T.map.at[0]].mid):[Math.min(cw-30,cw/2+170),90]", good); bx = q.locator("#cv").bounding_box()
-            q.mouse.click(bx["x"] + at[0], bx["y"] + at[1]); q.click("#lock")
-        if stop == "say":
-            i = q.evaluate("T.say.a.findIndex(a=>a[1])"); o = q.locator(".opt")
-            if good: o.nth(i).click()
-            else: o.nth((i + 1) % 3).click(); o.nth((i + 2) % 3).click()
-        if stop == "table": q.click(f".spot[data-i='{q.evaluate('s=>D.m[T.table[1]].a.findIndex(a=>a[1]===s)', 2 if good else 0)}']"); q.wait_for_timeout(60)
-        if stop == "hello":
-            for i in range(3): q.click(f".chip[data-l='{q.evaluate('i=>T.hello[i][1]', i if good else (i + 1) % 3)}']"); q.locator(".hi div").nth(i).click()
-            q.click("#lock")
-        if stop == "number": q.evaluate("g=>{const s=$('slide');s.value=g?T.number.n:(T.number.n-T.number.min>T.number.max-T.number.n?T.number.min:T.number.max);s.oninput()}", good); q.click("#lock")
-        adv(q)
-
-    pg = page()
-    bad = pg.evaluate("""()=>{const bad=[],https=u=>/^https:/.test(u||'');DINNERS.forEach(d=>{if(!HOST[d.host])bad.push(d.id+': no host');if(!FOOD[d.food])bad.push(d.id+': no food');if(!ISO[d.id])bad.push(d.id+': no country code');for(const m of d.m){const s=m.a.map(a=>a[1]);if(!ICON[m.item])bad.push(d.id+': no drawing for '+m.item);if(m.a.length!==3||s.filter(x=>x===2).length!==1||!s.includes(0))bad.push(d.id+': '+m.q);if(!https(m.src))bad.push(d.id+': no source for '+m.q);if(m.q.length>84)bad.push('too long: '+m.q)}});
-      DAYS.forEach((d,i)=>{const n='day '+(i+1)+': ',t=DINNERS.find(x=>x.id===d.table[0]);if(!t||!t.m[d.table[1]])bad.push(n+'no such dinner');for(const k of['map','say','number']){const q=d[k];if(!ICON[q.pic])bad.push(n+'no drawing '+q.pic);if(!https(q.src))bad.push(n+'no source for '+k);if(!q.fact||q.fact.length>95)bad.push(n+k+' fact too long');if(q.q.length>96)bad.push(n+k+' question too long')}
-      for(const c of[...d.map.at,d.say.at,d.number.at,...d.hello.map(h=>h[2])])if(!PLACE[c])bad.push(n+'not on the map: '+c);if(d.say.a.filter(a=>a[1]).length!==1||new Set(d.say.a.map(a=>a[0])).size!==3)bad.push(n+'saying answers');if(new Set(d.hello.map(h=>h[1])).size!==3||[...d.chips].sort().join()!==d.hello.map(h=>h[1]).sort().join())bad.push(n+'hello');
-      const u=d.number;if(!(u.n>=u.min&&u.n<=u.max))bad.push(n+'number out of range');if(G.number(Math.round((u.min+u.max)/2),u)>=12)bad.push(n+'leaving the slider alone scores too well');if(d.chips.every((x,j)=>x===d.hello[j][1]))bad.push(n+'hello is already in order')});
-      if(new Set(DAYS.map(d=>d.say.q)).size!==DAYS.length||new Set(DAYS.map(d=>d.map.q)).size!==DAYS.length||new Set(DAYS.map(d=>d.table.join())).size!==DAYS.length)bad.push('a question is used twice');return bad}""")
-    check("every question is complete and has a source", not bad, " | ".join(bad))
-    lost = pg.evaluate("Promise.all(['crawfish',...Object.keys(HOST),...FILES].map(k=>(img(k),PIC[k].decode().then(()=>'',()=>k)))).then(a=>a.filter(Boolean))"); check("every drawing is there", not lost, lost)
-    adv(pg); shot(pg, "0-start"); go(pg)
-    for i, s in enumerate(["map", "say", "table", "hello", "number"]):
-        check(f"{s} stop opens and fits", pg.evaluate("state") == s and fits(pg)); shot(pg, f"{i+1}-{s}")
-        play(pg, s); check(f"{s} can be aced", pts(pg)[-1] == 20 and len(pts(pg)) == i + 1, pts(pg)); shot(pg, f"{i+1}-{s}-done"); pg.click("#next"); pg.wait_for_timeout(40)
-    check("a perfect day is 100", pg.inner_text("#total").startswith("100") and "Citizen of the world" in pg.inner_text("#card")); shot(pg, "6-end")
-    check("countries get colored in", pg.evaluate("Object.keys(save.got).length") >= 5, pg.evaluate("Object.keys(save.got).length"))
-    t = pg.evaluate("text()"); check("shared text gives nothing away", "100 out of 100" in t and t.count("\U0001F7E9") == 5 and not any(w in t for w in ["Ecuador", "cow", "Greek", "108"]), t.replace("\n", " / "))
-    check("the share picture draws", pg.evaluate("(()=>{const o=picture(),d=o.getContext('2d').getImageData(0,0,1080,1350).data,s=new Set;for(let i=0;i<d.length;i+=40004)s.add(d[i]+','+d[i+1]+','+d[i+2]);return o.width===1080&&s.size>4&&c===cv.getContext('2d')})()"))
-    if SHOTS: pg.evaluate("()=>{const o=picture();o.style.cssText='position:fixed;inset:0;width:390px;z-index:99';document.body.append(o)}"); shot(pg, "7-picture")
-
-    pg = page(); go(pg)
-    for s in ["map", "say", "table", "hello", "number"]:
-        play(pg, s, False)
-        if s == "table": check("rude gets the red stamp", pg.inner_text("#stamp") == "Rude!")
-        pg.click("#next")
-        if s == "table": pg.wait_for_timeout(30); check("and out the window he goes", pg.evaluate("me.fly===true||hole===1")); pg.wait_for_timeout(150); check("then the trip goes on", pg.evaluate("state") == "hello")
-    check("a terrible day still ends", pg.evaluate("state") == "end" and sum(pts(pg)) < 25, pts(pg)); shot(pg, "8-bad")
-    pg.evaluate("open()"); check("a finished day stays finished", pg.evaluate("state") == "end" and len(pts(pg)) == 5)
-
-    pg = page(); pg.evaluate("window.seen=[];window.goatcounter={count:o=>seen.push(o.path)}"); go(pg)
-    for s in ["map", "say", "table", "hello", "number"]: play(pg, s); pg.click("#next"); pg.wait_for_timeout(30)
-    pg.click("#share"); check("the visitor counter hears each step once", pg.evaluate("seen") == ["start", "stop-1", "stop-2", "stop-3", "stop-4", "stop-5", "score-90s", "share"], pg.evaluate("seen"))
-    check("and stays quiet off the real site", pg.evaluate("!document.querySelector('script[src*=\"zgo.at\"]')&&!hits.length"))
-    pg = page(); check("someone new lands in the first question", pg.evaluate("state") == "map" and pg.locator("#intro").is_visible() and pg.locator("#q").is_visible()); shot(pg, "0-new")
-    box = pg.evaluate("[$('intro').getBoundingClientRect().bottom,mapH/2-55*V.z*TALL]"); check("the title stays clear of the land", box[0] < box[1] + 40, box)
-    pg.mouse.click(100, 300); check("the first tap clears the title", pg.locator("#intro").is_hidden())
-    pg = page(day=3); pg.evaluate("save.days[1]={s:[20,20,20,20,20]};save.days[2]={s:[]};save.days[3]={s:[20,20,20,20,20]};open()")
-    check("a missed day can be played", "Play day 2" in pg.inner_text("#card") and pg.evaluate("streak()") == 1); shot(pg, "9-missed"); pg.click("#old")
-    for s in ["map", "say", "table", "hello", "number"]: play(pg, s); pg.click("#next"); pg.wait_for_timeout(30)
-    check("it counts for that day, not for the streak", pg.evaluate("[DAY,streak(),rec().late]") == [2, 1, 1] and "#2" in pg.evaluate("text()")); pg.click("#now"); check("and leads back to today", pg.evaluate("DAY") == 3 and pg.evaluate("state") == "end" and pg.locator("#old").count() == 0)
-    pg = page(day=2); go(pg); play(pg, "map"); pg.evaluate("n=0;home()"); check("leaving halfway picks up where you were", "stop 2 of 5" in pg.inner_text("#card")); go(pg); check("at the next stop", pg.evaluate("state") == "say")
-    i = pg.evaluate("T.say.a.findIndex(a=>a[1])"); pg.locator(".opt").nth((i + 1) % 3).click(); pg.locator(".opt").nth(i).click(); check("second try is worth half", pts(pg)[-1] == 10); pg.click("#next")
-    it = pg.locator("#item").bounding_box(); sp = pg.locator(f".spot[data-i='{pg.evaluate('D.m[T.table[1]].a.findIndex(a=>a[1]===2)')}']").bounding_box()
-    pg.mouse.move(it["x"] + 50, it["y"] + 50); pg.mouse.down(); pg.mouse.move(it["x"] + 60, it["y"] + 60, steps=3); pg.mouse.up(); check("letting go nowhere does nothing", len(pts(pg)) == 2)
-    pg.mouse.move(it["x"] + 50, it["y"] + 50); pg.mouse.down(); pg.mouse.move(sp["x"] + 40, sp["y"] + 40, steps=6); pg.mouse.up(); pg.wait_for_timeout(60); check("dragging to the table works", pts(pg)[-1] == 20); pg.click("#next")
-    for i in range(3):
-        a = pg.locator(f".chip[data-l='{pg.evaluate('i=>T.hello[i][1]', i)}']").bounding_box(); z = pg.locator(".hi div").nth(i).bounding_box()
-        pg.mouse.move(a["x"] + 20, a["y"] + 20); pg.mouse.down(); pg.mouse.move(z["x"] + z["width"] - 40, z["y"] + 25, steps=6); pg.mouse.up(); pg.wait_for_timeout(80)
-    pg.click("#lock"); check("dragging names to hellos works", pts(pg)[-1] == 20, pts(pg))
-
-    pg = page(); go(pg); pg.locator("#cv").focus()
-    for k in ["ArrowLeft"] * 3 + ["Enter"]: pg.keyboard.press(k)
-    check("the map works by keyboard", len(pts(pg)) == 1)
-    pg = page(); go(pg); z0 = pg.evaluate("V.z"); pg.mouse.click(100, 230); adv(pg, 2); check("first tap moves closer", pg.evaluate("V.z") > z0 * 3)
-    x0 = pg.evaluate("V.x"); keep = pg.evaluate("pin.join()"); pg.mouse.move(200, 250); pg.mouse.down(); pg.mouse.move(120, 250, steps=5); pg.mouse.up(); check("dragging moves the map, not the pin", pg.evaluate("V.x") > x0 and pg.evaluate("pin.join()") == keep)
-    check("distances are right", pg.evaluate("(()=>{const a=distance([2.35,48.85],['FRA']).km,b=distance([-0.1,51.5],['FRA']).km,c=distance([-90,30],['JPN']).km;return a===0&&b>90&&b<220&&c>9500&&c<11800})()"))
-    check("one trip a day from December 29", pg.evaluate("(()=>G.day(1)===DAYS[0]&&G.day(DAYS.length+1)===DAYS[0])()"))
-    pg = page(); pg.evaluate("save.days[1]={s:[1,1,1,1]};stop()"); pg.wait_for_timeout(120); same = pg.evaluate("pile.n===+$('slide').value"); pg.evaluate("()=>{$('slide').value=5;$('slide').oninput()}")
-    check("the pile matches the guess", same and pg.evaluate("pile.n") == 5 and pg.evaluate("pile.img.naturalWidth>0"))
-    d = page(url=URL + "#d1-74"); check("a friend's link sets the score to beat", "got 74" in d.inner_text("#intro")); d = page(url=URL + "#d1-999"); check("a silly link is ignored", "999" not in d.inner_text("#intro"))
-
-    for w, h in [(360, 560), (375, 667), (414, 896), (768, 1024), (1280, 800)]:
-        worst = []
-        for day in range(1, pg.evaluate("DAYS.length") + 1):
-            q = page(w, h, day=day); go(q)
-            for s in ["map", "say", "table", "hello", "number"]:
-                if not fits(q) or q.evaluate("tableY") < 100: worst.append(f"{day} {s}")
-                play(q, s)
-                if not fits(q): worst.append(f"{day} {s} answer")
-                if pts(q)[-1] != 20: worst.append(f"{day} {s} scored {pts(q)[-1]}")
-                if w == 360 and day == 1: shot(q, f"small-{s}")
-                q.click("#next")
-            q.context.close()
-        check(f"every day fits and can be aced at {w}x{h}", not worst, " | ".join(worst))
-    check("no page errors", not errors, " | ".join(errors[:3])); b.close()
-
-print("\nALL PASSED" if not fails else f"\n{len(fails)} FAILED: " + ", ".join(fails)); sys.exit(bool(fails))
+    q = page()
+    days = q.evaluate("TEXTS")
+    # The days
+    check("every country is on the map", q.evaluate("TEXTS.every(d=>PLACE[d.at]&&OK.has(d.at))"))
+    check("every day has a host with a drawing", q.evaluate("TEXTS.every(d=>HOST[d.host])"))
+    check("every day has five texts with an explanation and a source", all(len(d["t"]) == 5 and all(len(x) == 3 and x[1] and x[2].startswith("https://") for x in d["t"]) for d in days))
+    check("texts fit on a phone", all(len(x[0]) <= 125 for d in days for x in d["t"]), max(len(x[0]) for d in days for x in d["t"]))
+    check("he types in lower case, with no long dashes", not [x[0] for d in days for x in d["t"] if "\u2014" in x[0] or x[0][0].isupper() or x[0].endswith(".")])
+    leaks = q.evaluate("TEXTS.flatMap(d=>d.t.filter(x=>x[0].includes(plain(nameOf(d.at)))).map(x=>x[0]))")
+    check("no text names the country", not leaks, leaks)
+    check("no country repeats within a week", all(days[i]["at"] != days[j]["at"] for i in range(len(days)) for j in range(i + 1, min(len(days), i + 7))))
+    # Playing
+    check("a new player sees the first clue at once", days[0]["t"][0][0] in q.inner_text("#thread")); shot(q, "1-first")
+    check("later clues are hidden", days[0]["t"][1][0] not in q.inner_text("#thread"))
+    q.touchscreen.tap(212, 565); q.wait_for_timeout(200)
+    check("tapping the map fills in a country", q.input_value("#who") != "" and q.is_enabled("#send"), q.input_value("#who"))
+    q.fill("#who", "united st"); check("typing suggests countries", "United States" in q.inner_text("#hint"))
+    q.fill("#who", "america"); check("nicknames work", q.evaluate("sel") == "USA")
+    q.fill("#who", "zzz"); check("nonsense can't be sent", q.is_disabled("#send"))
+    guess(q, "JPN"); check("a wrong guess gets the next clue", days[0]["t"][1][0] in q.inner_text("#thread")); shot(q, "2-wrong")
+    guess(q, "JPN"); check("the same guess twice isn't charged", q.evaluate("rec().g.length") == 1)
+    guess(q, "ESP"); check("a neighbor is yellow, not green", q.evaluate("heat(rec().k[1])") == "y")
+    q.reload(); q.wait_for_timeout(120); q.evaluate("today=()=>1;open()"); q.wait_for_timeout(80)
+    check("closing the page keeps your guesses", q.evaluate("rec().g.length") == 2 and days[0]["t"][2][0] in q.inner_text("#thread"))
+    guess(q, "FRA"); q.wait_for_timeout(500); shot(q, "3-found")
+    check("finding him ends the day", q.evaluate("state") == "end" and "3/5" in q.inner_text("#card") and "France" in q.inner_text("#card"))
+    check("the result gives nothing away", q.evaluate("text()").split("\n")[:2] == ["Where's Butterclaw? #1", "3/5 \U0001F7E5\U0001F7E8\U0001F7E9"], q.evaluate("text()"))
+    check("the result has a source for every text", q.locator("#card a").count() == 5)
+    check("streak counts today", q.evaluate("streak()") == 1)
+    q.evaluate("today=()=>2;open()"); q.wait_for_timeout(80)
+    check("tomorrow is a new country", days[1]["t"][0][0] in q.inner_text("#thread"))
+    guess(q, "USA", "CAN", "BRA", "IND", "CHN"); q.wait_for_timeout(500); shot(q, "4-lost")
+    check("five wrong guesses ends the day", q.evaluate("state") == "end" and "X/5" in q.inner_text("#card") and "Italy" in q.inner_text("#card"))
+    check("losing ends the streak", q.evaluate("today=()=>3,streak()") == 0)
+    # Friends
+    code = q.evaluate("['USA','ESP','FRA'].map(x=>hide(x,1)).join('')")
+    check("every country survives the trip through a link", q.evaluate("LIST.every(l=>[1,9,400].every(d=>seek(hide(l.id,d),d)===l.id&&hide(l.id,d).length===2))"))
+    q = page(360, 640, f"#f1-{code}-1"); check("a friend's link shows their score", "Your friend got 3/5" in q.inner_text("#thread"))
+    check("a friend's link doesn't give it away", "France" not in q.inner_text("#game") and "Spain" not in q.inner_text("#game")); shot(q, "5-friend")
+    guess(q, "FRA"); q.wait_for_timeout(500)
+    check("you see their guesses once you finish", "You beat your friend" in q.inner_text("#card") and "Spain" in q.inner_text("#card")); shot(q, "6-versus")
+    check("nothing is cut off on a small phone", q.evaluate("[...document.querySelectorAll('#big *,#share')].every(e=>{const r=e.getBoundingClientRect(),g=$('card').getBoundingClientRect();return r.left>=g.left&&r.right<=g.right})&&$('big').children[0].getBoundingClientRect().right<=$('big').children[1].getBoundingClientRect().left"))
+    q = page(hash="#d1-62"); check("links from the old quiz still open the game", q.evaluate("state") == "find")
+    q = page(hash="#f1-zzzz-1"); check("a broken link still opens the game", q.evaluate("state") == "find" and "friend" not in q.inner_text("#thread"))
+    # Old saves
+    q = page(saved='{"days":{"1":{"s":[20,10,0,7,3]}},"got":{"JPN":1},"mute":1}')
+    check("progress from the old quiz still loads", q.evaluate("save.days[1].s.length===5&&save.got.JPN===1&&save.mute===1&&state==='find'"))
+    # Missed days
+    q = page(day=3); guess(q, "JPN"); q.wait_for_timeout(500); check("a missed day can be played", q.locator("#old").is_visible()); q.click("#old"); q.wait_for_timeout(100)
+    check("a missed day opens that day", q.evaluate("DAY") == 2); guess(q, "ITA"); q.wait_for_timeout(500); check("a late find doesn't join the streak", q.evaluate("save.t[2].late") == 1 and q.evaluate("streak()") == 1)
+    # Every day can be won
+    bad = []
+    for n, d in enumerate(days, 1):
+        q = page(day=n); guess(q, d["at"]); q.wait_for_timeout(400)
+        if "1/5" not in q.inner_text("#card"): bad.append(n)
+        q.context.close()
+    check("every day can be won", not bad, bad)
+    check("no page errors", not errors, errors)
+    b.close()
+print("\nALL PASSED" if not fails else f"\n{len(fails)} FAILED: " + ", ".join(fails))
+sys.exit(bool(fails))

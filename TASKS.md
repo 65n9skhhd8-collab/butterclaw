@@ -3,16 +3,17 @@
 Workers take the first open item under "Next". The owner has asked the workers to run by themselves for a couple of days. Until December 31, Claude reviews `nightly/*` branches in his place and merges the ones that pass.
 
 ## Next
-1. More days at the end of `days.js`, two a shift: all five stops, a source you opened for every fact, an engraving for each picture (see Look in CLAUDE.md). This task never finishes. It comes first whenever fewer than seven unplayed days are left; otherwise do it when nothing else is open. *Why: the last new day is January 7. On January 8 the game starts over from Panama hats while still promising "Five new stops." One day a night never builds a cushion.*
-2. New: on the score screen, show the drawing from tomorrow's map stop with "Tomorrow:" and nothing that gives the answer away. If there is no new day tomorrow, show nothing. *Why: the score screen ends on "Five new stops at midnight", which gives no particular reason to come back.*
-3. New: a "Remind me tomorrow" button on the score screen, smaller than "Send your score". It saves a daily calendar reminder with the game's link, made in the browser, with no account or tracker. It must work on iPhone and Android. *Why: nothing reaches a player once they close the page.*
-4. When a map guess misses by a long way, give it a laugh as well as the answer. *Why: the Critic called it the flattest moment left. The joke is on Butterclaw, never the place.*
+1. More days at the end of `texts.js`, two a shift: a country, five texts, a page you opened for every fact, and a host with a real engraving (see Texts and Look in CLAUDE.md). This task never finishes. *Why: day 10 is January 7, and after day 9 the game starts over from France.*
+2. On the result screen, a small "Remind me tomorrow" button that saves a daily calendar reminder with the game's link, made in the browser, with no account or tracker. *Why: nothing reaches a player once they close the page.*
+3. Add to `TRIED` for the ten countries people are most likely to guess wrong, so he does something funny there. *Why: his answer to a wrong guess is the joke people repeat.*
 
 ## Cut
+- 2026-12-29: Everything planned for the World Test (map laughs, tomorrow's drawing, five stops). The owner wants one simple game like Wordle. The World Test is saved on the branch `classic-worldtest`.
 - 2026-12-29: A dinner in India or Brazil, for now. The nine dinners hold 36 moments and the ten days use 10, so 26 are waiting. New days are what's running out. Bring it back when fewer than ten are left.
 - 2026-12-29: Weekly total and party mode, from the Mayor's December 28 list, which was never merged. Both were planned for the old quiz game.
 
 ## Done
+- 2026-12-29: Rebuilt as Where's Butterclaw?: one country a day, his texts are the clues, five guesses, a result that fits on one line.
 - 2026-12-29: The owner said the drawings and the text looked like an AI made them. Every drawing is now a real engraving, with one typeface and flat color, and every joke is rewritten in Butterclaw's own voice.
 - 2026-12-29: The picture people send now carries the game's address. From the Mayor.
 - 2026-12-29: From the Critic: three hosts now stand there and react to the greetings, which also show how they sound. The number stop piles up as many things as you guess.

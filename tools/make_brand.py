@@ -7,8 +7,8 @@ B = {
     "icon-512": (512, 512, "#ffcf3a", [262, 292, 178, .09], []),
     "icon-180": (180, 180, "#ffcf3a", [92, 103, 62.5, .09], []),
     "profile": (800, 800, "#ffcf3a", [408, 440, 232, .09], []),
-    "link": (1200, 630, "#8fd0ee", [975, 345, 208, .1], [["How worldly are you?", 60, 80, 108, 700], ["Five quick stops around the world, and a score out of 100.", 66, 440, 36, 640]]),
-    "youtube-banner": (2560, 1440, "#ffcf3a", [1770, 735, 118, .1], [["Butterclaw", 640, 570, 150, 1100], ["How worldly are you? A new trip every day.", 648, 765, 46, 900]]),
+    "link": (1200, 630, "#8fd0ee", [975, 345, 208, .1], [["Where's Butterclaw?", 60, 80, 104, 760], ["He got thrown out of dinner again and he doesn't know what country he's in.", 66, 420, 36, 620]]),
+    "youtube-banner": (2560, 1440, "#ffcf3a", [1770, 735, 118, .1], [["Butterclaw", 640, 570, 150, 1100], ["He got thrown out of dinner again. Where is he?", 648, 765, 46, 900]]),
 }
 with sync_playwright() as p:
     b = p.chromium.launch()
