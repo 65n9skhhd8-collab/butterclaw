@@ -32,6 +32,8 @@ with sync_playwright() as p:
     # The days
     check("every country is on the map", q.evaluate("TEXTS.every(d=>PLACE[d.at]&&OK.has(d.at))"))
     check("every day has a host with a drawing", q.evaluate("TEXTS.every(d=>HOST[d.host])"))
+    check("every host's drawing loads", q.evaluate("Promise.all(TEXTS.map(d=>{const i=new Image();i.src=`art/${d.host}.webp`;return i.decode().then(()=>i.naturalWidth>300,()=>false)})).then(a=>a.every(Boolean))"))
+    check("days keep their places", [d["at"] for d in days][:11] == "FRA ITA JPN ETH MEX KOR GEO THA MAR NLD NZL".split())
     check("every day has five texts with an explanation and a source", all(len(d["t"]) == 5 and all(len(x) == 3 and x[1] and x[2].startswith("https://") for x in d["t"]) for d in days))
     check("texts fit on a phone", all(len(x[0]) <= 125 for d in days for x in d["t"]), max(len(x[0]) for d in days for x in d["t"]))
     check("he types in lower case, with no long dashes", not [x[0] for d in days for x in d["t"] if "\u2014" in x[0] or x[0][0].isupper() or x[0].endswith(".")])
