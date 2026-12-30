@@ -1,6 +1,6 @@
-# Where's Butterclaw?
+# Kicked Out
 
-A free daily game. A crawfish named Butterclaw got thrown out of dinner again and doesn't know what country he's in. His texts are the clues, and you get five guesses to find him.
+A free daily game. Your friend got kicked out of dinner and doesn't know what country he's in. His texts are the clues, and you get five guesses to find him.
 
 Play: https://butterclawgame.github.io (the copy at https://65n9skhhd8-collab.github.io/butterclaw/ stays up for old links)
 

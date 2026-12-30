@@ -1,8 +1,10 @@
 # Rules for workers on this repo
 
+The game is **Kicked Out**. The repo and addresses still say Butterclaw, its old name.
+
 Goal: a daily game that's as easy to explain as Wordle, that friends bring up in conversation. Ads come later, once people return.
 
-The whole game in one line: **Butterclaw got thrown out of dinner again and doesn't know what country he's in. Find him in five guesses.** His texts are the clues. The result is "3/5". It takes about a minute.
+The whole game in one line: **Your friend got kicked out of dinner and doesn't know what country he's in. Find him in five guesses.** His texts are the clues. The result is "3/5". It takes about a minute.
 There is one rule. Don't add stops, modes, points or a second question. If a change needs explaining, don't make it.
 
 ## Each shift
@@ -32,19 +34,17 @@ There is one rule. Don't add stops, modes, points or a second question. If a cha
 - Check that a text doesn't fit a neighbor just as well, unless a later one settles it. A fair wrong guess is fine. An unfair one makes people quit.
 - Never name the country, its people, its language or its capital in the first four.
 - Move around: not the same part of the world two days in a row. Save well-known holidays for their own day.
-- The joke is on Butterclaw. Never on a country, its people, food, religion, money or hygiene. No accents, no costumes, no "weird" or "bizarre."
+- The joke is on him. Never on a country, its people, food, religion, money or hygiene. No accents, no costumes, no "weird" or "bizarre."
 - Prefer what people from a place would proudly explain. Leave out war, politics, disputed borders and anything about living people.
-- The animal that throws him out is one the country is proud of.
+- He's a regular person. The owner cut the crawfish and every animal host. Don't bring them back.
 
 ## Look
-- Every picture is a real engraving by the artists of Pearson Scott Foresman, given to the public domain: https://commons.wikimedia.org/wiki/Commons:Pearson_Scott_Foresman/Complete_List. Add it to `tools/cut_art.py`, which cuts it out and lays one flat color under the ink. Fetch slowly: the site allows only a few files a minute.
-- Never draw a picture in code or generate one. If no engraving exists, use a slip of paper with the words on it (`say` in `art.js`).
+- One picture: the boot in `art/boot.webp`, a real engraving by the artists of Pearson Scott Foresman, given to the public domain. No mascots, no other drawings. The texts and the map are the game.
 - Flat strong color, no outlines around boxes, no dots, stripes, glows, gradients or emoji.
 - One typeface: Besley, in `art/besley.woff`.
-- The crawfish keeps the pat of butter on his head.
 
 ## Words
-The owner asked for text that doesn't sound like an AI. Butterclaw is telling a friend what happened to him.
+The owner asked for text that doesn't sound like an AI. He's telling a friend what happened to him.
 - He's texting: lower case, no apostrophes, no period at the end, no commas unless you'd trip without one. Under 125 characters.
 - One thing that happened, with one specific detail: "i put cheese on my clams and his grandma got up and left the room".
 - What he did wrong must be clear and true to the source. How people reacted can be made up. Facts can't.
