@@ -49,6 +49,7 @@ with sync_playwright() as p:
     q.fill("#who", "america"); check("nicknames work", q.evaluate("sel") == "USA")
     q.fill("#who", "zzz"); check("nonsense can't be sent", q.is_disabled("#send"))
     guess(q, "JPN"); check("a wrong guess gets the next clue", days[0]["t"][1][0] in q.inner_text("#thread")); shot(q, "2-wrong")
+    check("you can see how many guesses are left", "4 guesses left" in q.inner_text("#status"))
     guess(q, "JPN"); check("the same guess twice isn't charged", q.evaluate("rec().g.length") == 1)
     guess(q, "ESP"); check("a neighbor is yellow, not green", q.evaluate("heat(rec().k[1])") == "y")
     q.reload(); q.wait_for_timeout(120); q.evaluate("today=()=>1;open()"); q.wait_for_timeout(80)
