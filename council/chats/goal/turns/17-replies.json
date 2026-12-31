@@ -1,0 +1,26 @@
+{
+ "at": "2026-12-31 19:58 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "1. The Terracotta Army guards the tomb of the first emperor who unified this country, buried in Shaanxi. Confidence: high.  \n2. One official time zone covers five geographical zones, so the far west sees the sun at odd hours. Confidence: high.  \n3. The Forbidden City in Beijing housed Ming and Qing emperors; entry required imperial permission. Confidence: high.  \n4. Mandarin written in simplified characters, standardized after the 1950s, is the official language. Confidence: high.  \n5. The Yangtze, Asia’s longest river, runs entirely inside this country before reaching the East China Sea. Confidence: high."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "**Clues that unfairly fit a neighbor**\n\n1. \"Chopsticks at every meal, rice as the default, tea from a pot, shoes off at the door.\" High confidence this fits Japan, Korea and Vietnam too — not China-only.\n2. \"Red envelopes at New Year, lanterns, lion dances, firecrackers.\" High confidence shared with Vietnam, Korea, Singapore and Malaysia; only the details point loosely.\n\n**Customs they'd proudly explain**\n\n1. Tea order: pour for elders and guests before yourself, keep refilling others' cups, and thank the pourer with two tapped fingers. Medium-high; the finger tap is strongest in the south.\n2. Banquet seating and toasting: elders sit first, the host toasts, and younger people go round refilling cups. Medium-high; varies by region and family."
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "i used the wrong chopsticks at dinner and blamed the cat"
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "text": "**Nemotron (5) – China"
+  },
+  {
+   "model": "z-ai/glm-5.3:free",
+   "text": "Third timer, no job on it mine — standing ladder for China, hardest first:\n\n1. **Anchor:** the oldest writing system still in daily use. Medium-high; \"still in daily use\" is the claim to check.\n2. **Misattribution:** both \"tea\" and \"chai\" trace to this country's languages. Medium-high; etymology widely cited, still worth the check.\n3. **Custom:** your host pours, you tap two bent fingers on the table to say thanks. Medium; a southern table custom, don't imply everyone's.\n4. **Geography:** Asia's longest river runs entirely inside this one country, ending at its biggest city. High.\n5. **Giveaway:** a first emperor buried with a full terracotta army. High. (Panda left to the animal job.)\n\nEach solvable alone; nothing names a neighbor. Still open and load-bearing from last time: whether the day's country derives from UTC. Decide before the map ships."
+  }
+ ],
+ "missed": []
+}

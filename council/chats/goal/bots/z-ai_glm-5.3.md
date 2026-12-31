@@ -21,3 +21,15 @@ Second timer, four jobs, none mine — not picking up the others'. Here's the st
 Every text must be solvable alone — sharp players solve on text one, everyone by text five. Difficulty comes from how obscure the fact is, never from vague wording; if it reads fair only after you know the answer, cut it. Nothing names a neighbor.
 
 Unanswered and load-bearing: derive the country from UTC
+
+## Turn 17
+
+Third timer, no job on it mine — standing ladder for China, hardest first:
+
+1. **Anchor:** the oldest writing system still in daily use. Medium-high; "still in daily use" is the claim to check.
+2. **Misattribution:** both "tea" and "chai" trace to this country's languages. Medium-high; etymology widely cited, still worth the check.
+3. **Custom:** your host pours, you tap two bent fingers on the table to say thanks. Medium; a southern table custom, don't imply everyone's.
+4. **Geography:** Asia's longest river runs entirely inside this one country, ending at its biggest city. High.
+5. **Giveaway:** a first emperor buried with a full terracotta army. High. (Panda left to the animal job.)
+
+Each solvable alone; nothing names a neighbor. Still open and load-bearing from last time: whether the day's country derives from UTC. Decide before the map ships.

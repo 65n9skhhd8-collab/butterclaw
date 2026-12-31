@@ -94,3 +94,7 @@ i dropped the fish at dinner and my wife laughed.
 
 **LFM**  
 Nigeria is proud of the crocodile—while the crawfish gets thrown, the delta’s crocodiles rule.
+
+## Turn 17
+
+**Nemotron (5) – China

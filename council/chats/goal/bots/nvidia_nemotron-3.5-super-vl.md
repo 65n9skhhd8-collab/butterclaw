@@ -137,3 +137,11 @@ Butterclaw would misspell “Nollywood” and blame the keyboard.
 3. A giant statue with outstretched arms stands on a mountain above a harbor city. Confidence: medium.  
 4. Black-bean stew with pork, rice, farofa and orange slices is the national dish. Confidence: medium.  
 5. Samba schools parade in a city famous for favelas and a giant carnival. Confidence: high.
+
+## Turn 17
+
+1. The Terracotta Army guards the tomb of the first emperor who unified this country, buried in Shaanxi. Confidence: high.  
+2. One official time zone covers five geographical zones, so the far west sees the sun at odd hours. Confidence: high.  
+3. The Forbidden City in Beijing housed Ming and Qing emperors; entry required imperial permission. Confidence: high.  
+4. Mandarin written in simplified characters, standardized after the 1950s, is the official language. Confidence: high.  
+5. The Yangtze, Asia’s longest river, runs entirely inside this country before reaching the East China Sea. Confidence: high.

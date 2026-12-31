@@ -46,3 +46,7 @@ i sat at the wrong end of the dinner table and blamed the ceiling
 ## Turn 16
 
 i put the farofa on the wrong plate at dinner and blamed the cat
+
+## Turn 17
+
+i used the wrong chopsticks at dinner and blamed the cat

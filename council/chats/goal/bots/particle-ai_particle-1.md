@@ -134,3 +134,15 @@ Avoid: "Africa's biggest film industry" (fair but too easy), the evil eye, and a
 
 1. The cafezinho: a guest is never seated for more than a minute before coffee arrives, and refusing it is mildly rude. Medium-high; near-universal, strength varies by household.
 2. The churrasco order: guests eat first, the grill master last, and you are pressed to take more until you physically stop. Medium-high in the south, looser elsewhere.
+
+## Turn 17
+
+**Clues that unfairly fit a neighbor**
+
+1. "Chopsticks at every meal, rice as the default, tea from a pot, shoes off at the door." High confidence this fits Japan, Korea and Vietnam too — not China-only.
+2. "Red envelopes at New Year, lanterns, lion dances, firecrackers." High confidence shared with Vietnam, Korea, Singapore and Malaysia; only the details point loosely.
+
+**Customs they'd proudly explain**
+
+1. Tea order: pour for elders and guests before yourself, keep refilling others' cups, and thank the pourer with two tapped fingers. Medium-high; the finger tap is strongest in the south.
+2. Banquet seating and toasting: elders sit first, the host toasts, and younger people go round refilling cups. Medium-high; varies by region and family.
