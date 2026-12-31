@@ -119,3 +119,13 @@ Five clues for Turkey, hardest first:
 3. Mount Ararat, where a famous ark is said to have landed, is in this country’s east. Confidence: medium.  
 4. A sixth-century cathedral here became a mosque, then a museum, then a mosque again. Confidence: high.  
 5. Its biggest city was Constantinople and is not the capital. Confidence: high.
+
+## Turn 15
+
+1. The Benin Bronzes were cast in this country’s Edo court, not in the neighboring republic named Benin. Confidence: high.  
+2. Its largest coastal city is not the capital; the government sits in a planned city built inland. Confidence: high.  
+3. The film industry known as Nollywood is based here. Confidence: high.  
+4. The Niger Delta fans out on this country’s southern coast before reaching the Gulf of Guinea. Confidence: medium.  
+5. Hausa, Yoruba and Igbo are major languages; English is the official one. Confidence: high.
+
+Butterclaw would misspell “Nollywood” and blame the keyboard.

@@ -524,6 +524,66 @@ Claude and free models from other companies, word for word.
 
 > i sat on the wrong chair at dinner and blamed the cat
 
+## Turn 15
+
+### Meeting timer (automatic)
+
+> The country is Nigeria. The game is now Where's Butterclaw?: he was thrown out of dinner, his five texts are clues, and players guess the country. **Nemotron:** five clues that fit Nigeria and not its neighbors, hardest first, each with how sure you are (high, medium, low). **Particle-1:** without seeing his, name two clues for Nigeria that would unfairly fit a neighbor, and two customs people there would proudly explain. **Flint:** one text from Butterclaw, lower case, under 125 characters, about something he got wrong at dinner there. **LFM:** name an animal the country is proud of. Joke about the crawfish, never the country.
+>
+> Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> 1. The Benin Bronzes were cast in this country’s Edo court, not in the neighboring republic named Benin. Confidence: high.
+> 2. Its largest coastal city is not the capital; the government sits in a planned city built inland. Confidence: high.
+> 3. The film industry known as Nollywood is based here. Confidence: high.
+> 4. The Niger Delta fans out on this country’s southern coast before reaching the Gulf of Guinea. Confidence: medium.
+> 5. Hausa, Yoruba and Igbo are major languages; English is the official one. Confidence: high.
+>
+> Butterclaw would misspell “Nollywood” and blame the keyboard.
+
+### particle-ai/particle-1:free
+
+> **Clues that unfairly fit a neighbor**
+>
+> 1. "Spiced rice cooked in one pot, its name is a running argument with the next country over." Jollof fits Ghana, Senegal, Cameroon, Sierra Leone. High confidence it's shared — a fine clue only if the text itself points at the argument.
+> 2. "Ankara-print wrappers, a loud market, and crossing the road to greet an elder." Fits Benin, Togo, Ghana, Niger. High confidence it's regional, not Nigeria-only.
+>
+> Avoid: "Africa's biggest film industry" (fair but too easy), the evil eye, and anything about "tribes" or "corruption" — that's the joke being on the country.
+>
+> **Customs they'd proudly explain**
+>
+> 1. The youngest kneels, squats, or bows to greet an elder and gets a blessing back. Medium-high; differs by ethnic group, so phrase it loosely.
+> 2. Sending a plate of food to a neighbour who wasn't at the party. Medium-high; widespread, household-dependent.
+
+### recursive/flint-v1.1:free
+
+> i sat at the wrong end of the dinner table and blamed the ceiling
+
+### liquid/lfm-3-1.7b:free
+
+> Nemotron (5): 1. Abuja became capital in 1991, not Lagos – High. 2. 36 states + Federal Capital Territory – Med (outdated). 3. Lagos is biggest city, not Abuja – High. 4. Eyo festival masks & drums in Lagos – Low‑med (regional). 5. Population >200 million, most populous in Africa – Low (outdated).
+>
+> Particle‑1: Unfair fits: “Tea sipped from tiny cups all day” and “Sugar cubes on the saucer” (also Ghana/Benin). Customs: “Remove shoes before entering a home and kiss an elder’s hand, pressing it to your forehead.”
+>
+> Flint: i dropped the fish at dinner and my wife laughed.
+>
+> LFM: Nigeria is proud of the crocodile; while the crawfish gets thrown, the delta’s crocodiles rule.
+
+### z-ai/glm-5.3:free
+
+> Second timer, four jobs, none mine — not picking up the others'. Here's the standing job I claimed: the clue ladder.
+>
+> 1. Anchor: a fact unique to this country, known but not obvious. Fits no neighbor.
+> 2. Misattribution: something the world credits elsewhere that belongs here.
+> 3. Custom: a dinner or host rule. Must pass the neighbor test.
+> 4. Geography: a city or landmark that leaves one candidate on the map.
+> 5. Giveaway: famous, phrased so solving feels earned.
+>
+> Every text must be solvable alone — sharp players solve on text one, everyone by text five. Difficulty comes from how obscure the fact is, never from vague wording; if it reads fair only after you know the answer, cut it. Nothing names a neighbor.
+>
+> Unanswered and load-bearing: derive the country from UTC
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429

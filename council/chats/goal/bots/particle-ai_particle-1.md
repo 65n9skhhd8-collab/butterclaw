@@ -108,3 +108,17 @@ Avoid the evil eye bead as a clue — Greece, Albania, Armenia, Iran all have it
 **Customs they'd proudly explain**
 1. Kissing an elder's hand and touching it to your forehead. Confidence: medium-high, strong in much of the country.
 2. Guest rules: you're offered tea at once and refused when you try to pay; coffee grounds get read afterwards. Confidence: medium-high, varies by household.
+
+## Turn 15
+
+**Clues that unfairly fit a neighbor**
+
+1. "Spiced rice cooked in one pot, its name is a running argument with the next country over." Jollof fits Ghana, Senegal, Cameroon, Sierra Leone. High confidence it's shared — a fine clue only if the text itself points at the argument.
+2. "Ankara-print wrappers, a loud market, and crossing the road to greet an elder." Fits Benin, Togo, Ghana, Niger. High confidence it's regional, not Nigeria-only.
+
+Avoid: "Africa's biggest film industry" (fair but too easy), the evil eye, and anything about "tribes" or "corruption" — that's the joke being on the country.
+
+**Customs they'd proudly explain**
+
+1. The youngest kneels, squats, or bows to greet an elder and gets a blessing back. Medium-high; differs by ethnic group, so phrase it loosely.
+2. Sending a plate of food to a neighbour who wasn't at the party. Medium-high; widespread, household-dependent.

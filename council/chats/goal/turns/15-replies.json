@@ -1,0 +1,26 @@
+{
+ "at": "2026-12-31 01:48 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "1. The Benin Bronzes were cast in this country’s Edo court, not in the neighboring republic named Benin. Confidence: high.  \n2. Its largest coastal city is not the capital; the government sits in a planned city built inland. Confidence: high.  \n3. The film industry known as Nollywood is based here. Confidence: high.  \n4. The Niger Delta fans out on this country’s southern coast before reaching the Gulf of Guinea. Confidence: medium.  \n5. Hausa, Yoruba and Igbo are major languages; English is the official one. Confidence: high.\n\nButterclaw would misspell “Nollywood” and blame the keyboard."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "**Clues that unfairly fit a neighbor**\n\n1. \"Spiced rice cooked in one pot, its name is a running argument with the next country over.\" Jollof fits Ghana, Senegal, Cameroon, Sierra Leone. High confidence it's shared — a fine clue only if the text itself points at the argument.\n2. \"Ankara-print wrappers, a loud market, and crossing the road to greet an elder.\" Fits Benin, Togo, Ghana, Niger. High confidence it's regional, not Nigeria-only.\n\nAvoid: \"Africa's biggest film industry\" (fair but too easy), the evil eye, and anything about \"tribes\" or \"corruption\" — that's the joke being on the country.\n\n**Customs they'd proudly explain**\n\n1. The youngest kneels, squats, or bows to greet an elder and gets a blessing back. Medium-high; differs by ethnic group, so phrase it loosely.\n2. Sending a plate of food to a neighbour who wasn't at the party. Medium-high; widespread, household-dependent."
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "i sat at the wrong end of the dinner table and blamed the ceiling"
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "text": "Nemotron (5): 1. Abuja became capital in 1991, not Lagos – High. 2. 36 states + Federal Capital Territory – Med (outdated). 3. Lagos is biggest city, not Abuja – High. 4. Eyo festival masks & drums in Lagos – Low‑med (regional). 5. Population >200 million, most populous in Africa – Low (outdated).  \n\nParticle‑1: Unfair fits: “Tea sipped from tiny cups all day” and “Sugar cubes on the saucer” (also Ghana/Benin). Customs: “Remove shoes before entering a home and kiss an elder’s hand, pressing it to your forehead.”  \n\nFlint: i dropped the fish at dinner and my wife laughed.  \n\nLFM: Nigeria is proud of the crocodile; while the crawfish gets thrown, the delta’s crocodiles rule."
+  },
+  {
+   "model": "z-ai/glm-5.3:free",
+   "text": "Second timer, four jobs, none mine — not picking up the others'. Here's the standing job I claimed: the clue ladder.\n\n1. Anchor: a fact unique to this country, known but not obvious. Fits no neighbor.\n2. Misattribution: something the world credits elsewhere that belongs here.\n3. Custom: a dinner or host rule. Must pass the neighbor test.\n4. Geography: a city or landmark that leaves one candidate on the map.\n5. Giveaway: famous, phrased so solving feels earned.\n\nEvery text must be solvable alone — sharp players solve on text one, everyone by text five. Difficulty comes from how obscure the fact is, never from vague wording; if it reads fair only after you know the answer, cut it. Nothing names a neighbor.\n\nUnanswered and load-bearing: derive the country from UTC"
+  }
+ ],
+ "missed": []
+}

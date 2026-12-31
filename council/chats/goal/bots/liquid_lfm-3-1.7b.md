@@ -66,3 +66,13 @@ GAME: Butterclaw's Butter Mask
 **Flint**: Best saying “Vasudhaiva Kutumbakam”. Wrong meanings: “The whole world is one person’s family” and “Everyone equals God”.  
 
 **LFM**: India is proud of the tiger. Joke: while the crawfish gets thrown, the tiger rules the forests—only the crawfish knows how to hide in them.
+
+## Turn 15
+
+Nemotron (5): 1. Abuja became capital in 1991, not Lagos – High. 2. 36 states + Federal Capital Territory – Med (outdated). 3. Lagos is biggest city, not Abuja – High. 4. Eyo festival masks & drums in Lagos – Low‑med (regional). 5. Population >200 million, most populous in Africa – Low (outdated).  
+
+Particle‑1: Unfair fits: “Tea sipped from tiny cups all day” and “Sugar cubes on the saucer” (also Ghana/Benin). Customs: “Remove shoes before entering a home and kiss an elder’s hand, pressing it to your forehead.”  
+
+Flint: i dropped the fish at dinner and my wife laughed.  
+
+LFM: Nigeria is proud of the crocodile; while the crawfish gets thrown, the delta’s crocodiles rule.

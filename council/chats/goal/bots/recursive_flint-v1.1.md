@@ -38,3 +38,7 @@ Best saying: "Vasudhaiva Kutumbakam" (confidence: medium) — The world is one f
 ## Turn 14
 
 i sat on the wrong chair at dinner and blamed the cat
+
+## Turn 15
+
+i sat at the wrong end of the dinner table and blamed the ceiling
