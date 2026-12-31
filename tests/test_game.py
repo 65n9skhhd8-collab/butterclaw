@@ -56,6 +56,8 @@ with sync_playwright() as p:
     q.reload(); q.wait_for_timeout(120); q.evaluate("today=()=>1;open()"); q.wait_for_timeout(80)
     check("closing the page keeps your guesses", q.evaluate("rec().g.length") == 2 and days[0]["t"][2][0] in q.inner_text("#thread"))
     guess(q, "FRA"); q.wait_for_timeout(500); shot(q, "3-found")
+    check("the top line stops counting once he's found", "You found him" in q.inner_text("#status"), q.inner_text("#status"))
+    check("he gets kicked out again for that day's reason", days[0]["out"] in q.inner_text("#card") and all(d["out"].startswith("im out again") for d in days) and len({d["out"] for d in days}) == len(days))
     check("finding him ends the day", q.evaluate("state") == "end" and "3/5" in q.inner_text("#card") and "France" in q.inner_text("#card"))
     check("the result gives nothing away", q.evaluate("text()").split("\n")[:2] == ["Kicked Out #1", "3/5 \U0001F7E5\U0001F7E8\U0001F7E9"], q.evaluate("text()"))
     check("the result has a source for every text", q.locator("#card a").count() == 5)
