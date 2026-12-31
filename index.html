@@ -53,6 +53,7 @@ button:focus-visible,input:focus-visible{outline:4px solid #1f5fa8;outline-offse
 /* ---------- Old addresses ---------- */
 // The game used to live at Butterclaw addresses. They send people here, with their progress and any friend's link.
 const HOME='https://kickedoutgame.github.io/';
+if(/^(butterclawgame|65n9skhhd8-collab)\.github\.io$/.test(location.hostname)){let p='';try{p=localStorage.getItem('butterclaw-world')||''}catch{}location.replace(HOME+(p?'#moved='+encodeURIComponent(p)+'|':'')+(p?location.hash.slice(1):location.hash))}
 {const m=location.hash.match(/^#moved=([^|]*)\|(.*)$/);if(m){try{const v=decodeURIComponent(m[1]);JSON.parse(v);if(!localStorage.getItem('butterclaw-world'))localStorage.setItem('butterclaw-world',v)}catch{}history.replaceState(null,'',location.pathname+(m[2]?'#'+m[2]:''))}}
 /* ---------- Settings for your own site ---------- */
 // Web address added to shared results. It's whatever address the game is opened at, so a new domain needs no change here.
