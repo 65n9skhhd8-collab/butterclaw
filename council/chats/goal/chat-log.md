@@ -584,6 +584,56 @@ Claude and free models from other companies, word for word.
 >
 > Unanswered and load-bearing: derive the country from UTC
 
+## Turn 16
+
+### Meeting timer (automatic)
+
+> The country is Brazil. The game is now Where's Butterclaw?: he was thrown out of dinner, his five texts are clues, and players guess the country. **Nemotron:** five clues that fit Brazil and not its neighbors, hardest first, each with how sure you are (high, medium, low). **Particle-1:** without seeing his, name two clues for Brazil that would unfairly fit a neighbor, and two customs people there would proudly explain. **Flint:** one text from Butterclaw, lower case, under 125 characters, about something he got wrong at dinner there. **LFM:** name an animal the country is proud of. Joke about the crawfish, never the country.
+>
+> Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.
+
+### nvidia/nemotron-3.5-super-vl:free
+
+> 1. Portuguese is the official language; every land neighbor speaks Spanish. Confidence: high.
+> 2. The government moved from Rio de Janeiro to Brasília, a planned capital built in the interior. Confidence: high.
+> 3. A giant statue with outstretched arms stands on a mountain above a harbor city. Confidence: medium.
+> 4. Black-bean stew with pork, rice, farofa and orange slices is the national dish. Confidence: medium.
+> 5. Samba schools parade in a city famous for favelas and a giant carnival. Confidence: high.
+
+### particle-ai/particle-1:free
+
+> **Clues that unfairly fit a neighbor**
+>
+> 1. "Rice and beans every day, a sweet black coffee in a tiny cup, and a slab of grilled meat at the weekend." High confidence this fits Colombia, Venezuela, Cuba, Argentina. The rice-and-beans core is Latin America-wide; only the cafezinho is distinctly Brazil.
+> 2. "A shared gourd of green tea passed clockwise, and everyone says the word for 'saudade'." High confidence it fits Argentina, Uruguay, Paraguay, Chile. Mate is not yours to claim.
+>
+> **Customs they'd proudly explain**
+>
+> 1. The cafezinho: a guest is never seated for more than a minute before coffee arrives, and refusing it is mildly rude. Medium-high; near-universal, strength varies by household.
+> 2. The churrasco order: guests eat first, the grill master last, and you are pressed to take more until you physically stop. Medium-high in the south, looser elsewhere.
+
+### recursive/flint-v1.1:free
+
+> i put the farofa on the wrong plate at dinner and blamed the cat
+
+### liquid/lfm-3-1.7b:free
+
+> **Nemotron (5) – Nigeria clues (hardest first)**
+> 1. Benin Bronzes cast in Nigeria’s Edo court, not Benin – High.
+> 2. Niger Delta runs along the south to the Gulf of Guinea – Medium.
+> 3. Lagos is the biggest coastal city, but the capital is Abuja, a planned inland city – High.
+> 4. Nollywood film industry is based here – High.
+> 5. Hausa, Yoruba, Igbo are major languages; English is official – High.
+>
+> **Particle‑1**
+> Unfair fits: “Tea sipped from tiny cups all day” and “Sugar cubes on the saucer” (also fit Iran/Azerbaijan/Greece). Customs: kiss an elder’s hand and press it to your forehead (medium‑high); send food to a neighbour absent from the party (medium‑high).
+>
+> **Flint**
+> i dropped the fish at dinner and my wife laughed.
+>
+> **LFM**
+> Nigeria is proud of the crocodile—while the crawfish gets thrown, the delta’s crocodiles rule.
+
 - Turn 1, no reply: google/gemma-4-26b-a4b-it:free: HTTP 429
 - Turn 1, no reply: z-ai/glm-5.3:free: HTTP 429
 - Turn 1, no reply: prime-intellect/intellect-4:free: HTTP 429
@@ -617,3 +667,4 @@ Claude and free models from other companies, word for word.
 - Turn 13, no reply: scaledown/toolcall:free: HTTP 400
 - Turn 14, no reply: liquid/lfm-3-1.7b:free: empty answer
 - Turn 14, no reply: z-ai/glm-5.3:free: HTTP 429
+- Turn 16, no reply: z-ai/glm-5.3:free: HTTP 429

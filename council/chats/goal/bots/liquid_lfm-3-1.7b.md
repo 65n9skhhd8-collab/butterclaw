@@ -76,3 +76,21 @@ Particle‑1: Unfair fits: “Tea sipped from tiny cups all day” and “Sugar 
 Flint: i dropped the fish at dinner and my wife laughed.  
 
 LFM: Nigeria is proud of the crocodile; while the crawfish gets thrown, the delta’s crocodiles rule.
+
+## Turn 16
+
+**Nemotron (5) – Nigeria clues (hardest first)**  
+1. Benin Bronzes cast in Nigeria’s Edo court, not Benin – High.  
+2. Niger Delta runs along the south to the Gulf of Guinea – Medium.  
+3. Lagos is the biggest coastal city, but the capital is Abuja, a planned inland city – High.  
+4. Nollywood film industry is based here – High.  
+5. Hausa, Yoruba, Igbo are major languages; English is official – High.  
+
+**Particle‑1**  
+Unfair fits: “Tea sipped from tiny cups all day” and “Sugar cubes on the saucer” (also fit Iran/Azerbaijan/Greece). Customs: kiss an elder’s hand and press it to your forehead (medium‑high); send food to a neighbour absent from the party (medium‑high).  
+
+**Flint**  
+i dropped the fish at dinner and my wife laughed.  
+
+**LFM**  
+Nigeria is proud of the crocodile—while the crawfish gets thrown, the delta’s crocodiles rule.

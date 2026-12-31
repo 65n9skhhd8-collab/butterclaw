@@ -122,3 +122,15 @@ Avoid: "Africa's biggest film industry" (fair but too easy), the evil eye, and a
 
 1. The youngest kneels, squats, or bows to greet an elder and gets a blessing back. Medium-high; differs by ethnic group, so phrase it loosely.
 2. Sending a plate of food to a neighbour who wasn't at the party. Medium-high; widespread, household-dependent.
+
+## Turn 16
+
+**Clues that unfairly fit a neighbor**
+
+1. "Rice and beans every day, a sweet black coffee in a tiny cup, and a slab of grilled meat at the weekend." High confidence this fits Colombia, Venezuela, Cuba, Argentina. The rice-and-beans core is Latin America-wide; only the cafezinho is distinctly Brazil.
+2. "A shared gourd of green tea passed clockwise, and everyone says the word for 'saudade'." High confidence it fits Argentina, Uruguay, Paraguay, Chile. Mate is not yours to claim.
+
+**Customs they'd proudly explain**
+
+1. The cafezinho: a guest is never seated for more than a minute before coffee arrives, and refusing it is mildly rude. Medium-high; near-universal, strength varies by household.
+2. The churrasco order: guests eat first, the grill master last, and you are pressed to take more until you physically stop. Medium-high in the south, looser elsewhere.

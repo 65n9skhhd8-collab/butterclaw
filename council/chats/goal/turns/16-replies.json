@@ -1,0 +1,24 @@
+{
+ "at": "2026-12-31 11:08 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "1. Portuguese is the official language; every land neighbor speaks Spanish. Confidence: high.  \n2. The government moved from Rio de Janeiro to Brasília, a planned capital built in the interior. Confidence: high.  \n3. A giant statue with outstretched arms stands on a mountain above a harbor city. Confidence: medium.  \n4. Black-bean stew with pork, rice, farofa and orange slices is the national dish. Confidence: medium.  \n5. Samba schools parade in a city famous for favelas and a giant carnival. Confidence: high."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "**Clues that unfairly fit a neighbor**\n\n1. \"Rice and beans every day, a sweet black coffee in a tiny cup, and a slab of grilled meat at the weekend.\" High confidence this fits Colombia, Venezuela, Cuba, Argentina. The rice-and-beans core is Latin America-wide; only the cafezinho is distinctly Brazil.\n2. \"A shared gourd of green tea passed clockwise, and everyone says the word for 'saudade'.\" High confidence it fits Argentina, Uruguay, Paraguay, Chile. Mate is not yours to claim.\n\n**Customs they'd proudly explain**\n\n1. The cafezinho: a guest is never seated for more than a minute before coffee arrives, and refusing it is mildly rude. Medium-high; near-universal, strength varies by household.\n2. The churrasco order: guests eat first, the grill master last, and you are pressed to take more until you physically stop. Medium-high in the south, looser elsewhere."
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "i put the farofa on the wrong plate at dinner and blamed the cat"
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "text": "**Nemotron (5) – Nigeria clues (hardest first)**  \n1. Benin Bronzes cast in Nigeria’s Edo court, not Benin – High.  \n2. Niger Delta runs along the south to the Gulf of Guinea – Medium.  \n3. Lagos is the biggest coastal city, but the capital is Abuja, a planned inland city – High.  \n4. Nollywood film industry is based here – High.  \n5. Hausa, Yoruba, Igbo are major languages; English is official – High.  \n\n**Particle‑1**  \nUnfair fits: “Tea sipped from tiny cups all day” and “Sugar cubes on the saucer” (also fit Iran/Azerbaijan/Greece). Customs: kiss an elder’s hand and press it to your forehead (medium‑high); send food to a neighbour absent from the party (medium‑high).  \n\n**Flint**  \ni dropped the fish at dinner and my wife laughed.  \n\n**LFM**  \nNigeria is proud of the crocodile—while the crawfish gets thrown, the delta’s crocodiles rule."
+  }
+ ],
+ "missed": [
+  "z-ai/glm-5.3:free: HTTP 429"
+ ]
+}

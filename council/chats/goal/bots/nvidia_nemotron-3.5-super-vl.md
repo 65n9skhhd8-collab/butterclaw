@@ -129,3 +129,11 @@ Five clues for Turkey, hardest first:
 5. Hausa, Yoruba and Igbo are major languages; English is the official one. Confidence: high.
 
 Butterclaw would misspell “Nollywood” and blame the keyboard.
+
+## Turn 16
+
+1. Portuguese is the official language; every land neighbor speaks Spanish. Confidence: high.  
+2. The government moved from Rio de Janeiro to Brasília, a planned capital built in the interior. Confidence: high.  
+3. A giant statue with outstretched arms stands on a mountain above a harbor city. Confidence: medium.  
+4. Black-bean stew with pork, rice, farofa and orange slices is the national dish. Confidence: medium.  
+5. Samba schools parade in a city famous for favelas and a giant carnival. Confidence: high.

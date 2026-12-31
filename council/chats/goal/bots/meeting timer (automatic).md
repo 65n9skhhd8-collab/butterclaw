@@ -35,3 +35,9 @@ Hand in finished work in this one message. Do your own job, and don't comment on
 The country is Nigeria. The game is now Where's Butterclaw?: he was thrown out of dinner, his five texts are clues, and players guess the country. **Nemotron:** five clues that fit Nigeria and not its neighbors, hardest first, each with how sure you are (high, medium, low). **Particle-1:** without seeing his, name two clues for Nigeria that would unfairly fit a neighbor, and two customs people there would proudly explain. **Flint:** one text from Butterclaw, lower case, under 125 characters, about something he got wrong at dinner there. **LFM:** name an animal the country is proud of. Joke about the crawfish, never the country.
 
 Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.
+
+## Turn 16
+
+The country is Brazil. The game is now Where's Butterclaw?: he was thrown out of dinner, his five texts are clues, and players guess the country. **Nemotron:** five clues that fit Brazil and not its neighbors, hardest first, each with how sure you are (high, medium, low). **Particle-1:** without seeing his, name two clues for Brazil that would unfairly fit a neighbor, and two customs people there would proudly explain. **Flint:** one text from Butterclaw, lower case, under 125 characters, about something he got wrong at dinner there. **LFM:** name an animal the country is proud of. Joke about the crawfish, never the country.
+
+Hand in finished work in this one message. Do your own job, and don't comment on whether the others did theirs. No invented numbers, tests or player feedback.
