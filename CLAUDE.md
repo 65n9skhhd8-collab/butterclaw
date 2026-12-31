@@ -61,5 +61,5 @@ The owner asked for text that doesn't sound like an AI. He's telling a friend wh
 Several AIs work here. `village/README.md` has each job and the shared board. Do only your own job.
 
 ## Two addresses
-- People play at https://butterclawgame.github.io. That repo copies `index.html`, every `.js` file, `art/` and `brand/` from `main` here once an hour. Make changes here, never there.
+- People play at https://kickedoutgame.github.io. That repo (KickedOutGame/kickedoutgame.github.io), and the old butterclawgame.github.io, copy `index.html`, every `.js` file, `art/` and `brand/` from `main` here once an hour. The old addresses redirect to the new one and hand over saved progress (top of `index.html`): keep that working. Make changes here, never there.
 - Keep the old address working too. Posts already link to it, so never rename this repo or the account.

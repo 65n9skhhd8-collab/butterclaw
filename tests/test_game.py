@@ -80,6 +80,11 @@ with sync_playwright() as p:
     # Old saves
     q = page(saved='{"days":{"1":{"s":[20,10,0,7,3]}},"got":{"JPN":1},"mute":1}')
     check("progress from the old quiz still loads", q.evaluate("save.days[1].s.length===5&&save.got.JPN===1&&save.mute===1&&state==='find'"))
+    # The move from the old address
+    import urllib.parse
+    q = page(hash="#moved=" + urllib.parse.quote('{"days":{},"got":{},"t":{"1":{"g":["JPN"],"k":[5000]}}}') + f"|f1-{code}-1")
+    check("progress and a friend's link survive the move", q.evaluate("rec().g[0]==='JPN'&&!!friend&&!location.hash.includes('moved')"))
+    q = page(hash="#moved=%7Bbroken|"); check("a broken move link still opens the game", q.evaluate("state==='find'"))
     # Missed days
     q = page(day=3); guess(q, "JPN"); q.wait_for_timeout(500); check("a missed day can be played", q.locator("#old").is_visible()); q.click("#old"); q.wait_for_timeout(100)
     check("a missed day opens that day", q.evaluate("DAY") == 2); guess(q, "ITA"); q.wait_for_timeout(500); check("a late find doesn't join the streak", q.evaluate("save.t[2].late") == 1 and q.evaluate("streak()") == 1)

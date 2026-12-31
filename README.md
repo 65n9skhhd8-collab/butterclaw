@@ -2,7 +2,7 @@
 
 A free daily game. Your friend got kicked out of dinner and doesn't know what country he's in. His texts are the clues, and you get five guesses to find him.
 
-Play: https://butterclawgame.github.io (the copy at https://65n9skhhd8-collab.github.io/butterclaw/ stays up for old links)
+Play: https://kickedoutgame.github.io (the old Butterclaw addresses send people there)
 
 - `index.html`: the game. No build step.
 - `texts.js`: each day's country, his five texts and where each fact comes from. Add new days at the end.
