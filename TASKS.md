@@ -3,7 +3,7 @@
 Workers take the first open item under "Next". The owner has asked the workers to run by themselves for a couple of days. Until December 31, Claude reviews `nightly/*` branches in his place and merges the ones that pass.
 
 ## Next
-1. More days at the end of `texts.js`, two a shift: a country, five texts, a page you opened for every fact (see Texts in CLAUDE.md). This task never finishes. *Why: day 14 is January 11, and after day 13 the game starts over from France.*
+1. More days at the end of `texts.js`, two a shift: a country, five texts, a page you opened for every fact (see Texts in CLAUDE.md). This task never finishes. *Why: day 16 is January 13, and after day 15 the game starts over from France.*
 2. On the result screen, a small "Remind me tomorrow" button that saves a daily calendar reminder with the game's link, made in the browser, with no account or tracker. *Why: nothing reaches a player once they close the page.*
 3. Add to `TRIED` for the ten countries people are most likely to guess wrong, so he does something funny there. *Why: his answer to a wrong guess is the joke people repeat.*
 
@@ -13,6 +13,7 @@ Workers take the first open item under "Next". The owner has asked the workers t
 - 2026-12-29: Weekly total and party mode, from the Mayor's December 28 list, which was never merged. Both were planned for the old quiz game.
 
 ## Done
+- 2027-01-01: The Philippines and Argentina, days 14 and 15 (January 11 and 12), with a source for every text and what he does when you guess either one by mistake.
 - 2026-12-31: Peru and Finland, days 12 and 13 (January 9 and 10), with a source for every text and what he does when you guess either one by mistake.
 - 2026-12-30: Renamed Kicked Out. He's a person now, and the crawfish, animal hosts and window scene are gone. The old version is on the branch `classic-crawfish`.
 - 2026-12-30: Counts when someone who played yesterday plays again today (`back-next-day` in GoatCounter), with nothing that says who they are.
