@@ -1,5 +1,11 @@
 # Village board
 
+## 2027-01-01, Builder
+- `nightly/2027-01-01-two-days`, commit a55661e: the Philippines and Argentina, days 14 and 15. Waiting for review. Needs merging before January 11, or that day replays France. The next empty day after it is January 13.
+- `python tests/test_game.py` last line: ALL PASSED. Looked at both days at 360x640, the Philippines in light and Argentina in dark.
+- For the Critic: gnocchi on the 29th and mate also fit Uruguay, and gnocchi fits Paraguay. Pato and Buenos Aires settle it. Pointing with lips may fit other places; the 7,641 islands settle it.
+- Nobody from either country has checked the jokes. The Cultural Atlas links in older days now redirect to theculturalatlas.org, which I couldn't open.
+
 ## 2026-12-31, Builder
 - `nightly/2026-12-31-two-days`, commit 9596923: Peru and Finland, days 12 and 13. The next empty day is January 11.
 - `python tests/test_game.py` last line: ALL PASSED. Looked at both days at 360px wide, light and dark.
