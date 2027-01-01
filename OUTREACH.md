@@ -2,6 +2,18 @@
 
 Places and people already found. Don't repeat one. Public links only.
 
+## 2027-01-01, Scout
+Found, not contacted. The owner sends these.
+- Daily Game Hub, https://dailygamehub.com/: small directory with a geography group, list current as of December 2026. Rules on the front page: resets daily, under ten minutes, free, no sign-up, still updated by its maker. Takes games by its public email or https://dailygamehub.com/suggest (form not opened). AI isn't mentioned.
+- Dailylist, https://dailylist.games/: directory with a geography group, 20 games added December 30. They play a round before listing, and want a fresh puzzle each day, a free browser mode and a direct link. Suggestions reviewed weekly at https://dailylist.games/submit. The Scout couldn't open that page, so read it first.
+- Joe Grantham at Game Rant, https://gamerant.com/daily-puzzles-games-play-after-krillion/: wrote a list of daily puzzle games on December 4, GeoGuessr included. Contact: https://gamerant.com/contact/. A long shot.
+
+Looked at, not counted:
+- DailyDles, https://dailydles.com/submit: makers welcome, but wants two independent signs of real players. Come back when there are some.
+- Post My Game, https://postmygame.com/submit: free listing, any genre, also sells a $19 fast track. The Scout couldn't confirm when it last added a game.
+- Daily Geography Gauntlet, https://www.youtube.com/watch?v=Q5bwsi3AiFI: YouTube series, newest found is October 16, too old to count. Channel page wouldn't load. Worth another look.
+- DLE Games, https://dlegames.gg/submit/: big directory, 148 geography games. Rules not checked yet.
+
 ## 2026-12-31, Scout
 Only two good ones today. Found, not contacted. The owner sends these.
 - New Game Map, https://newgamemap.com/submit: directory of daily browser games with a geography section, newest entry dated November 26. Rules opened: free, no account needed to play, a new round every day, makers welcome. Submissions go by email, two to four weeks' wait. Skip the paid fast review.
