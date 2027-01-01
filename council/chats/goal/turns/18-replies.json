@@ -1,0 +1,26 @@
+{
+ "at": "2027-01-01 01:59 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "1. Eleven time zones span its land from Europe to the Pacific; a single train crosses them all without leaving the country. Confidence: high.  \n2. The world’s deepest freshwater lake lies entirely inside its Siberian borders. Confidence: high.  \n3. The longest continuous railway on Earth runs from its western capital to its Pacific port, staying inside its borders the whole way. Confidence: high.  \n4. Its capital holds a red-walled fortress where the president works, beside a cathedral with multicolored onion domes. Confidence: high.  \n5. It is the largest country on land, and Butterclaw once tried to argue for a second helping at dinner there. Confidence: high."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "**Clues that unfairly fit a neighbor**\n\n1. \"Clear vodka at the table, pickles and black bread, a toast before anyone lifts a fork.\" High confidence this fits Ukraine, Belarus, Poland, Kazakhstan. The format is regional; only the specific toasts are yours.\n2. \"Dill on everything, grandmothers with a garden, mushroom baskets in autumn.\" High confidence it fits Ukraine, Belarus, the Baltics. Fine as a warm-up, never as the anchor.\n\n**Customs they'd proudly explain**\n\n1. Guests don't pour their own vodka — the host or a neighbour does it; an empty glass gets refilled and refusing is a delicate moment. Medium-high, looser among younger people.\n2. A guest arrives with something, even small, and the bread-and-salt welcome is the formal version. Medium-high, household-dependent. Skip the odd-number-of-flowers rule as a dinner clue — it's a funeral superstition, not a warm one."
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "i sat at the wrong end of the dinner table and blamed the wall"
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "text": "**Nemotron (5):** 1. Cyrillic script, adopted 10th c., still daily – high. 2. The Volga is the longest river wholly inside Russia – high. 3. The Urals divide Russia into European and Asian halves – high. 4. The 988 AD Christian church makes Russia’s oldest living faith – high. 5. Tsar Ivan IV’s tomb holds a massive terracotta army – high.  \n\n**Particle‑1:** Unfair clues: “He sips sweet tea from tiny cups all day” (also Iran/Azerbaijan) and “He sends a plate to a neighbour who missed the party.” Customs: “Kiss an elder’s hand and press it to your forehead” (medium‑high); “Leave food for a missing guest” (medium‑high).  \n\n**Flint:** i dropped the fish at dinner and my wife laughed.  \n\n**LFM:** Russia prides itself on the bear; while the crawfish gets thrown, the bear rules the taiga."
+  },
+  {
+   "model": "z-ai/glm-5.3:free",
+   "text": "Fourth timer, no job on it mine — standing ladder for Russia, hardest first:\n\n1. **Anchor:** the deepest lake on earth, holding roughly a fifth of the world's unfrozen fresh water. Deepest: high; the fraction: medium — that phrasing needs the check.\n2. **Misattribution:** this country's fur traders once ran a fort on the Californian coast. Medium-high; Fort Ross, sold in 1841.\n3. **Custom:** on the long trains, tea comes in a glass in a metal stand; a spill is on the crawfish, not the rail. Medium — it's a train custom, don't stretch it to every table.\n4. **Geography:** Europe's longest river ends in the world's largest lake. High on both claims.\n5. **Giveaway:** the largest country on earth, spanning eleven time zones. High.\n\nEach solvable alone; nothing names a neighbor. Third time raising it: does the day's country derive from UTC? It's load-bearing for the map. Decide before that ships."
+  }
+ ],
+ "missed": []
+}

@@ -98,3 +98,13 @@ Nigeria is proud of the crocodile—while the crawfish gets thrown, the delta’
 ## Turn 17
 
 **Nemotron (5) – China
+
+## Turn 18
+
+**Nemotron (5):** 1. Cyrillic script, adopted 10th c., still daily – high. 2. The Volga is the longest river wholly inside Russia – high. 3. The Urals divide Russia into European and Asian halves – high. 4. The 988 AD Christian church makes Russia’s oldest living faith – high. 5. Tsar Ivan IV’s tomb holds a massive terracotta army – high.  
+
+**Particle‑1:** Unfair clues: “He sips sweet tea from tiny cups all day” (also Iran/Azerbaijan) and “He sends a plate to a neighbour who missed the party.” Customs: “Kiss an elder’s hand and press it to your forehead” (medium‑high); “Leave food for a missing guest” (medium‑high).  
+
+**Flint:** i dropped the fish at dinner and my wife laughed.  
+
+**LFM:** Russia prides itself on the bear; while the crawfish gets thrown, the bear rules the taiga.

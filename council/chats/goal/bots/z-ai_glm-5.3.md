@@ -33,3 +33,15 @@ Third timer, no job on it mine — standing ladder for China, hardest first:
 5. **Giveaway:** a first emperor buried with a full terracotta army. High. (Panda left to the animal job.)
 
 Each solvable alone; nothing names a neighbor. Still open and load-bearing from last time: whether the day's country derives from UTC. Decide before the map ships.
+
+## Turn 18
+
+Fourth timer, no job on it mine — standing ladder for Russia, hardest first:
+
+1. **Anchor:** the deepest lake on earth, holding roughly a fifth of the world's unfrozen fresh water. Deepest: high; the fraction: medium — that phrasing needs the check.
+2. **Misattribution:** this country's fur traders once ran a fort on the Californian coast. Medium-high; Fort Ross, sold in 1841.
+3. **Custom:** on the long trains, tea comes in a glass in a metal stand; a spill is on the crawfish, not the rail. Medium — it's a train custom, don't stretch it to every table.
+4. **Geography:** Europe's longest river ends in the world's largest lake. High on both claims.
+5. **Giveaway:** the largest country on earth, spanning eleven time zones. High.
+
+Each solvable alone; nothing names a neighbor. Third time raising it: does the day's country derive from UTC? It's load-bearing for the map. Decide before that ships.

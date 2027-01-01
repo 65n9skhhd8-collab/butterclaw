@@ -146,3 +146,15 @@ Avoid: "Africa's biggest film industry" (fair but too easy), the evil eye, and a
 
 1. Tea order: pour for elders and guests before yourself, keep refilling others' cups, and thank the pourer with two tapped fingers. Medium-high; the finger tap is strongest in the south.
 2. Banquet seating and toasting: elders sit first, the host toasts, and younger people go round refilling cups. Medium-high; varies by region and family.
+
+## Turn 18
+
+**Clues that unfairly fit a neighbor**
+
+1. "Clear vodka at the table, pickles and black bread, a toast before anyone lifts a fork." High confidence this fits Ukraine, Belarus, Poland, Kazakhstan. The format is regional; only the specific toasts are yours.
+2. "Dill on everything, grandmothers with a garden, mushroom baskets in autumn." High confidence it fits Ukraine, Belarus, the Baltics. Fine as a warm-up, never as the anchor.
+
+**Customs they'd proudly explain**
+
+1. Guests don't pour their own vodka — the host or a neighbour does it; an empty glass gets refilled and refusing is a delicate moment. Medium-high, looser among younger people.
+2. A guest arrives with something, even small, and the bread-and-salt welcome is the formal version. Medium-high, household-dependent. Skip the odd-number-of-flowers rule as a dinner clue — it's a funeral superstition, not a warm one.

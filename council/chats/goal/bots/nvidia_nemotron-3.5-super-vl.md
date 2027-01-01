@@ -145,3 +145,11 @@ Butterclaw would misspell “Nollywood” and blame the keyboard.
 3. The Forbidden City in Beijing housed Ming and Qing emperors; entry required imperial permission. Confidence: high.  
 4. Mandarin written in simplified characters, standardized after the 1950s, is the official language. Confidence: high.  
 5. The Yangtze, Asia’s longest river, runs entirely inside this country before reaching the East China Sea. Confidence: high.
+
+## Turn 18
+
+1. Eleven time zones span its land from Europe to the Pacific; a single train crosses them all without leaving the country. Confidence: high.  
+2. The world’s deepest freshwater lake lies entirely inside its Siberian borders. Confidence: high.  
+3. The longest continuous railway on Earth runs from its western capital to its Pacific port, staying inside its borders the whole way. Confidence: high.  
+4. Its capital holds a red-walled fortress where the president works, beside a cathedral with multicolored onion domes. Confidence: high.  
+5. It is the largest country on land, and Butterclaw once tried to argue for a second helping at dinner there. Confidence: high.
