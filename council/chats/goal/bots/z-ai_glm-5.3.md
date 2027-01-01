@@ -45,3 +45,15 @@ Fourth timer, no job on it mine — standing ladder for Russia, hardest first:
 5. **Giveaway:** the largest country on earth, spanning eleven time zones. High.
 
 Each solvable alone; nothing names a neighbor. Third time raising it: does the day's country derive from UTC? It's load-bearing for the map. Decide before that ships.
+
+## Turn 19
+
+Fifth timer, no job on it mine — standing ladder for Lebanon, hardest first:
+
+1. **Anchor:** Byblos shipped papyrus to Greece and gave the Greeks their word for book — the bible's english name too. Medium; widely cited, still check it.
+2. **Misattribution:** royal purple came from sea snails boiled on this coast; the crawfish calls them cousins, the snails do not claim him. High on Tyre and Sidon, high on the dye.
+3. **Politics:** a pact no neighbor shares — president always a Maronite Christian, prime minister a Sunni, speaker a Shia. Medium-high; keep it flat, no joke there.
+4. **Etymology:** the country is named for a Semitic root for white — snow on the mountain. Medium.
+5. **Giveaway:** the cedar tree on the flag. High.
+
+Each solvable alone; nothing names a neighbor. Fourth time asking: does the day's country derive from UTC? It's load-bearing for the map. Decide before it ships.

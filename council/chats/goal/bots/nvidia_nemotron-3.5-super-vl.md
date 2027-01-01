@@ -153,3 +153,11 @@ Butterclaw would misspell “Nollywood” and blame the keyboard.
 3. The longest continuous railway on Earth runs from its western capital to its Pacific port, staying inside its borders the whole way. Confidence: high.  
 4. Its capital holds a red-walled fortress where the president works, beside a cathedral with multicolored onion domes. Confidence: high.  
 5. It is the largest country on land, and Butterclaw once tried to argue for a second helping at dinner there. Confidence: high.
+
+## Turn 19
+
+1. Its flag is the only one in the region centered on a green cedar tree. Confidence: high.  
+2. It is the only Arab state in the Levant with no desert inside its borders. Confidence: high.  
+3. It takes its name from a mountain range whose peaks stay snowcapped into spring. Confidence: medium.  
+4. Its capital was nicknamed the Paris of the Middle East before the civil war. Confidence: medium.  
+5. Byblos, an ancient port on its coast, gave its name to papyrus and thus to the Bible. Confidence: medium.
