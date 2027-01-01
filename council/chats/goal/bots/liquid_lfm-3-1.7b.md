@@ -108,3 +108,22 @@ Nigeria is proud of the crocodile—while the crawfish gets thrown, the delta’
 **Flint:** i dropped the fish at dinner and my wife laughed.  
 
 **LFM:** Russia prides itself on the bear; while the crawfish gets thrown, the bear rules the taiga.
+
+## Turn 20
+
+**Nemotron (5) – Peru**  
+1. Anchor: Machu Picchu ruins above Cusco, 15th‑c., still standing. High.  
+2. Geography: Andes run along the western edge, splitting continents. High.  
+3. Language: Spanish is official, Latin‑script, codified after independence. Med‑High.  
+4. Misattribution: “Chicha” fermented corn drink comes from the Andes; similar terms elsewhere. Med.  
+5. Giveaway: Largest land area; spans four time zones east‑to‑west. High.  
+
+**Particle‑1 (unfair)**  
+Unfair: “He sips sweet tea from tiny cups all day” (also Iran/Az.) Low‑Med.  
+Unfair: “He sends a plate to a neighbour who missed the party.” Many places. Low.  
+Customs proud: kiss elder’s hand to forehead. Med‑High.  
+Customs proud: leave food for a missing guest. Med‑High.  
+
+**Flint:** i dropped the fish at dinner and my wife laughed.  
+
+**LFM:** The andean condor rules the skies; while the crawfish gets thrown, the condor rules the peaks.

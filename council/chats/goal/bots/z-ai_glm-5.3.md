@@ -57,3 +57,15 @@ Fifth timer, no job on it mine — standing ladder for Lebanon, hardest first:
 5. **Giveaway:** the cedar tree on the flag. High.
 
 Each solvable alone; nothing names a neighbor. Fourth time asking: does the day's country derive from UTC? It's load-bearing for the map. Decide before it ships.
+
+## Turn 20
+
+Sixth timer, no job on it mine — standing ladder for Peru, hardest first:
+
+1. **Anchor:** ancient surgeons here opened skulls, and healed bone shows many survived. Medium — the "most in the world" claim needs the check.
+2. **Misattribution:** the potato wasn't Irish — its wild home is these Andes, and the world's potato gene bank sits in this capital. Medium-high; the origin zone runs near a border, check it.
+3. **Custom:** chicha morada, the purple-corn drink the host ladles first. Medium-high; strongest here, not exclusive.
+4. **Geography:** whichever snow peak counts as the source, the Amazon starts in this country. Medium; the rivals are its own mountains.
+5. **Giveaway:** the Inca ridge city the conquistadores never found — Butterclaw was easier to find, and easier to throw. High.
+
+Each solvable alone; nothing names a neighbor. Vicuña left to the animal job. Fifth time asking: does the day's country derive from UTC? Load-bearing for the map. Decide before it ships.

@@ -161,3 +161,11 @@ Butterclaw would misspell “Nollywood” and blame the keyboard.
 3. It takes its name from a mountain range whose peaks stay snowcapped into spring. Confidence: medium.  
 4. Its capital was nicknamed the Paris of the Middle East before the civil war. Confidence: medium.  
 5. Byblos, an ancient port on its coast, gave its name to papyrus and thus to the Bible. Confidence: medium.
+
+## Turn 20
+
+1. The highest tropical peak in the world, Huascarán, sits entirely inside this country’s Andes. Confidence: high.  
+2. Massive geoglyphs of animals and lines, visible only from above, are etched into this country’s Nazca Desert. Confidence: high.  
+3. An Inca citadel built without mortar crowns a ridge above the Urubamba River in this country’s Cusco region. Confidence: high.  
+4. A cold Pacific current named after this country flows north along its coast and keeps its desert dry. Confidence: high.  
+5. A town on this country’s shore of Lake Titicaca still builds floating reed islands on the lake’s highest navigable waters. Confidence: high.

@@ -170,3 +170,17 @@ Avoid: "Africa's biggest film industry" (fair but too easy), the evil eye, and a
 
 1. Arak: you pour the spirit, then the water, and the glass goes milky — the host does it, and a guest pouring their own is a small scandal. Medium-high; strongest at older tables.
 2. Mezze has no main course — plates keep arriving until the host stops, and stopping early is read as not liking the food. Medium; Levant-wide, so it's a soft clue.
+
+## Turn 20
+
+**Clues that unfairly fit a neighbor**
+
+1. "Ceviche, pisco, and corn-and-potato stews." High confidence this fits Ecuador, Chile and Bolivia just as well — ceviche and pisco are both contested ground; never the anchor.
+2. "Market stalls heaped with potato varieties, quinoa and highland herbs." High confidence this reads Bolivia and Ecuador equally, so it's a warm-up only.
+
+**Customs they'd proudly explain**
+
+1. Pachamanca: hot stones buried in a pit, meat and tubers layered over them, earth sealed back down; the first portion goes to the ground. Medium-high; a feast custom, regional, not everyday.
+2. The pisco round: one bottle, one small glass, poured first for an elder or a guest, then passed along. Medium; household-dependent and looser among younger people.
+
+Leave the ownership of pisco out as a clue — that's a fight, not a custom.
