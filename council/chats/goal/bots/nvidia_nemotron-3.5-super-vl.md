@@ -169,3 +169,11 @@ Butterclaw would misspell “Nollywood” and blame the keyboard.
 3. An Inca citadel built without mortar crowns a ridge above the Urubamba River in this country’s Cusco region. Confidence: high.  
 4. A cold Pacific current named after this country flows north along its coast and keeps its desert dry. Confidence: high.  
 5. A town on this country’s shore of Lake Titicaca still builds floating reed islands on the lake’s highest navigable waters. Confidence: high.
+
+## Turn 21
+
+1. The world’s largest known cave passage, Sơn Đoòng, is in its central mountains. Confidence: high.  
+2. Its official language uses a Latin alphabet with diacritics; its neighbors use other scripts. Confidence: high.  
+3. Ho Chi Minh’s preserved body lies in a mausoleum in its capital. Confidence: high.  
+4. Limestone karsts rise from the water in Hạ Long Bay. Confidence: high.  
+5. Butterclaw tried to eat with chopsticks at dinner there and got thrown out anyway. Confidence: high.

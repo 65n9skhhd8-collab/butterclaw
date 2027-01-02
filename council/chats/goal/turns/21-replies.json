@@ -1,0 +1,24 @@
+{
+ "at": "2027-01-02 02:06 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "1. The world’s largest known cave passage, Sơn Đoòng, is in its central mountains. Confidence: high.  \n2. Its official language uses a Latin alphabet with diacritics; its neighbors use other scripts. Confidence: high.  \n3. Ho Chi Minh’s preserved body lies in a mausoleum in its capital. Confidence: high.  \n4. Limestone karsts rise from the water in Hạ Long Bay. Confidence: high.  \n5. Butterclaw tried to eat with chopsticks at dinner there and got thrown out anyway. Confidence: high."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "**Clues that unfairly fit a neighbor**\n\n1. \"Fish sauce, rice noodles, a plate of fresh herbs and a bowl of broth for breakfast.\" High confidence this reads Laos, Cambodia and Thailand just as easily — never the anchor.\n2. \"Baguette sandwiches and strong coffee with sweet condensed milk.\" Medium-high; the baguette-and-coffee habit runs through Laos and Cambodia too. The coffee is the lean, not the clue.\n\n**Customs they'd proudly explain**\n\n1. The ancestor altar at home: incense and a portion of food set out for the grandparents before anyone eats. Medium-high; common across the region, so a soft clue.\n2. The shared table — dishes in the middle, and a host filling your bowl before you can refuse; refusing too firmly is a small insult. Medium-high; older households.\n3. \"Một, hai, ba, dzô\" — the toast before a round. Medium; it's a drinking custom, not a dinner one."
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "i got the table wrong at dinner in vietnam and blamed the crawfish"
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "text": "Vietnam – Where’s Butterclaw?\n\nNemotron (5):\n1. Vietnamese writes in Latin script, formalized after 1945 – high.  \n2. Hanoi rests on the Red River delta – high.  \n3. The Annamite Range marks the border with Laos – medium.  \n4. The Mekong River flows into the South China Sea – high.  \n5. Vietnam spans three time zones north‑to‑south – high.\n\nParticle‑1 unfair:  \n- “He sips sweet tea in tiny cups all day” (Iran/Az.) Low‑Med.  \n- “He sends a plate to a neighbour who missed the party.” Many places. Low.\n\nCustoms proud:  \n- Kiss an elder’s hand to your forehead – med‑high.  \n- Leave food for a missing guest – med‑high.\n\nFlint: i spilled rice noodles on my plate and laughed at the crawfish.\n\nLFM: The nation prides itself on the Mekong river dolphin; while the crawfish gets thrown, the dolphin swims the waters."
+  }
+ ],
+ "missed": [
+  "z-ai/glm-5.3:free: HTTP 429"
+ ]
+}

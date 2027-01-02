@@ -127,3 +127,26 @@ Customs proud: leave food for a missing guest. Med‑High.
 **Flint:** i dropped the fish at dinner and my wife laughed.  
 
 **LFM:** The andean condor rules the skies; while the crawfish gets thrown, the condor rules the peaks.
+
+## Turn 21
+
+Vietnam – Where’s Butterclaw?
+
+Nemotron (5):
+1. Vietnamese writes in Latin script, formalized after 1945 – high.  
+2. Hanoi rests on the Red River delta – high.  
+3. The Annamite Range marks the border with Laos – medium.  
+4. The Mekong River flows into the South China Sea – high.  
+5. Vietnam spans three time zones north‑to‑south – high.
+
+Particle‑1 unfair:  
+- “He sips sweet tea in tiny cups all day” (Iran/Az.) Low‑Med.  
+- “He sends a plate to a neighbour who missed the party.” Many places. Low.
+
+Customs proud:  
+- Kiss an elder’s hand to your forehead – med‑high.  
+- Leave food for a missing guest – med‑high.
+
+Flint: i spilled rice noodles on my plate and laughed at the crawfish.
+
+LFM: The nation prides itself on the Mekong river dolphin; while the crawfish gets thrown, the dolphin swims the waters.

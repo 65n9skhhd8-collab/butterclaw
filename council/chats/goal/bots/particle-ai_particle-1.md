@@ -184,3 +184,16 @@ Avoid: "Africa's biggest film industry" (fair but too easy), the evil eye, and a
 2. The pisco round: one bottle, one small glass, poured first for an elder or a guest, then passed along. Medium; household-dependent and looser among younger people.
 
 Leave the ownership of pisco out as a clue — that's a fight, not a custom.
+
+## Turn 21
+
+**Clues that unfairly fit a neighbor**
+
+1. "Fish sauce, rice noodles, a plate of fresh herbs and a bowl of broth for breakfast." High confidence this reads Laos, Cambodia and Thailand just as easily — never the anchor.
+2. "Baguette sandwiches and strong coffee with sweet condensed milk." Medium-high; the baguette-and-coffee habit runs through Laos and Cambodia too. The coffee is the lean, not the clue.
+
+**Customs they'd proudly explain**
+
+1. The ancestor altar at home: incense and a portion of food set out for the grandparents before anyone eats. Medium-high; common across the region, so a soft clue.
+2. The shared table — dishes in the middle, and a host filling your bowl before you can refuse; refusing too firmly is a small insult. Medium-high; older households.
+3. "Một, hai, ba, dzô" — the toast before a round. Medium; it's a drinking custom, not a dinner one.
