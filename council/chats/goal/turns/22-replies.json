@@ -1,0 +1,24 @@
+{
+ "at": "2027-01-02 10:32 UTC",
+ "replies": [
+  {
+   "model": "nvidia/nemotron-3.5-super-vl:free",
+   "text": "1. The Giza pyramid complex with the Great Sphinx is on its side of the Nile; Sudan has pyramids, not this pair. Confidence: high.  \n2. The Rosetta Stone was found near Rashid in its Nile Delta and unlocked hieroglyphs. Confidence: medium.  \n3. The Suez Canal runs inside its Sinai, linking the Mediterranean and Red Sea without leaving its borders. Confidence: high.  \n4. The Nile Delta fans into the Mediterranean entirely inside this country after flowing north through it. Confidence: high.  \n5. Butterclaw brought a sliding puzzle to dinner there and got thrown out anyway. Confidence: high."
+  },
+  {
+   "model": "particle-ai/particle-1:free",
+   "text": "**Clues that unfairly fit a neighbor**\n\n1. “Ful medames with flatbread and strong tea for breakfast.” High confidence this fits Sudan and the Levant just as easily — breakfast, never the anchor.\n2. “A slow muddy river lined with date palms and a lateen-rigged sailboat.” High confidence this reads Sudan too; the Nile is not the giveaway.\n\n**Customs they’d proudly explain**\n\n1. Tea or coffee arrives the moment you sit; refusing once is polite, refusing again is not, and the host will keep asking. High, urban and rural.\n2. The host keeps pressing more food; “khalas” is rarely taken literally, and an empty plate can invite another helping. Medium-high; strongest in family homes.\n\nKeep the pyramids and the Nile out of the custom clues — those are geography, not manners."
+  },
+  {
+   "model": "recursive/flint-v1.1:free",
+   "text": "i ate with my left hand at dinner in egypt and blamed the crawfish"
+  },
+  {
+   "model": "liquid/lfm-3-1.7b:free",
+   "text": "Nemotron (5) – Egypt  \n1. flag: green field, golden pharaoh crown atop sun disc & white crescent – high.  \n2. Great Pyramid of Giza, only 4th‑millennium BCE tomb – high.  \n3. hieroglyphic texts, Rosetta Stone decoded them – medium‑high.  \n4. Nile River, longest feeder of the land – high.  \n5. Coptic Orthodox majority, oldest Christian community – medium‑high.  \n\nParticle‑1 (unfair):  \n- “He shares hummus, pita, tabbouleh” – fits Levant – medium‑high.  \n- “Writes a card to a friend overseas” – anywhere – low.  \n\nCustoms proudly explained:  \n- kiss an elder’s forehead on greeting – med‑high.  \n- leave a piece of khobz for a missing guest – med‑high.  \n\nFlint: i spilled my koshari on the floor and laughed at the crawfish  \n\nLFM: the croc rules the Nile; while the crawfish gets thrown, the croc swims the waters."
+  }
+ ],
+ "missed": [
+  "z-ai/glm-5.3:free: HTTP 429"
+ ]
+}

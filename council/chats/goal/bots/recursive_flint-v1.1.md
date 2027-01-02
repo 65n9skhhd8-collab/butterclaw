@@ -66,3 +66,7 @@ i sat at the wrong end of the dinner table and blamed the crawfish
 ## Turn 21
 
 i got the table wrong at dinner in vietnam and blamed the crawfish
+
+## Turn 22
+
+i ate with my left hand at dinner in egypt and blamed the crawfish

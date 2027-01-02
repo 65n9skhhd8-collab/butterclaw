@@ -150,3 +150,24 @@ Customs proud:
 Flint: i spilled rice noodles on my plate and laughed at the crawfish.
 
 LFM: The nation prides itself on the Mekong river dolphin; while the crawfish gets thrown, the dolphin swims the waters.
+
+## Turn 22
+
+Nemotron (5) – Egypt  
+1. flag: green field, golden pharaoh crown atop sun disc & white crescent – high.  
+2. Great Pyramid of Giza, only 4th‑millennium BCE tomb – high.  
+3. hieroglyphic texts, Rosetta Stone decoded them – medium‑high.  
+4. Nile River, longest feeder of the land – high.  
+5. Coptic Orthodox majority, oldest Christian community – medium‑high.  
+
+Particle‑1 (unfair):  
+- “He shares hummus, pita, tabbouleh” – fits Levant – medium‑high.  
+- “Writes a card to a friend overseas” – anywhere – low.  
+
+Customs proudly explained:  
+- kiss an elder’s forehead on greeting – med‑high.  
+- leave a piece of khobz for a missing guest – med‑high.  
+
+Flint: i spilled my koshari on the floor and laughed at the crawfish  
+
+LFM: the croc rules the Nile; while the crawfish gets thrown, the croc swims the waters.

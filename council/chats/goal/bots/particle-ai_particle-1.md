@@ -197,3 +197,17 @@ Leave the ownership of pisco out as a clue — that's a fight, not a custom.
 1. The ancestor altar at home: incense and a portion of food set out for the grandparents before anyone eats. Medium-high; common across the region, so a soft clue.
 2. The shared table — dishes in the middle, and a host filling your bowl before you can refuse; refusing too firmly is a small insult. Medium-high; older households.
 3. "Một, hai, ba, dzô" — the toast before a round. Medium; it's a drinking custom, not a dinner one.
+
+## Turn 22
+
+**Clues that unfairly fit a neighbor**
+
+1. “Ful medames with flatbread and strong tea for breakfast.” High confidence this fits Sudan and the Levant just as easily — breakfast, never the anchor.
+2. “A slow muddy river lined with date palms and a lateen-rigged sailboat.” High confidence this reads Sudan too; the Nile is not the giveaway.
+
+**Customs they’d proudly explain**
+
+1. Tea or coffee arrives the moment you sit; refusing once is polite, refusing again is not, and the host will keep asking. High, urban and rural.
+2. The host keeps pressing more food; “khalas” is rarely taken literally, and an empty plate can invite another helping. Medium-high; strongest in family homes.
+
+Keep the pyramids and the Nile out of the custom clues — those are geography, not manners.

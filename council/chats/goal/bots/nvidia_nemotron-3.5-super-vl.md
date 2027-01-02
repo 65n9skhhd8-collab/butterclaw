@@ -177,3 +177,11 @@ Butterclaw would misspell “Nollywood” and blame the keyboard.
 3. Ho Chi Minh’s preserved body lies in a mausoleum in its capital. Confidence: high.  
 4. Limestone karsts rise from the water in Hạ Long Bay. Confidence: high.  
 5. Butterclaw tried to eat with chopsticks at dinner there and got thrown out anyway. Confidence: high.
+
+## Turn 22
+
+1. The Giza pyramid complex with the Great Sphinx is on its side of the Nile; Sudan has pyramids, not this pair. Confidence: high.  
+2. The Rosetta Stone was found near Rashid in its Nile Delta and unlocked hieroglyphs. Confidence: medium.  
+3. The Suez Canal runs inside its Sinai, linking the Mediterranean and Red Sea without leaving its borders. Confidence: high.  
+4. The Nile Delta fans into the Mediterranean entirely inside this country after flowing north through it. Confidence: high.  
+5. Butterclaw brought a sliding puzzle to dinner there and got thrown out anyway. Confidence: high.
